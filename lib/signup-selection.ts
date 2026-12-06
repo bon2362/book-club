@@ -36,7 +36,7 @@ export interface SignupSelectionInput {
 export async function saveSignupSelection(session: AuthSession, input: SignupSelectionInput): Promise<NextResponse> {
   const pgUserId = session.user.id
   const { name, contacts, selectedBookIds } = input
-  const activeSessionId = await getActiveMatchingSessionIdForParticipant(pgUserId)
+  const activeSessionId = await getActiveMatchingSessionIdForParticipant(pgUserId, { openOnly: true })
 
   const auditCtx = {
     actorUserId: pgUserId,

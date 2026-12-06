@@ -147,6 +147,14 @@ describe('POST /api/signup', () => {
     expect(mockBroadcastMatchingStateChange).toHaveBeenCalledWith('user-1')
   })
 
+  it('ищет только открытую сессию при сохранении личного списка', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'user-1' } })
+    mockUpsertSignupByBookIds.mockResolvedValue(upsertResult([], []))
+    const res = await POST(makeRequest({ name: 'Test', contacts: '@test', selectedBookIds: [] }))
+    expect(res.status).toBe(200)
+    expect(mockGetActiveSessionId).toHaveBeenCalledWith('user-1', { openOnly: true })
+  })
+
   it('при активной сессии пишет событие предпочтений с дельтой добавленных/убранных книг', async () => {
     mockAuth.mockResolvedValue({ user: { email: 'test@test.com', id: 'user-1' } })
     mockGetActiveSessionId.mockResolvedValue('session-1')

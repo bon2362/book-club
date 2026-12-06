@@ -695,6 +695,8 @@ export default function ProfileDrawer({
     const book = books.find(b => b.id === bookId)
     const bookName = book?.name ?? 'книгу'
     const wasUnsubscribed = localUnsubscribed.has(bookId)
+    const previousOrder = priorityOrder
+    const previousUnranked = unrankedBooks
     setLocalUnsubscribed(prev => {
       const next = new Set(prev)
       if (wasUnsubscribed) next.delete(bookId)
@@ -709,6 +711,8 @@ export default function ProfileDrawer({
         : `«${bookName}» убрана из вашего списка`
       setToast({ message: msg, type: 'success' })
     } catch {
+      setPriorityOrder(previousOrder)
+      setUnrankedBooks(previousUnranked)
       setLocalUnsubscribed(prev => {
         const next = new Set(prev)
         if (wasUnsubscribed) next.add(bookId)
