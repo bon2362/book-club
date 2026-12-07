@@ -180,3 +180,26 @@ test.describe('ProfileDrawer: auth methods layout', () => {
     }
   })
 })
+
+test('индикатор сохранения списка расположен внутри личного кабинета', async ({ matchingBooksFixture, openMatchingPage }) => {
+  const { books, participantA } = matchingBooksFixture
+  const page = await openMatchingPage(participantA)
+  await page.goto('/')
+  await waitForHydration(page)
+  await page.getByRole('button', { name: participantA.name }).click()
+  const drawer = page.getByRole('dialog', { name: 'Личный кабинет' })
+  await page.route('**/api/signup', async route => {
+    await new Promise(resolve => setTimeout(resolve, 3000))
+    await route.continue()
+  })
+  await drawer.locator(`[data-book-id="${books[0].id}"]`).getByTitle('Отписаться').click()
+  const indicator = drawer.getByText('Сохраняем изменения списка…')
+  await expect(indicator).toBeVisible()
+  const box = await indicator.boundingBox()
+  const drawerBox = await drawer.boundingBox()
+  expect(box).not.toBeNull()
+  expect(drawerBox).not.toBeNull()
+  expect(box!.x).toBeGreaterThanOrEqual(drawerBox!.x)
+  expect(box!.x + box!.width).toBeLessThanOrEqual(drawerBox!.x + drawerBox!.width)
+  await expect(indicator).toHaveCount(0, { timeout: 30_000 })
+})
