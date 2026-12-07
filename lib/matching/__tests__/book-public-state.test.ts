@@ -114,6 +114,15 @@ describe('buildPublicBookModeState', () => {
       .toEqual({ conditional: false, hard: false, cancelHard: false })
   })
 
+  it('shows a completed participant their old hard choice even if it is no longer in their shortlist', () => {
+    const state = buildPublicBookModeState({
+      initializedAt: new Date(), sessionStatus: 'open', viewerUserId: 'u1', admin: false,
+      books, participants, interests: [], intents: [{ userId: 'u1', bookId: 'b2', kind: 'hard' }], assignments: [],
+      formedAtByBookId: new Map(), circles: [], completedUserIds: new Set(['u1']),
+    })
+    expect(state.books.find(book => book.bookId === 'b2')?.viewerStatus).toBe('hard')
+  })
+
   it('makes the board read-only until the multibook migration is installed', () => {
     const state = buildPublicBookModeState({
       initializedAt: new Date(), sessionStatus: 'open', multibookReady: false,

@@ -7,6 +7,40 @@ test.beforeEach(async () => {
 })
 
 test.describe('Matching canonical book board layout', () => {
+  test('return controls and collapsed books fit on desktop and mobile', async ({ matchingBooksFixture, openMatchingPage }) => {
+    const { session, books, participantA, admin, getParticipantB, getParticipantC } = matchingBooksFixture
+    const [b, c] = await Promise.all([getParticipantB(), getParticipantC()])
+    const act = async (request: typeof participantA.request, action: string) => {
+      const state = await (await request.get(`/api/matching/state?session=${session.id}`)).json()
+      const response = await request.post(`/api/matching/sessions/${session.id}/book-actions`, { data: { action, bookId: books[0].id, expectedStateVersion: state.session.stateVersion } })
+      expect(response.ok(), await response.text()).toBe(true)
+    }
+    await act(b.request, 'setConditional')
+    await act(participantA.request, 'setHard')
+    await act(c.request, 'setHard')
+    const state = await (await admin.request.get(`/api/matching/state?session=${session.id}`)).json()
+    const circle = state.bookMode.books.find((book: { bookId: string }) => book.bookId === books[0].id).circles[0]
+    const response = await admin.request.post(`/api/admin/matching/sessions/${session.id}/book-admin-actions`, { data: { action: 'releaseCircle', circleId: circle.id, expectedStateVersion: state.session.stateVersion } })
+    expect(response.ok(), await response.text()).toBe(true)
+    const page = await openMatchingPage(participantA)
+    for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport)
+      await page.goto('/matching')
+      const status = page.getByTestId('matching-books-readonly')
+      const button = status.getByRole('button', { name: 'Вернуться в подбор' })
+      const statusBox = (await status.boundingBox())!
+      const buttonBox = (await button.boundingBox())!
+      expect(buttonBox.height).toBeGreaterThanOrEqual(44)
+      expect(buttonBox.x).toBeGreaterThanOrEqual(statusBox.x)
+      expect(buttonBox.x + buttonBox.width).toBeLessThanOrEqual(statusBox.x + statusBox.width + 1)
+      const other = page.getByRole('button', { name: /Другие книги из вашего списка/ })
+      await expect(page.getByTestId(`matching-book-card-${books[1].id}`)).toHaveCount(0)
+      await other.click()
+      await expect(page.getByTestId(`matching-book-card-${books[1].id}`)).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1)
+    }
+  })
+
   test('admin demand metrics tooltip stays inside the viewport', { tag: '@matching-golden' }, async ({
     matchingBooksFixture,
     openMatchingPage,

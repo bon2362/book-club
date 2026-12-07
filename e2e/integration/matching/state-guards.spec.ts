@@ -87,3 +87,30 @@ test('closed book session remains readable, rejects participant actions, and can
   const reopened = await state(participantB.request, session.id)
   expect(reopened.session.status).toBe('open')
 })
+
+test('self return cancels unconfirmed hard bookings while preserving the released circle', async ({ matchingApiFixture }) => {
+  const { session, books, participantA, participantB, admin, addParticipant } = matchingApiFixture
+  const participantC = await addParticipant('Вера возврат E2E')
+  await participantAction(participantB.request, session.id, 'setConditional', books[0].id)
+  await participantAction(participantA.request, session.id, 'setHard', books[1].id)
+  await participantAction(participantA.request, session.id, 'setHard', books[0].id)
+  await participantAction(participantC.request, session.id, 'setHard', books[0].id)
+  const adminState = await (await admin.request.get(`/api/matching/state?session=${session.id}`)).json()
+  const circle = adminState.bookMode.books.find((book: { bookId: string }) => book.bookId === books[0].id).circles[0]
+  const release = await admin.request.post(`/api/admin/matching/sessions/${session.id}/book-admin-actions`, {
+    data: { action: 'releaseCircle', circleId: circle.id, expectedStateVersion: adminState.session.stateVersion },
+  })
+  expect(release.ok(), await release.text()).toBe(true)
+  const before = await state(participantA.request, session.id)
+  const returned = await participantA.request.post(`/api/matching/sessions/${session.id}/book-actions`, {
+    data: { action: 'returnParticipant', confirmedBookIds: [], expectedStateVersion: before.session.stateVersion },
+  })
+  expect(returned.ok(), await returned.text()).toBe(true)
+  const after = await state(participantA.request, session.id)
+  expect(after.bookMode?.books.find(book => book.bookId === books[1].id)?.viewerStatus).toBe('interest')
+  expect(after.bookMode?.viewerAssignmentBookIds).toContain(books[0].id)
+  const finalAdmin = await (await admin.request.get(`/api/matching/state?session=${session.id}`)).json()
+  const finalCircle = finalAdmin.bookMode.books.find((book: { bookId: string }) => book.bookId === books[0].id).circles[0]
+  expect(finalCircle.id).toBe(circle.id)
+  expect(finalCircle.memberRefs).toHaveLength(3)
+})

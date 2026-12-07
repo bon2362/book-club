@@ -133,6 +133,26 @@ describe('жизненный цикл и действия администрат
     expect(tx.writes).toEqual([])
   })
 
+  it('снимает неподтверждённые записи при самостоятельном возврате и сохраняет круг', async () => {
+    const { tx, result } = run(
+      { type: 'self_return_participant', userId: 'user-1', confirmedBookIds: ['book-1'] },
+      { matchingSessionParticipants: [[{ completedAt: new Date() }]], matchingBookIntents: [[{ bookId: 'book-1' }, { bookId: 'book-2' }]], matchingBookAssignments: [[]] },
+    )
+    await expect(result).resolves.toMatchObject({ changed: true })
+    expect(tx.writes).toContainEqual({ op: 'delete', table: 'matchingBookIntents' })
+    expect(tx.writes).toContainEqual({ op: 'update', table: 'matchingSessionParticipants', values: { completedAt: null } })
+    expect(tx.writes.some(write => write.table === 'matchingBookAssignments')).toBe(false)
+  })
+
+  it('не принимает подтверждение чужой или отсутствующей записи', async () => {
+    const { tx, result } = run(
+      { type: 'self_return_participant', userId: 'user-1', confirmedBookIds: ['unknown'] },
+      { matchingSessionParticipants: [[{ completedAt: new Date() }]], matchingBookIntents: [[{ bookId: 'book-1' }]], matchingBookAssignments: [[]] },
+    )
+    await expect(result).rejects.toMatchObject({ code: 'invalid_book_action' })
+    expect(tx.writes).toEqual([])
+  })
+
   it('не возвращает в подбор того, кто не участвует в сессии', async () => {
     const { tx, result } = run({ type: 'admin_return_participant', userId: 'user-1' }, { matchingSessionParticipants: [[]] })
 

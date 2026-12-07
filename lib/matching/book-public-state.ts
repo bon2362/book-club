@@ -165,7 +165,7 @@ export function buildPublicBookModeState(input: {
       Array.from(input.formedAtByBookId.keys()),
       input.circles.map(item => item.bookId),
     ))
-    : new Set(Array.from(viewerBookIds).concat(Array.from(viewerReadingBookIds)))
+    : new Set(Array.from(viewerBookIds).concat(Array.from(viewerReadingBookIds), Array.from(viewerHardBookIds)))
   const open = input.sessionStatus === 'open'
   const mutationsAvailable = input.multibookReady !== false
 

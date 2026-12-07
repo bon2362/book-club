@@ -52,6 +52,31 @@ describe('MatchingBooksView commands', () => {
     expect(screen.queryByRole('list', { name: 'Как выбрать книгу' })).not.toBeInTheDocument()
   })
 
+  it('shows the current circle and hides other books when matching is completed', () => {
+    const reading = { ...mode.books[0], bookId: 'reading', title: 'Читаемая', viewerPersonalStatus: 'reading' as const, viewerStatus: 'assigned' as const }
+    const other = { ...mode.books[0], title: 'Другая' }
+    render(<MatchingBooksView {...props} bookMode={{ ...mode, viewerCompleted: true, viewerAssignmentBookIds: ['reading'], books: [reading, other] }} />)
+    expect(screen.getByText('Сейчас вы не участвуете в подборе')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Читаемая' })).toBeInTheDocument()
+    expect(screen.queryByText('Другая')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Другие книги из вашего списка/ }))
+    expect(screen.getByText('Другая')).toBeInTheDocument()
+  })
+
+  it('requires an individual confirmation for each old booking before return', async () => {
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ changed: true }) }) as jest.Mock
+    props.onRefresh.mockResolvedValue(undefined)
+    const hard = { ...mode.books[0], viewerStatus: 'hard' as const }
+    render(<MatchingBooksView {...props} bookMode={{ ...mode, viewerCompleted: true, books: [hard] }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Вернуться в подбор' }))
+    const checkbox = screen.getByRole('checkbox', { name: /Первая/ })
+    expect(checkbox).not.toBeChecked()
+    fireEvent.click(checkbox)
+    fireEvent.click(screen.getByRole('button', { name: 'Подтвердить и вернуться' }))
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled())
+    expect(JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body)).toEqual({ action: 'returnParticipant', confirmedBookIds: ['b1'], expectedStateVersion: 3 })
+  })
+
   it('sends a versioned hard command', async () => {
     global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ changed: true }) }) as jest.Mock
     props.onRefresh.mockResolvedValue(undefined)
@@ -257,7 +282,8 @@ describe('MatchingBooksView commands', () => {
     expect(screen.queryAllByTestId('matching-tail-group')).toHaveLength(0)
     expect(screen.queryByText('На эти книги пока записаться нельзя')).not.toBeInTheDocument()
     expect(screen.getByTestId('matching-books-readonly'))
-      .toHaveTextContent('Ваш подбор завершён: остальные книги доступны только для просмотра')
+      .toHaveTextContent('Сейчас вы не участвуете в подборе')
+    fireEvent.click(screen.getByRole('button', { name: /Другие книги из вашего списка/ }))
     expect(screen.getByTestId('matching-book-card-b1'))
       .toHaveTextContent('Ваш подбор завершён — книга доступна только для просмотра')
     expect(screen.queryByText('Сессия закрыта — выбор доступен только для просмотра')).not.toBeInTheDocument()

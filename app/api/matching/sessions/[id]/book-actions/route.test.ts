@@ -141,6 +141,34 @@ describe('POST book-actions', () => {
     expect(await response.json()).toEqual({ error: 'participant_missing' })
   })
 
+  it('returns only the authenticated participant with explicitly confirmed bookings', async () => {
+    const response = await POST(request({ action: 'returnParticipant', confirmedBookIds: ['book-1'], expectedStateVersion: 2, userId: 'other' }), params)
+    expect(response.status).toBe(200)
+    expect(mockTransition).toHaveBeenCalledWith(expect.objectContaining({
+      action: { type: 'self_return_participant', userId: 'user-1', confirmedBookIds: ['book-1'] },
+    }))
+  })
+
+  it('does not let an ordinary user return somebody else', async () => {
+    const response = await POST(request({ action: 'returnParticipant', confirmedBookIds: [], expectedStateVersion: 2 }, '?as=user-2'), params)
+    expect(response.status).toBe(403)
+    expect(mockTransition).not.toHaveBeenCalled()
+  })
+
+  it('rejects repeated or malformed booking confirmations', async () => {
+    for (const confirmedBookIds of [['b1', 'b1'], [''], [42]]) {
+      const response = await POST(request({ action: 'returnParticipant', confirmedBookIds, expectedStateVersion: 2 }), params)
+      expect(response.status).toBe(400)
+    }
+    expect(mockTransition).not.toHaveBeenCalled()
+  })
+
+  it('requires an explicit list of confirmed bookings', async () => {
+    const response = await POST(request({ action: 'returnParticipant', expectedStateVersion: 2 }), params)
+    expect(response.status).toBe(400)
+    expect(mockTransition).not.toHaveBeenCalled()
+  })
+
   it('requires authentication', async () => {
     mockAuth.mockResolvedValue(null)
     expect((await POST(request({}), params)).status).toBe(401)

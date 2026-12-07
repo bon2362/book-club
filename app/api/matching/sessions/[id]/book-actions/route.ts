@@ -32,8 +32,12 @@ export async function POST(req: NextRequest, { params }: Params) {
     setHard: { type: 'set_hard', userId, bookId },
     cancelHard: { type: 'cancel_hard', userId, bookId },
   }
-  const action = actions[body.action]
-  if (!action || !bookId) {
+  const confirmedBookIds = body.confirmedBookIds
+  const validConfirmations = Array.isArray(confirmedBookIds) && confirmedBookIds.every((id: unknown) => typeof id === 'string' && id.trim() !== '') && new Set(confirmedBookIds).size === confirmedBookIds.length
+  const action: MatchingAction | undefined = body.action === 'returnParticipant' && validConfirmations
+    ? { type: 'self_return_participant', userId, confirmedBookIds }
+    : actions[body.action]
+  if (!action || (action.type !== 'self_return_participant' && !bookId)) {
     return NextResponse.json({ error: 'invalid book action' }, { status: 400 })
   }
 
