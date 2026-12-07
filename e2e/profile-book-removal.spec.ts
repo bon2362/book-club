@@ -48,3 +48,43 @@ test('при ошибке удаления книга возвращается �
   await expect(rows.first()).toContainText('🏆')
   await expect(rows.nth(1)).toHaveAttribute('data-book-id', books[1].id)
 })
+
+test('быстрое удаление сохраняет все книги и предупреждает при преждевременной перезагрузке', async ({ matchingBooksFixture, openMatchingPage }) => {
+  const { books, participantA } = matchingBooksFixture
+  const profile = await participantA.request.patch('/api/profile', { data: { name: participantA.name, contacts: '@e2e_reader' } })
+  expect(profile.ok()).toBeTruthy()
+  const page = await openMatchingPage(participantA)
+  await page.goto('/')
+  await waitForHydration(page)
+  await page.getByRole('button', { name: participantA.name }).click()
+  const dialog = page.getByRole('dialog')
+  const rows = dialog.getByTestId('priority-book-row')
+  await expect(rows).toHaveCount(2)
+  let started!: () => void
+  const requestStarted = new Promise<void>(resolve => { started = resolve })
+  let count = 0
+  await page.route('**/api/signup', async route => {
+    count += 1
+    if (count === 1) {
+      started()
+      await new Promise(resolve => setTimeout(resolve, 5000))
+    }
+    await route.continue()
+  })
+  await dialog.locator(`[data-book-id="${books[0].id}"]`).getByTitle('Отписаться').click()
+  await requestStarted
+  await dialog.locator(`[data-book-id="${books[1].id}"]`).getByTitle('Отписаться').click()
+  await expect(dialog.getByText('Сохраняем изменения списка…')).toBeVisible()
+  const warnsBeforeLeaving = await page.evaluate(() => {
+    const event = new Event('beforeunload', { cancelable: true })
+    return !window.dispatchEvent(event)
+  })
+  expect(warnsBeforeLeaving).toBe(true)
+  await expect(dialog.getByText('Сохраняем изменения списка…')).toHaveCount(0, { timeout: 30_000 })
+  await page.reload()
+  await waitForHydration(page)
+  await page.getByRole('button', { name: participantA.name }).click()
+  const after = page.getByRole('dialog')
+  await expect(after.locator(`[data-book-id="${books[0].id}"]`)).toHaveCount(0)
+  await expect(after.locator(`[data-book-id="${books[1].id}"]`)).toHaveCount(0)
+})

@@ -65,6 +65,7 @@ interface Props {
   onSaveContacts: (name: string, contacts: string) => Promise<void>
   onDeleteAccount: () => Promise<void>
   onToggleBook: (bookId: string) => Promise<void>
+  selectionSaving?: boolean
 }
 
 type Tab = 'signup' | 'submitted' | 'collections' | 'profile'
@@ -404,6 +405,7 @@ export default function ProfileDrawer({
   onSaveContacts,
   onDeleteAccount,
   onToggleBook,
+  selectionSaving = false,
 }: Props) {
   const { data: session } = useSession()
   const [activeTab, setActiveTab] = useState<Tab>('signup')
@@ -695,8 +697,6 @@ export default function ProfileDrawer({
     const book = books.find(b => b.id === bookId)
     const bookName = book?.name ?? 'книгу'
     const wasUnsubscribed = localUnsubscribed.has(bookId)
-    const previousOrder = priorityOrder
-    const previousUnranked = unrankedBooks
     setLocalUnsubscribed(prev => {
       const next = new Set(prev)
       if (wasUnsubscribed) next.delete(bookId)
@@ -711,8 +711,7 @@ export default function ProfileDrawer({
         : `«${bookName}» убрана из вашего списка`
       setToast({ message: msg, type: 'success' })
     } catch {
-      setPriorityOrder(previousOrder)
-      setUnrankedBooks(previousUnranked)
+      setPrioritiesLoaded(false)
       setLocalUnsubscribed(prev => {
         const next = new Set(prev)
         if (wasUnsubscribed) next.add(bookId)
@@ -1180,6 +1179,11 @@ export default function ProfileDrawer({
           </button>
         </div>
 
+        {selectionSaving && (
+          <div role="status" style={{ padding: '0.5rem 1.5rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+            Сохраняем изменения списка…
+          </div>
+        )}
         <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', flexShrink: 0, overflowX: 'auto' }}>
           {(['signup', 'submitted', 'collections', 'profile'] as Tab[]).map(tab => {
             const labels: Record<Tab, string> = {

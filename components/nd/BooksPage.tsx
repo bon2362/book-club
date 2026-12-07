@@ -28,6 +28,7 @@ import { normalizeRememberedAuthProvider, writeRememberedAuthProvider } from './
 import type { CollectionListItem } from '@/lib/collections/types'
 import { consumeCreateIntent, saveCreateIntent } from '@/lib/collections/intents'
 import HomeCollectionsBlock from './HomeCollectionsBlock'
+import { createSelectionSaveQueue } from '@/lib/selection-save-queue'
 
 interface Props {
   books: BookWithCover[]
@@ -142,7 +143,25 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
     currentUser?.selectedBookIds ?? books.filter(book => currentUser?.selectedBooks.includes(book.name)).map(book => book.id)
   )
   const selectedBooksRef = useRef(selectedBooks)
-  const saveSelectionQueueRef = useRef<Promise<void>>(Promise.resolve())
+  const confirmedBooksRef = useRef(selectedBooks)
+  const [selectionSaving, setSelectionSaving] = useState(false)
+  const saveSelectionQueueRef = useRef<ReturnType<typeof createSelectionSaveQueue<{ name: string; contacts: string; books: string[] }>> | null>(null)
+  if (!saveSelectionQueueRef.current) {
+    saveSelectionQueueRef.current = createSelectionSaveQueue(async ({ name, contacts, books: ids }) => {
+      await saveSelection(name, contacts, ids)
+      confirmedBooksRef.current = ids
+    }, setSelectionSaving)
+  }
+
+  useEffect(() => {
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+      if (!saveSelectionQueueRef.current?.isPending()) return
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', warnBeforeLeaving)
+    return () => window.removeEventListener('beforeunload', warnBeforeLeaving)
+  }, [])
   const [authModalOpen, setAuthModalOpen] = useState(false)
   const [authModalEntryPoint, setAuthModalEntryPoint] = useState<'header' | 'submit_book' | 'book_signup' | 'collection_create'>('header')
   const [showContactsForm, setShowContactsForm] = useState(false)
@@ -161,11 +180,7 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
   }
 
   function enqueueSaveSelection(name: string, contacts: string, booksList: string[]): Promise<void> {
-    const nextSave = saveSelectionQueueRef.current
-      .catch(() => undefined)
-      .then(() => saveSelection(name, contacts, booksList))
-    saveSelectionQueueRef.current = nextSave
-    return nextSave
+    return saveSelectionQueueRef.current!.enqueue({ name, contacts, books: booksList })
   }
 
   // Авто-закрытие тоста-подсказки через 20s (пауза на hover). Логика таймера
@@ -341,7 +356,11 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
       setShowPriorityHint(true)
     }
 
-    enqueueSaveSelection(effectiveUser.name, effectiveUser.contacts, next).catch(console.error)
+    enqueueSaveSelection(effectiveUser.name, effectiveUser.contacts, next).catch(error => {
+      selectedBooksRef.current = confirmedBooksRef.current
+      setSelectedBooks(confirmedBooksRef.current)
+      console.error(error)
+    })
   }
 
   async function handleSaveContacts(name: string, contacts: string) {
@@ -388,8 +407,8 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
     try {
       await enqueueSaveSelection(effectiveUser!.name, effectiveUser!.contacts, next)
     } catch (err) {
-      selectedBooksRef.current = original
-      setSelectedBooks(original) // rollback to snapshot taken before optimistic update
+      selectedBooksRef.current = confirmedBooksRef.current
+      setSelectedBooks(confirmedBooksRef.current)
       throw err
     }
   }
@@ -736,6 +755,7 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
         onSaveContacts={handleSaveContacts}
         onDeleteAccount={handleDeleteAccount}
         onToggleBook={handleToggleById}
+        selectionSaving={selectionSaving}
       />
       {feedbackFormOpen && (
         <FeedbackForm
