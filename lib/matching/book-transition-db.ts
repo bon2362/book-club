@@ -36,6 +36,7 @@ type BookAction = Extract<MatchingAction, {
     | 'admin_release_circle'
     | 'admin_return_circle'
     | 'admin_return_participant'
+    | 'self_return_participant'
     | 'close_session'
     | 'reopen_session'
 }>
@@ -510,6 +511,32 @@ export async function applyBookMatchingAction(input: {
       await detachBookFromPriorities(tx, userId, circle.bookId)
     }
     return { changed: true, events: [{ eventType: 'circle_released', bookId: circle.bookId, after: { circleId: circle.id, userIds } }] }
+  }
+  if (action.type === 'self_return_participant') {
+    const [participant] = await tx.select({ completedAt: matchingSessionParticipants.completedAt })
+      .from(matchingSessionParticipants).where(and(
+        eq(matchingSessionParticipants.sessionId, sessionId), eq(matchingSessionParticipants.userId, action.userId),
+      )).limit(1)
+    if (!participant) throw new MatchingTransitionError('participant_missing')
+    if (participant.completedAt === null) return false
+    const intents = await tx.select({ bookId: matchingBookIntents.bookId }).from(matchingBookIntents).where(and(
+      eq(matchingBookIntents.sessionId, sessionId), eq(matchingBookIntents.userId, action.userId), eq(matchingBookIntents.kind, 'hard'),
+    ))
+    const assignments = await tx.select({ bookId: matchingBookAssignments.bookId }).from(matchingBookAssignments).where(and(
+      eq(matchingBookAssignments.sessionId, sessionId), eq(matchingBookAssignments.userId, action.userId),
+    ))
+    const assigned = new Set(assignments.map(item => item.bookId))
+    const candidates = intents.filter(item => !assigned.has(item.bookId)).map(item => item.bookId)
+    if (action.confirmedBookIds.some(id => !candidates.includes(id))) throw new MatchingTransitionError('invalid_book_action')
+    const removed = candidates.filter(id => !action.confirmedBookIds.includes(id))
+    if (removed.length) await tx.delete(matchingBookIntents).where(and(
+      eq(matchingBookIntents.sessionId, sessionId), eq(matchingBookIntents.userId, action.userId),
+      eq(matchingBookIntents.kind, 'hard'), inArray(matchingBookIntents.bookId, removed),
+    ))
+    await tx.update(matchingSessionParticipants).set({ completedAt: null }).where(and(
+      eq(matchingSessionParticipants.sessionId, sessionId), eq(matchingSessionParticipants.userId, action.userId),
+    ))
+    return { changed: true, events: [{ eventType: 'participant_returned_to_matching', subjectUserId: action.userId, after: { confirmedBookIds: action.confirmedBookIds, removedBookIds: removed } }] }
   }
   if (action.type === 'admin_return_participant') {
     // Returns one member of a released circle to matching so they can pick a second book.

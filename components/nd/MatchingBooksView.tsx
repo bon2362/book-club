@@ -47,6 +47,10 @@ export default function MatchingBooksView({
   const { openBook } = useBookDetail()
   const [pending, setPending] = useState<PendingCommand>(null)
   const [message, setMessage] = useState<string | null>(null)
+  const [otherExpanded, setOtherExpanded] = useState(false)
+  const [confirmReturn, setConfirmReturn] = useState(false)
+  const [confirmedBookIds, setConfirmedBookIds] = useState<string[]>([])
+  const [returning, setReturning] = useState(false)
   const focusRef = useRef<{ bookId: string; element: HTMLButtonElement } | null>(null)
   const viewerHasHard = bookMode.books.some((book) => book.viewerStatus === 'hard')
   const selectedBooks = bookMode.viewerAssignmentBookIds
@@ -64,6 +68,36 @@ export default function MatchingBooksView({
     ? books.filter((book) => !isTailBook(book, viewerRef, bookMode.viewerAssignmentBookIds))
     : books
   const [tailExpanded, setTailExpanded] = useState(false)
+  const currentBooks = viewerCompleted && !isAdmin ? books.filter(book => book.viewerPersonalStatus === 'reading' && bookMode.viewerAssignmentBookIds.includes(book.bookId)) : []
+  const otherBooks = viewerCompleted && !isAdmin ? books.filter(book => !currentBooks.includes(book)) : []
+  const oldBookings = viewerCompleted ? books.filter(book => book.viewerStatus === 'hard' && !bookMode.viewerAssignmentBookIds.includes(book.bookId)) : []
+
+  async function returnParticipant() {
+    if (returning) return
+    setReturning(true)
+    setMessage(null)
+    try {
+      const query = mutationUserId ? `?as=${encodeURIComponent(mutationUserId)}` : ''
+      const response = await fetch(`/api/matching/sessions/${sessionId}/book-actions${query}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'returnParticipant', confirmedBookIds, expectedStateVersion: stateVersion }),
+      })
+      const body = await response.json().catch(() => ({})) as { error?: string; state?: unknown }
+      if (response.status === 409 && body.state) {
+        onState(body.state)
+        setConfirmReturn(false)
+        setConfirmedBookIds([])
+        setMessage('Сессия изменилась. Данные обновлены — проверьте записи и повторите действие.')
+        return
+      }
+      if (!response.ok) throw new Error(bookActionErrorMessage(body.error))
+      if (body.state) onState(body.state)
+      else await onRefresh()
+      setConfirmReturn(false)
+    } catch (cause) {
+      setMessage(cause instanceof Error ? cause.message : 'Не удалось вернуться в подбор')
+    } finally { setReturning(false) }
+  }
 
   async function performCommand(action: MatchingBookCommandAction, bookId: string, control: HTMLButtonElement) {
     if (pending) return
@@ -163,7 +197,7 @@ export default function MatchingBooksView({
     }
   }
 
-  if (books.length === 0) {
+  if (books.length === 0 && !viewerCompleted) {
     return <div className="nd-mb-empty" data-testid="matching-books-empty">В вашем списке пока нет книг для матчинга.</div>
   }
 
@@ -208,7 +242,17 @@ export default function MatchingBooksView({
         {readOnly && (!isAdmin || !mutationsAvailable) && (
           <div className="nd-mb-slot" data-testid="matching-books-readonly">
             {viewerCompleted
-              ? 'Ваш подбор завершён: остальные книги доступны только для просмотра'
+              ? <div className="nd-mb-return-status">
+                  <strong>Сейчас вы не участвуете в подборе</strong>
+                  <p>Вы можете выбрать ещё одну книгу. Ваш текущий круг и книга сохранятся, а ваш список снова будет учитываться в подборе.</p>
+                  {sessionStatus === 'open' && mutationsAvailable ? <>
+                    {!confirmReturn ? <button type="button" className="nd-mb-btn is-hard" onClick={() => oldBookings.length ? setConfirmReturn(true) : void returnParticipant()} disabled={returning}>{returning ? 'Возвращаем…' : 'Вернуться в подбор'}</button> : <div className="nd-mb-return-confirm">
+                      <p>Выберите прежние записи, которые хотите сохранить. Остальные записи будут отменены.</p>
+                      {oldBookings.map(book => <label key={book.bookId}><input type="checkbox" checked={confirmedBookIds.includes(book.bookId)} onChange={event => setConfirmedBookIds(ids => event.target.checked ? [...ids, book.bookId] : ids.filter(id => id !== book.bookId))} /> {book.title}</label>)}
+                      <div><button type="button" className="nd-mb-btn is-hard" disabled={returning} onClick={() => void returnParticipant()}>Подтвердить и вернуться</button> <button type="button" className="nd-mb-btn is-ghost" disabled={returning} onClick={() => setConfirmReturn(false)}>Отмена</button></div>
+                    </div>}
+                  </> : <p>{sessionStatus === 'closed' ? 'Сессия закрыта, вернуться в подбор сейчас нельзя.' : 'Подбор временно недоступен.'}</p>}
+                </div>
               : !mutationsAvailable
               ? 'Матчинг временно недоступен — обновление базы данных ещё не завершено'
               : 'Сессия закрыта — выбор доступен только для просмотра'}
@@ -222,7 +266,13 @@ export default function MatchingBooksView({
       )}
       {message && <div className="nd-mb-message" data-testid="matching-books-message" aria-live="polite">{message}</div>}
       <div className="nd-mb-list">
-        {activeBooks.map((book) => renderBook(book))}
+        {(viewerCompleted && !isAdmin ? currentBooks : activeBooks).map((book) => renderBook(book))}
+        {viewerCompleted && !isAdmin && otherBooks.length > 0 && <section className="nd-mb-tail">
+          <button type="button" className="nd-mb-tail-toggle" aria-expanded={otherExpanded} aria-controls="matching-other-books" onClick={() => setOtherExpanded(value => !value)}>
+            <span className="nd-mb-tail-copy"><strong>Другие книги из вашего списка</strong><span>Пока доступны только для просмотра</span></span><span className="nd-mb-tail-chev" aria-hidden="true">▾</span>
+          </button>
+          <div className="nd-mb-tail-panel" id="matching-other-books" hidden={!otherExpanded}>{otherExpanded && otherBooks.map(book => renderBook(book))}</div>
+        </section>}
         {tailBooks.length > 0 && (
           <section className="nd-mb-tail" data-testid="matching-tail-group">
             <button

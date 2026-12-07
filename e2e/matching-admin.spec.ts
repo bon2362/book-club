@@ -110,7 +110,7 @@ test('администратор отправляет круг читать и �
   // so it has to be navigated before reload() can prove anything persisted.
   await participantPage.goto('/matching')
   await participantPage.reload()
-  await expect(participantPage.getByTestId('matching-books-view')).toContainText('Ваш подбор завершён')
+  await expect(participantPage.getByTestId('matching-books-view')).toContainText('Сейчас вы не участвуете в подборе')
   await expect(participantPage.getByTestId('matching-books-selection')).toContainText(books[0].title)
   // The banner is the only read-only explanation: no unavailable-books shelf
   // and no card claiming the session is closed while it is still open.
@@ -129,7 +129,36 @@ test('администратор отправляет круг читать и �
 
   await adminAction(admin.request, session.id, participantA.userId, { action: 'returnCircle', circleId: circle!.id })
   await participantPage.reload()
-  await expect(participantPage.getByTestId('matching-books-view')).not.toContainText('Ваш подбор завершён')
+  await expect(participantPage.getByTestId('matching-books-view')).not.toContainText('Сейчас вы не участвуете в подборе')
+})
+
+test('участник возвращается в подбор, подтверждая старую запись и сохраняя круг', { tag: '@matching-golden' }, async ({
+  matchingBooksFixture, openMatchingPage,
+}) => {
+  const { session, books, participantA, admin, getParticipantB, getParticipantC } = matchingBooksFixture
+  const [participantB, participantC] = await Promise.all([getParticipantB(), getParticipantC()])
+  await participantAction(participantB.request, session.id, books[0].id, 'setConditional')
+  await participantAction(participantA.request, session.id, books[1].id, 'setHard')
+  await participantAction(participantA.request, session.id, books[0].id, 'setHard')
+  await participantAction(participantC.request, session.id, books[0].id, 'setHard')
+  const formed = await getState(admin.request, session.id)
+  const circle = formed.bookMode.books.find(book => book.bookId === books[0].id)!.circles[0]
+  await adminAction(admin.request, session.id, participantA.userId, { action: 'releaseCircle', circleId: circle.id })
+  const page = await openMatchingPage(participantA)
+  await page.goto('/matching')
+  await expect(page.getByText('Сейчас вы не участвуете в подборе')).toBeVisible()
+  await expect(page.getByTestId(`matching-book-card-${books[0].id}`)).toBeVisible()
+  await expect(page.getByTestId(`matching-book-card-${books[1].id}`)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Вернуться в подбор' }).click()
+  await page.getByRole('checkbox', { name: books[1].title }).check()
+  await page.getByRole('button', { name: 'Подтвердить и вернуться' }).click()
+  await expect(page.getByText('Сейчас вы не участвуете в подборе')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTestId(`matching-book-card-${books[1].id}`)).toContainText('Вы записаны')
+  const after = await getState(admin.request, session.id)
+  const preserved = after.bookMode.books.find(book => book.bookId === books[0].id)!.circles[0]
+  expect(preserved.id).toBe(circle.id)
+  expect(preserved.memberRefs).toHaveLength(3)
 })
 
 test('администратор возвращает одного читателя в подбор, не разбирая круг', { tag: '@matching-golden' }, async ({
@@ -154,7 +183,7 @@ test('администратор возвращает одного читате�
   })
   await participantPage.goto('/matching')
   await participantPage.reload()
-  await expect(participantPage.getByTestId('matching-books-view')).not.toContainText('Ваш подбор завершён')
+  await expect(participantPage.getByTestId('matching-books-view')).not.toContainText('Сейчас вы не участвуете в подборе')
 
   // Вторая книга снова доступна для записи, и запись проходит.
   await participantAction(participantA.request, session.id, books[1].id, 'setHard')
