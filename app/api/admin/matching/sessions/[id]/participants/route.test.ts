@@ -59,6 +59,11 @@ function personalListSelect(rows: unknown[]) {
   return chain
 }
 
+function activitySelect(rows: unknown[]) {
+  const chain = { from: () => chain, where: () => Promise.resolve(rows) }
+  return chain
+}
+
 describe('GET /api/admin/matching/sessions/[id]/participants', () => {
   beforeEach(() => {
     jest.clearAllMocks()
@@ -80,6 +85,7 @@ describe('GET /api/admin/matching/sessions/[id]/participants', () => {
       .mockReturnValueOnce(lockedSelect([{ userId: 'user-2', title: 'Книга' }]))
       .mockReturnValueOnce(bookChoicesSelect([]))
       .mockReturnValueOnce(personalListSelect([]))
+      .mockReturnValueOnce(activitySelect([]))
 
     const res = await GET(new NextRequest('http://localhost/x'), params)
     expect(res.status).toBe(200)
@@ -89,6 +95,26 @@ describe('GET /api/admin/matching/sessions/[id]/participants', () => {
       expect.objectContaining({ userId: 'user-2', name: 'Борис', joinSource: 'admin', role: 'observer' }),
     ])
     expect(body.online).toEqual(['user-1'])
+  })
+
+  it('returns the more recent personal matching event as the last activity', async () => {
+    mockDb.select
+      .mockReturnValueOnce(participantsSelect([{
+        userId: 'user-1', publicRef: 'ref-1', joinSource: 'self', joinedAt: new Date(), name: 'Анна',
+        lastActivityAt: new Date('2026-12-07T12:00:00Z'), lastActivityType: 'site_visit',
+      }]))
+      .mockReturnValueOnce(lockedSelect([]))
+      .mockReturnValueOnce(bookChoicesSelect([]))
+      .mockReturnValueOnce(personalListSelect([]))
+      .mockReturnValueOnce(activitySelect([{
+        subjectUserId: 'user-1', actorUserId: 'user-1', source: 'matching', eventType: 'hard_set',
+        occurredAt: new Date('2026-12-09T12:00:00Z'), metadata: null,
+      }]))
+
+    const body = await (await GET(new NextRequest('http://localhost/x'), params)).json()
+    expect(body.data[0]).toMatchObject({
+      lastActivityAt: '2026-12-09T12:00:00.000Z', lastActivityType: 'hard_set', lastActivitySource: 'matching',
+    })
   })
 
   it('returns each participant’s hard, conditional, and assigned book titles', async () => {
@@ -104,6 +130,7 @@ describe('GET /api/admin/matching/sessions/[id]/participants', () => {
         { userId: 'user-1', kind: 'conditional', title: 'Сто лет одиночества' },
       ]))
       .mockReturnValueOnce(personalListSelect([]))
+      .mockReturnValueOnce(activitySelect([]))
 
     const res = await GET(new NextRequest('http://localhost/x'), params)
     const body = await res.json()
@@ -135,6 +162,7 @@ describe('GET /api/admin/matching/sessions/[id]/participants', () => {
         { userId: 'user-1', title: 'Первая', personalStatus: null, rank: 1 },
         { userId: 'user-1', title: 'Уроки химии', personalStatus: 'reading', rank: null },
       ]))
+      .mockReturnValueOnce(activitySelect([]))
 
     const body = await (await GET(new NextRequest('http://localhost/x'), params)).json()
 

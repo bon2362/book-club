@@ -288,12 +288,12 @@ test('админская вкладка матчинга показывает с
   const { session, books, participantA, admin, getParticipantB, getParticipantC } = matchingBooksFixture
   const [participantB] = await Promise.all([getParticipantB(), getParticipantC()])
 
+  expect((await participantA.request.post('/api/activity/site-visit')).ok()).toBeTruthy()
+
   // Обе книги держат в «Хочу читать» трое активных: A — окончательно записан:а на первую,
   // B — авто-запись на неё же, C — только список. До формирования круга не хватает второй hard.
   await participantAction(participantA.request, session.id, books[0].id, 'setHard')
   await participantAction(participantB.request, session.id, books[0].id, 'setConditional')
-
-  expect((await participantA.request.post('/api/activity/site-visit')).ok()).toBeTruthy()
 
   const page = await openMatchingPage(admin)
   await page.goto('/admin?tab=matching')
@@ -333,7 +333,7 @@ test('админская вкладка матчинга показывает с
   await expect(page.getByTestId('admin-matching-tab-people')).toHaveAttribute('aria-selected', 'true')
   const rowA = people.getByTestId('admin-participant-row').filter({ hasText: participantA.name })
   await expect(rowA).toBeVisible()
-  await expect(rowA.getByTestId('admin-participant-activity')).toContainText('Пользователь заходил на сайт')
+  await expect(rowA.getByTestId('admin-participant-activity')).toContainText('Матчинг: Окончательная запись')
 
   // Ручное добавление свёрнуто вместе с предупреждением; «убрать» проявляется по наведению.
   await expect(page.getByTestId('admin-add-disclosure-warning')).toHaveCount(0)
