@@ -288,7 +288,7 @@ export default function AdminMatchingParticipantsTab({
                       <td data-testid="admin-participant-activity" style={{ ...peopleTd, color: 'var(--text-muted)', ...(expanded ? { borderBottomColor: 'transparent' } : {}) }}>
                         {participant.lastActivityAt ? (
                           <>
-                            <span style={{ whiteSpace: 'nowrap' }}>{new Date(participant.lastActivityAt).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                            <span style={{ whiteSpace: 'nowrap' }}>{formatShortDateTime(participant.lastActivityAt)}</span>
                             <div>{getUserActivityDisplay(participant.lastActivityType).label}</div>
                           </>
                         ) : '—'}
