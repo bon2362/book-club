@@ -1,6 +1,7 @@
 'use client'
 
 import { getUserActivityDisplay } from '@/lib/user-activity-display'
+import { matchingEventTypeLabel } from '@/lib/matching/matching-event-display'
 
 import { Fragment, useState } from 'react'
 import {
@@ -289,7 +290,9 @@ export default function AdminMatchingParticipantsTab({
                         {participant.lastActivityAt ? (
                           <>
                             <span style={{ whiteSpace: 'nowrap' }}>{formatShortDateTime(participant.lastActivityAt)}</span>
-                            <div>{getUserActivityDisplay(participant.lastActivityType).label}</div>
+                            <div>{participant.lastActivitySource === 'matching' && participant.lastActivityType
+                              ? `Матчинг: ${matchingEventTypeLabel(participant.lastActivityType)}`
+                              : getUserActivityDisplay(participant.lastActivityType).label}</div>
                           </>
                         ) : '—'}
                       </td>

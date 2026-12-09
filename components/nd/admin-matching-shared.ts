@@ -29,6 +29,7 @@ export interface Participant {
   name: string | null
   lastActivityAt?: string | null
   lastActivityType?: string | null
+  lastActivitySource?: 'site' | 'matching'
   role: 'active' | 'observer'
   /** Set when the organiser released this participant's circle to reading. Absent on responses from an older deploy. */
   completedAt?: string | null

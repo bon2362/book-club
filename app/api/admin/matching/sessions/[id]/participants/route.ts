@@ -8,6 +8,7 @@ import {
   books,
   matchingBookAssignments,
   matchingBookIntents,
+  matchingEvents,
   matchingSessionParticipants,
   signupBooks,
   users,
@@ -17,6 +18,7 @@ import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm'
 import { runMatchingTransition } from '@/lib/matching/session-transition-db'
 import { transitionError } from '@/lib/matching/transition-http'
 import { fetchOnlineParticipantRefs } from '@/lib/matching/presence'
+import { mergeParticipantActivity } from '@/lib/matching/participant-activity'
 
 interface Params { params: { id: string } }
 
@@ -43,7 +45,7 @@ export async function GET(_req: NextRequest, { params }: Params) {
     .where(eq(matchingSessionParticipants.sessionId, sessionId))
     .orderBy(matchingSessionParticipants.joinedAt)
 
-  const [assignmentRows, intentRows, personalListRows] = await Promise.all([
+  const [assignmentRows, intentRows, personalListRows, activityRows] = await Promise.all([
     db.select({ userId: matchingBookAssignments.userId, title: books.title })
       .from(matchingBookAssignments)
       .innerJoin(books, eq(matchingBookAssignments.bookId, books.id))
@@ -70,6 +72,17 @@ export async function GET(_req: NextRequest, { params }: Params) {
         inArray(signupBooks.userId, participants.map((participant) => participant.userId)),
         or(isNull(signupBooks.personalStatus), eq(signupBooks.personalStatus, 'reading')),
       )),
+    db.select({
+      subjectUserId: matchingEvents.subjectUserId,
+      actorUserId: matchingEvents.actorUserId,
+      source: matchingEvents.source,
+      eventType: matchingEvents.eventType,
+      occurredAt: matchingEvents.occurredAt,
+      metadata: matchingEvents.metadata,
+    }).from(matchingEvents).where(and(
+      eq(matchingEvents.sessionId, sessionId),
+      inArray(matchingEvents.subjectUserId, participants.map((participant) => participant.userId)),
+    )),
   ])
   const assignedUserIds = new Set(assignmentRows.map((row) => row.userId))
   const choicesByUserId = new Map(participants.map((participant) => [participant.userId, {
@@ -90,6 +103,7 @@ export async function GET(_req: NextRequest, { params }: Params) {
   }
   const data = participants.map((participant) => ({
     ...participant,
+    ...mergeParticipantActivity(participant.userId, participant, activityRows),
     role: assignedUserIds.has(participant.userId) ? ('observer' as const) : ('active' as const),
     choices: choicesByUserId.get(participant.userId)!,
     wishlist: (wishlistByUserId.get(participant.userId) ?? []).sort((a, b) => (
