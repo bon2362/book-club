@@ -11,8 +11,9 @@ import {
   matchingSessionParticipants,
   signupBooks,
   users,
+  userActivityEvents,
 } from '@/lib/db/schema'
-import { and, eq, inArray, isNull, or } from 'drizzle-orm'
+import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm'
 import { runMatchingTransition } from '@/lib/matching/session-transition-db'
 import { transitionError } from '@/lib/matching/transition-http'
 import { fetchOnlineParticipantRefs } from '@/lib/matching/presence'
@@ -34,6 +35,8 @@ export async function GET(_req: NextRequest, { params }: Params) {
       joinedAt: matchingSessionParticipants.joinedAt,
       completedAt: matchingSessionParticipants.completedAt,
       name: users.name,
+      lastActivityAt: users.lastActivityAt,
+      lastActivityType: sql<string | null>`(select ${userActivityEvents.type} from ${userActivityEvents} where ${userActivityEvents.userId} = ${users.id} order by ${userActivityEvents.occurredAt} desc limit 1)`,
     })
     .from(matchingSessionParticipants)
     .leftJoin(users, eq(matchingSessionParticipants.userId, users.id))

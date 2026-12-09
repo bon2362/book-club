@@ -1,5 +1,7 @@
 'use client'
 
+import { getUserActivityDisplay } from '@/lib/user-activity-display'
+
 import { Fragment, useState } from 'react'
 import {
   disclosureBlock,
@@ -183,6 +185,7 @@ export default function AdminMatchingParticipantsTab({
                 <th style={th}>Роль</th>
                 <th style={th}>Источник</th>
                 <th style={th}>Вступил</th>
+                <th style={th}>Последняя активность</th>
                 <th style={th}><span className="sr-only">Действие</span></th>
               </tr>
             </thead>
@@ -282,6 +285,14 @@ export default function AdminMatchingParticipantsTab({
                       <td style={{ ...peopleTd, color: 'var(--text-muted)', whiteSpace: 'nowrap', ...(expanded ? { borderBottomColor: 'transparent' } : {}) }}>
                         {formatShortDateTime(participant.joinedAt)}
                       </td>
+                      <td data-testid="admin-participant-activity" style={{ ...peopleTd, color: 'var(--text-muted)', ...(expanded ? { borderBottomColor: 'transparent' } : {}) }}>
+                        {participant.lastActivityAt ? (
+                          <>
+                            <span style={{ whiteSpace: 'nowrap' }}>{new Date(participant.lastActivityAt).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                            <div>{getUserActivityDisplay(participant.lastActivityType).label}</div>
+                          </>
+                        ) : '—'}
+                      </td>
                       <td style={{ ...peopleTd, textAlign: 'right', ...(expanded ? { borderBottomColor: 'transparent' } : {}) }}>
                         {canMutate && (
                           <button
@@ -304,7 +315,7 @@ export default function AdminMatchingParticipantsTab({
                     {expanded && hasBooks && (
                       <tr id={booksId}>
                         <td
-                          colSpan={5}
+                          colSpan={6}
                           style={{
                             padding: '2px 0 16px',
                             background: 'var(--surface-soft)',

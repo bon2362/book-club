@@ -27,6 +27,8 @@ export interface Participant {
   joinSource: 'self' | 'admin'
   joinedAt: string
   name: string | null
+  lastActivityAt?: string | null
+  lastActivityType?: string | null
   role: 'active' | 'observer'
   /** Set when the organiser released this participant's circle to reading. Absent on responses from an older deploy. */
   completedAt?: string | null

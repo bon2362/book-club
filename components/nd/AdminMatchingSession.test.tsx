@@ -43,6 +43,8 @@ const PARTICIPANTS = [
     joinSource: 'self' as const,
     joinedAt: '2026-06-01T11:00:00Z',
     name: 'Иван Петров',
+    lastActivityAt: '2026-06-02T11:00:00Z',
+    lastActivityType: 'site_visit',
     role: 'active' as const,
     choices: { hard: ['Моби Дик'], conditional: ['Сто лет одиночества'], assigned: [] },
     wishlist: [{ title: 'Моби Дик', rank: 1 }, { title: 'Редкая книга', rank: 2 }],
@@ -246,9 +248,11 @@ describe('AdminMatchingSession', () => {
     await within(people).findByText('Иван Петров')
 
     const headers = within(people).getAllByRole('columnheader').map((cell) => cell.textContent)
-    expect(headers).toEqual(['Имя', 'Роль', 'Источник', 'Вступил', 'Действие'])
+    expect(headers).toEqual(['Имя', 'Роль', 'Источник', 'Вступил', 'Последняя активность', 'Действие'])
     expect(within(people).getByText('Иван Петров').closest('a')).toHaveAttribute('href', '/matching?as=user-1')
     expect(within(people).getByTestId('admin-participant-online-dot')).toBeInTheDocument()
+    expect(within(people).getByText('Пользователь заходил на сайт')).toBeInTheDocument()
+    expect(within(people).getAllByTestId('admin-participant-activity')[1]).toHaveTextContent('—')
     expect(within(people).getAllByTestId('admin-participant-source').map((cell) => cell.textContent)).toEqual(['сам', 'админ'])
     expect(screen.queryByText(/Admininstrator/)).not.toBeInTheDocument()
     expect(within(people).getByText('активный')).toBeInTheDocument()
