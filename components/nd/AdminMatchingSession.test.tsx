@@ -4,6 +4,7 @@
 import React from 'react'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import AdminMatchingSession from './AdminMatchingSession'
+import { formatShortDateTime } from './admin-matching-shared'
 
 jest.mock('./SummaryMarkdown', () => ({
   __esModule: true,
@@ -252,6 +253,7 @@ describe('AdminMatchingSession', () => {
     expect(within(people).getByText('Иван Петров').closest('a')).toHaveAttribute('href', '/matching?as=user-1')
     expect(within(people).getByTestId('admin-participant-online-dot')).toBeInTheDocument()
     expect(within(people).getByText('Пользователь заходил на сайт')).toBeInTheDocument()
+    expect(within(people).getAllByTestId('admin-participant-activity')[0]).toHaveTextContent(formatShortDateTime('2026-06-02T11:00:00Z'))
     expect(within(people).getAllByTestId('admin-participant-activity')[1]).toHaveTextContent('—')
     expect(within(people).getAllByTestId('admin-participant-source').map((cell) => cell.textContent)).toEqual(['сам', 'админ'])
     expect(screen.queryByText(/Admininstrator/)).not.toBeInTheDocument()
