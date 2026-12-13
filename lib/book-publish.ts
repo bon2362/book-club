@@ -88,12 +88,29 @@ export async function publishSubmissionAsBook(
     .set({ bookId })
     .where(eq(bookSubmissions.id, submission.id))
 
+  // Serialize with priority replacement for this user, including the empty-list case.
+  await dbClient.execute(sql`SELECT id FROM "user" WHERE id = ${submission.userId} FOR UPDATE`)
+
   // Sign up the submitter when the author account still exists.
   // Admin approval should not fail if a test or deleted account removed it first.
   await dbClient.execute(sql`
     INSERT INTO signup_books (user_id, book_id)
     SELECT ${submission.userId}, ${bookId}
     WHERE EXISTS (SELECT 1 FROM "user" WHERE id = ${submission.userId})
+    ON CONFLICT (user_id, book_id) DO NOTHING
+  `)
+
+  // Existing reading/read statuses stay untouched. Re-approval also leaves any
+  // existing rank in place, while repairing an unranked wishlist entry.
+  await dbClient.execute(sql`
+    INSERT INTO book_priorities (user_id, book_id, rank, rank_source)
+    SELECT ${submission.userId}, ${bookId},
+      COALESCE((SELECT MAX(rank) FROM book_priorities WHERE user_id = ${submission.userId}), 0) + 1,
+      'auto'
+    WHERE EXISTS (
+      SELECT 1 FROM signup_books
+      WHERE user_id = ${submission.userId} AND book_id = ${bookId} AND personal_status IS NULL
+    )
     ON CONFLICT (user_id, book_id) DO NOTHING
   `)
 
