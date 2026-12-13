@@ -77,6 +77,14 @@ describe('publishSubmissionAsBook', () => {
     expect(dbMocks.insert).not.toHaveBeenCalledWith(books)
   })
 
+  it('propagates a priority write failure so approval can roll back', async () => {
+    dbMocks.limit.mockResolvedValue([{ bookId: 'book-1' }])
+    dbMocks.execute.mockResolvedValueOnce(undefined).mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('priority write failed'))
+
+    await expect(publishSubmissionAsBook(submission)).rejects.toThrow('priority write failed')
+  })
+
   it('creates a book without migration-only fields for a first approval', async () => {
     dbMocks.limit.mockResolvedValue([])
 

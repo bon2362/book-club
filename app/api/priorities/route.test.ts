@@ -193,6 +193,30 @@ describe('PUT /api/priorities', () => {
     expect(mockTrackPrioritiesUpdated).toHaveBeenCalledWith('user-1', 2)
   })
 
+  it('сохраняет в конце книги, отсутствующие в устаревшем порядке', async () => {
+    mockAuth.mockResolvedValue({ user: { id: 'user-1' } })
+    ;(db.select as jest.Mock)
+      .mockReturnValueOnce({ from: jest.fn().mockReturnValue({ where: jest.fn().mockResolvedValue([{ id: 'book-a' }]) }) })
+      .mockReturnValueOnce({ from: jest.fn().mockReturnValue({ where: jest.fn().mockReturnValue({ for: jest.fn().mockResolvedValue([{ id: 'user-1' }]) }) }) })
+      .mockReturnValueOnce({ from: jest.fn().mockReturnValue({ where: jest.fn().mockReturnValue({ orderBy: jest.fn().mockReturnValue({ for: jest.fn().mockResolvedValue([
+        { bookId: 'book-b', rank: 3, rankSource: 'auto' },
+        { bookId: 'book-a', rank: 1, rankSource: 'manual' },
+        { bookId: 'book-c', rank: 2, rankSource: 'manual' },
+      ]) }) }) }) })
+    const insert = { values: jest.fn().mockResolvedValue(undefined) }
+    ;(db.insert as jest.Mock).mockReturnValue(insert)
+    ;(db.delete as jest.Mock).mockReturnValue({ where: jest.fn().mockResolvedValue(undefined) })
+    ;(db.update as jest.Mock).mockReturnValue({ set: jest.fn().mockReturnThis(), where: jest.fn().mockResolvedValue(undefined) })
+
+    const res = await PUT(makePut({ bookIds: ['book-a'] }))
+    expect(res.status).toBe(200)
+    expect(insert.values).toHaveBeenCalledWith([
+      expect.objectContaining({ bookId: 'book-a', rank: 1, rankSource: 'manual' }),
+      expect.objectContaining({ bookId: 'book-c', rank: 2, rankSource: 'manual' }),
+      expect.objectContaining({ bookId: 'book-b', rank: 3, rankSource: 'auto' }),
+    ])
+  })
+
   it('блокирует строку пользователя перед заменой пустого списка рангов', async () => {
     mockAuth.mockResolvedValue({ user: { id: 'user-1' } })
     const userLock = {

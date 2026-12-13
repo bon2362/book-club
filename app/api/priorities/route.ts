@@ -95,18 +95,27 @@ export async function PUT(req: NextRequest) {
 
         // Keep the deterministic priority-row lock for replacements that do
         // have rows, so the delete+insert sequence remains serialized there.
-        await tx
-          .select({ bookId: bookPriorities.bookId })
+        const existing = await tx
+          .select({ bookId: bookPriorities.bookId, rank: bookPriorities.rank, rankSource: bookPriorities.rankSource })
           .from(bookPriorities)
           .where(eq(bookPriorities.userId, userId))
           .orderBy(bookPriorities.bookId)
           .for('update')
+        // A stale client may not know about a book added since it loaded.
+        // Keep omitted books at the end, preserving their existing order/source.
+        const requestedSet = new Set(validBookIds)
+        const omitted = existing.filter(row => !requestedSet.has(row.bookId))
+          .sort((a, b) => a.rank - b.rank || a.bookId.localeCompare(b.bookId))
+        const ordered = [
+          ...validBookIds.map(bookId => ({ bookId, rankSource: 'manual' as const })),
+          ...omitted.map(row => ({ bookId: row.bookId, rankSource: row.rankSource })),
+        ]
         await tx.delete(bookPriorities).where(eq(bookPriorities.userId, userId))
-        await tx.insert(bookPriorities).values(validBookIds.map((bookId, index) => ({
+        await tx.insert(bookPriorities).values(ordered.map((item, index) => ({
           userId,
-          bookId,
+          bookId: item.bookId,
           rank: index + 1,
-          rankSource: 'manual' as const,
+          rankSource: item.rankSource,
           updatedAt: now,
         })))
         await tx.update(users).set({ prioritiesSet: true }).where(eq(users.id, userId))

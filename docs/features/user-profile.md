@@ -23,3 +23,5 @@
 - `app/api/priorities/route.ts` — GET/POST ранжирования книг
 - `app/api/feedback/route.ts` — приём фидбека (email + БД)
 - `lib/db/schema.ts` — таблицы `users` (профиль и contacts), `user_identities` (способы входа), `book_priorities`, `signup_books`, `feedback`
+
+При сохранении приоритетов из устаревшей вкладки книги, добавленные позже и отсутствующие в запросе, сохраняются в конце в прежнем относительном порядке; автоматические ранги сохраняют свой источник.

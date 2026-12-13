@@ -117,16 +117,25 @@ test('успешная отправка: полная заявка → подт�
   await expect(page.getByRole('dialog')).not.toBeVisible()
 })
 
-test('одобрение заявки автоматически записывает автора на предложенную книгу', async ({ page }) => {
+test('одобрение заявки автоматически записывает автора на предложенную книгу', async ({ page, createTestBook, dbExec, auditCleanup }) => {
+  test.setTimeout(120_000)
   const unique = Date.now()
   const title = `E2E Auto Signup ${unique}`
   const userEmail = `e2e-submit-auto-${unique}@test.invalid`
   const userName = `E2E Submit Auto ${unique}`
 
+  const existingBook = await createTestBook()
+  dbExec.registerCleanup('DELETE FROM books WHERE title = $1 AND source = $2', [title, 'submission'])
+
   try {
-    await page.request.post('/api/test/session', {
+    const userSession = await page.request.post('/api/test/session', {
       data: { email: userEmail, name: userName },
     })
+    auditCleanup.trackUser((await userSession.json()).userId)
+    const seedRes = await page.request.post('/api/test/signup', {
+      data: { email: userEmail, name: userName, contacts: '', selectedBookIds: [existingBook.id] },
+    })
+    expect(seedRes.ok()).toBeTruthy()
 
     const submitRes = await page.request.post('/api/submissions', {
       data: {
@@ -138,9 +147,10 @@ test('одобрение заявки автоматически записыв�
     expect(submitRes.ok()).toBeTruthy()
     const submitData = await submitRes.json()
 
-    await page.request.post('/api/test/session', {
+    const adminSession = await page.request.post('/api/test/session', {
       data: { email: ADMIN_EMAIL, name: 'E2E Submit Admin', isAdmin: true },
     })
+    auditCleanup.trackUser((await adminSession.json()).userId)
     const approveRes = await page.request.patch(`/api/admin/submissions/${submitData.data.id}`, {
       data: { status: 'approved' },
     })
@@ -161,6 +171,52 @@ test('одобрение заявки автоматически записыв�
 
     const userState = await (await page.request.get(`/api/test/user?email=${encodeURIComponent(userEmail)}`)).json()
     expect(userState.signupBooks).toContain(title)
+    const priorities = await (await page.request.get('/api/priorities')).json()
+    expect(priorities.map((row: { bookName: string; rank: number }) => [row.bookName, row.rank]))
+      .toEqual([[existingBook.title, 1], [title, 2]])
+    const publishedBook = priorities.find((row: { bookName: string }) => row.bookName === title)
+    expect(publishedBook).toBeTruthy()
+    // A stale tab can save the old list after the approval completed.
+    expect((await page.request.put('/api/priorities', {
+      data: { bookIds: [existingBook.id] },
+    })).ok()).toBeTruthy()
+    const afterStaleSave = await (await page.request.get('/api/priorities')).json()
+    expect(afterStaleSave.map((row: { bookName: string; rank: number }) => [row.bookName, row.rank]))
+      .toEqual([[existingBook.title, 1], [title, 2]])
+    expect((await page.request.put('/api/priorities', {
+      data: { bookIds: [publishedBook.bookId, existingBook.id] },
+    })).ok()).toBeTruthy()
+
+    // Editing an already approved submission must preserve a manual order.
+    await page.goto('about:blank')
+    await page.request.post('/api/test/session', {
+      data: { email: ADMIN_EMAIL, name: 'E2E Submit Admin', isAdmin: true },
+    })
+    expect((await page.request.patch(`/api/admin/submissions/${submitData.data.id}`, {
+      data: { whyRead: 'Обновлённое описание' },
+    })).ok()).toBeTruthy()
+    await page.request.post('/api/test/session', { data: { email: userEmail, name: userName } })
+    const reordered = await (await page.request.get('/api/priorities')).json()
+    expect(reordered.map((row: { bookName: string; rank: number }) => [row.bookName, row.rank]))
+      .toEqual([[title, 1], [existingBook.title, 2]])
+
+    // A book already marked as reading must not be put back in the wishlist.
+    expect((await page.request.patch(`/api/signup-books/${publishedBook.bookId}/status`, {
+      data: { status: 'reading' },
+    })).ok()).toBeTruthy()
+    await page.request.post('/api/test/session', {
+      data: { email: ADMIN_EMAIL, name: 'E2E Submit Admin', isAdmin: true },
+    })
+    expect((await page.request.patch(`/api/admin/submissions/${submitData.data.id}`, {
+      data: { whyRead: 'Ещё одно изменение' },
+    })).ok()).toBeTruthy()
+    await page.request.post('/api/test/session', { data: { email: userEmail, name: userName } })
+    await page.goto('/')
+    await page.reload()
+    const afterReading = await (await page.request.get('/api/priorities')).json()
+    expect(afterReading.map((row: { bookName: string }) => row.bookName)).toEqual([existingBook.title])
+    const afterReadingState = await (await page.request.get(`/api/test/user?email=${encodeURIComponent(userEmail)}`)).json()
+    expect(afterReadingState.signups).toContainEqual({ bookId: publishedBook.bookId, personalStatus: 'reading' })
   } finally {
     await page.request.delete('/api/test/session', {
       data: { email: userEmail },
