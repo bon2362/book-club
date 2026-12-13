@@ -43,24 +43,23 @@ function plainBooks(titles: string[]): Array<{ title: string; rank: number | nul
 
 /** Шесть групп книг участника. Пустые не рендерятся. */
 export function participantBookGroups(participant: Participant): BookGroupData[] {
-  const isReleased = Boolean(participant.completedAt)
   const wishlist = participant.wishlist ?? []
   const ranked = wishlist
     .filter((book) => book.rank !== null)
     .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
   const unranked = wishlist.filter((book) => book.rank === null)
   const groups: BookGroupData[] = [
-    { key: 'want', label: 'Хочу читать', tone: 'var(--text-body)', items: ranked },
-    { key: 'unranked', label: 'Без приоритета', tone: 'var(--text-body)', items: unranked },
-    { key: 'hard', label: 'Записался:ась', tone: 'var(--text)', items: plainBooks(participant.choices.hard) },
-    { key: 'conditional', label: 'Авто-запись', tone: 'var(--accent)', items: plainBooks(participant.choices.conditional) },
+    { key: 'want', label: 'Личный список · с приоритетом', tone: 'var(--text-body)', items: ranked },
+    { key: 'unranked', label: 'Личный список · без приоритета', tone: 'var(--text-body)', items: unranked },
+    { key: 'hard', label: 'Окончательная запись на подбор', tone: 'var(--text)', items: plainBooks(participant.choices.hard) },
+    { key: 'conditional', label: 'Автозапись на подбор', tone: 'var(--accent)', items: plainBooks(participant.choices.conditional) },
     {
       key: 'assigned',
-      label: isReleased ? 'Читает' : 'В круге',
+      label: 'Назначен:а на книгу',
       tone: 'var(--success)',
       items: plainBooks(participant.choices.assigned),
     },
-    { key: 'reading', label: 'Читает сейчас', tone: 'var(--success)', items: plainBooks(participant.readingNow ?? []) },
+    { key: 'reading', label: 'Личный статус · читает', tone: 'var(--success)', items: plainBooks(participant.readingNow ?? []) },
   ]
   return groups.filter((group) => group.items.length > 0)
 }
@@ -90,7 +89,7 @@ function ParticipantBooks({ groups }: { groups: BookGroupData[] }) {
             borderTop: index === 0 ? undefined : '1px solid var(--hair)',
           }}
         >
-          <div style={{ ...microLabel, fontSize: '0.58rem', color: group.tone, paddingTop: '0.18rem' }}>
+          <div style={{ ...microLabel, fontSize: '0.58rem', color: group.tone, paddingTop: '0.18rem', overflowWrap: 'anywhere' }}>
             {group.label}
           </div>
           <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
@@ -178,7 +177,7 @@ export default function AdminMatchingParticipantsTab({
       {!loading && participants.length === 0 && <p style={quietText}>Нет участников.</p>}
 
       {participants.length > 0 && (
-        <div style={{ overflowX: 'auto' }}>
+        <div style={{ overflowX: 'auto', maxWidth: '100%', minWidth: 0 }}>
           <table style={table} data-testid="admin-matching-participants">
             <thead>
               <tr>
@@ -187,7 +186,7 @@ export default function AdminMatchingParticipantsTab({
                 <th style={th}>Источник</th>
                 <th style={th}>Вступил</th>
                 <th style={th}>Последняя активность</th>
-                <th style={th}><span className="sr-only">Действие</span></th>
+                <th style={{ ...th, position: 'relative' }}><span className="sr-only">Действие</span></th>
               </tr>
             </thead>
             <tbody>
