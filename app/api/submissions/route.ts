@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
   const userId = session.user.id
 
   const body = await req.json()
-  const { title, author, whyRead, topic, pages, publishedDate, textUrl, description, coverUrl } = body
+  const { title, author, whyRead, topic, pages, publishedDate, textUrl, description, coverUrl, recommendationLink } = body
 
   if (!title) {
     return NextResponse.json({ error: 'title is required' }, { status: 400 })
@@ -44,6 +44,10 @@ export async function POST(req: NextRequest) {
   }
   if (!whyRead) {
     return NextResponse.json({ error: 'whyRead is required' }, { status: 400 })
+  }
+
+  if (recommendationLink != null && typeof recommendationLink !== 'string') {
+    return NextResponse.json({ error: 'recommendationLink must be a string' }, { status: 400 })
   }
 
   const result = await withAuditContext(
@@ -64,6 +68,7 @@ export async function POST(req: NextRequest) {
         textUrl: textUrl ?? null,
         description: description ?? null,
         coverUrl: coverUrl ?? null,
+        recommendationLink: recommendationLink?.trim() || null,
       }).returning()
       return rows
     },

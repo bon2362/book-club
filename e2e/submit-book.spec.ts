@@ -84,20 +84,24 @@ test('авторизованный: форма открывается по кн�
 // заполнить обязательные + опциональные поля → подтверждение → «Закрыть».
 // Покрывает прежние «подтверждение», «кнопка Закрыть в success» и
 // «полностью заполненная заявка».
-test('успешная отправка: полная заявка → подтверждение → закрытие', async ({ page }) => {
+test('успешная отправка: полная заявка → подтверждение → закрытие', async ({ page, dbExec }) => {
   const sessionRes = await page.request.post('/api/test/session', {
     data: { email: TEST_EMAIL, name: TEST_NAME },
   })
   expect(sessionRes.ok()).toBeTruthy()
+  const { userId } = await sessionRes.json()
+  await dbExec('UPDATE "user" SET contacts = $1 WHERE id = $2', ['@e2e_submit', userId])
   await page.goto('/')
-  await waitAndCloseContactsForm(page)
+  await waitForHydration(page)
 
+  const title = `Мастер и Маргарита ${Date.now()}`
+  const recommendation = 'Почему стоит читать роман https://example.com/review'
   const btn = page.getByRole('button', { name: /предложить книгу/i }).first()
   await btn.click()
   await expect(page.locator('#sb-title')).toBeVisible()
 
   // Обязательные поля
-  await page.fill('#sb-title', 'Мастер и Маргарита')
+  await page.fill('#sb-title', title)
   await page.fill('#sb-author', 'Михаил Булгаков')
   await page.fill('#sb-why-read', 'Классика русской литературы, фантастика и сатира')
 
@@ -105,16 +109,42 @@ test('успешная отправка: полная заявка → подт�
   await page.fill('#sb-pages', '480')
   await page.fill('#sb-published-date', '1967')
   await page.fill('#sb-description', 'Роман о визите дьявола в Москву 1930-х годов')
+  await page.getByLabel('Ссылка на рекомендацию').fill(recommendation)
 
-  await page.click('button[type="submit"]')
+  const form = page.getByRole('dialog', { name: 'Предложить книгу' })
+  await form.getByRole('button', { name: 'Отправить заявку' }).click()
 
   // Подтверждение
   await expect(page.getByText('Заявка принята!')).toBeVisible({ timeout: 10000 })
   await expect(page.getByText(/рассмотрим/i)).toBeVisible()
 
   // Кнопка «Закрыть» в success-стейте закрывает диалог
-  await page.locator('button', { hasText: 'Закрыть' }).click()
-  await expect(page.getByRole('dialog')).not.toBeVisible()
+  await form.getByRole('button', { name: 'Закрыть', exact: true }).filter({ hasText: 'Закрыть' }).click()
+  await expect(form).not.toBeVisible()
+
+  const adminSession = await page.request.post('/api/test/session', {
+    data: { email: ADMIN_EMAIL, name: 'E2E Submit Admin', isAdmin: true },
+  })
+  expect(adminSession.ok()).toBeTruthy()
+  await page.goto('/admin?tab=submissions')
+  const row = page.getByRole('row').filter({ hasText: title })
+  await row.click()
+  const recommendationField = page.getByLabel('Ссылка на рекомендацию')
+  await expect(recommendationField).toHaveValue(recommendation)
+  const edited = 'Обновлённая рекомендация https://example.com/review'
+  await recommendationField.fill(edited)
+  const save = page.getByRole('button', { name: 'Сохранить', exact: true })
+  const [saved] = await Promise.all([
+    page.waitForResponse(response => response.request().method() === 'PATCH'
+      && new URL(response.url()).pathname.startsWith('/api/admin/submissions/')),
+    save.click(),
+  ])
+  expect(saved.ok()).toBeTruthy()
+  await expect(save).not.toBeVisible()
+
+  await page.reload()
+  await row.click()
+  await expect(recommendationField).toHaveValue(edited)
 })
 
 test('одобрение заявки автоматически записывает автора на предложенную книгу', async ({ page, createTestBook, dbExec, auditCleanup }) => {
@@ -142,6 +172,7 @@ test('одобрение заявки автоматически записыв�
         title,
         author: 'E2E Автор',
         whyRead: 'Проверяем автозапись автора заявки после одобрения',
+        recommendationLink: 'Комментарий эксперта https://example.com/review',
       },
     })
     expect(submitRes.ok()).toBeTruthy()
@@ -168,6 +199,8 @@ test('одобрение заявки автоматически записыв�
     await page.reload()
     await waitForHydration(page)
     await expect(book.getByRole('button', { name: /в вашем списке/i })).toBeVisible({ timeout: 10000 })
+    await expect(book.getByRole('link', { name: 'Комментарий эксперта' }))
+      .toHaveAttribute('href', 'https://example.com/review')
 
     const userState = await (await page.request.get(`/api/test/user?email=${encodeURIComponent(userEmail)}`)).json()
     expect(userState.signupBooks).toContain(title)

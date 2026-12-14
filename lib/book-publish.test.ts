@@ -56,6 +56,7 @@ const submission = {
   description: 'Description',
   coverUrl: null,
   whyRead: 'Why',
+  recommendationLink: 'https://example.com/review',
 }
 
 describe('publishSubmissionAsBook', () => {
@@ -98,6 +99,7 @@ describe('publishSubmissionAsBook', () => {
       author: 'Author',
       source: 'submission',
       visibility: 'published',
+      recommendationLink: 'Читать рекомендацию https://example.com/review',
     })
     expect(values).not.toHaveProperty('canonicalKey')
     expect(values).not.toHaveProperty('sourceSubmissionId')

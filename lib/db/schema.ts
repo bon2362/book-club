@@ -114,6 +114,7 @@ export const bookSubmissions = pgTable('book_submissions', {
   textUrl:       text('text_url'),
   description:   text('description'),
   coverUrl:      text('cover_url'),
+  recommendationLink: text('recommendation_link'),
   whyRead:          text('why_read').notNull(),
   status:           text('status').notNull().default('pending'),
   rejectionReason:  text('rejection_reason'),
