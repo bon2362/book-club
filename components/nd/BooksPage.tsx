@@ -263,15 +263,19 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
     return getUniqueAuthors(books)
   }, [books])
 
-  const filteredBooks = useMemo(() => {
+  const matchingBooks = useMemo(() => {
     let result = searchBooks(books, query)
     if (filterTag) result = result.filter(b => b.tags.includes(filterTag))
     if (filterAuthor) result = result.filter(b => bookMatchesAuthor(b, filterAuthor))
-    result = result.filter(b => showRead ? b.status === 'read' : b.status !== 'read')
     if (showMyBooks) result = result.filter(b => selectedBooks.includes(b.id))
     if (showNew) result = result.filter(b => b.isNew)
     return result
-  }, [books, query, filterTag, filterAuthor, showRead, showMyBooks, showNew, selectedBooks])
+  }, [books, query, filterTag, filterAuthor, showMyBooks, showNew, selectedBooks])
+
+  const filteredBooks = useMemo(() => (
+    matchingBooks.filter(book => (book.status === 'read') === showRead)
+  ), [matchingBooks, showRead])
+  const hiddenReadCount = !showRead && filteredBooks.length === 0 ? matchingBooks.length : 0
 
   filteredCountRef.current = filteredBooks.length
 
@@ -411,6 +415,12 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
       setSelectedBooks(confirmedBooksRef.current)
       throw err
     }
+  }
+
+  function changeReadFilter(next: boolean) {
+    trackFilterChange('read', String(next))
+    setShowRead(next)
+    setPrefCookie('show_read', String(next))
   }
 
   function chipStyle(active: boolean): React.CSSProperties {
@@ -568,7 +578,7 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
                 )}
                 {hasReadBooks && (
                   <button
-                    onClick={() => { trackFilterChange('read', String(!showRead)); setShowRead(v => { const next = !v; setPrefCookie('show_read', String(next)); return next }) }}
+                    onClick={() => changeReadFilter(!showRead)}
                     style={chipStyle(showRead)}
                   >
                     {showRead ? '✓ Прочитанные' : 'Прочитанные'}
@@ -604,9 +614,14 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
       {/* Books */}
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '1.5rem' }}>
         {filteredBooks.length === 0 ? (
-          <p style={{ fontFamily: 'var(--nd-sans), system-ui, sans-serif', fontSize: '0.875rem', color: 'var(--text-muted)', textAlign: 'center', padding: '3rem 0' }}>
-            Ничего не найдено
-          </p>
+          <div style={{ fontFamily: 'var(--nd-sans), system-ui, sans-serif', fontSize: '0.875rem', color: 'var(--text-muted)', textAlign: 'center', padding: '3rem 0' }}>
+            <p>{hiddenReadCount > 0 ? 'Совпадения есть в прочитанных' : 'Ничего не найдено'}</p>
+            {hiddenReadCount > 0 && (
+              <button type="button" style={{ ...chipStyle(false), marginTop: '0.75rem' }} onClick={() => changeReadFilter(true)}>
+                Показать прочитанные ({hiddenReadCount})
+              </button>
+            )}
+          </div>
         ) : (
           <>
             <div className="catalog-desktop" data-testid="catalog-desktop">
