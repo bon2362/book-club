@@ -41,6 +41,55 @@ test.describe('Matching strip layout', () => {
   })
 })
 
+test('read results shortcut keeps catalog filters and counts matching books', async ({
+  page,
+  createTestBook,
+  dbExec,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const author = `E2E Read Author ${Date.now()}`
+  const query = 'Архив'
+  const topic = 'Государство'
+  const matchingBook = await createTestBook({ title: `${query} — нужная книга`, author, tags: [topic] })
+  const otherTopic = await createTestBook({ title: `${query} — другая тема`, author, tags: ['Демократия'] })
+  const otherTitle = await createTestBook({ title: 'Летопись — другое название', author, tags: [topic] })
+  const otherAuthor = await createTestBook({ title: `${query} — другой автор`, author: 'Другой автор', tags: [topic] })
+
+  await dbExec(
+    'update books set reading_status = $1 where id in ($2, $3, $4, $5)',
+    ['read', matchingBook.id, otherTopic.id, otherTitle.id, otherAuthor.id],
+  )
+
+  await page.goto('/')
+  await waitForHydration(page)
+  const search = page.getByPlaceholder('Поиск по названию или автору…')
+  const authorFilter = page.locator('.filters-select-author')
+  const topicFilter = page.locator('.filters-select-tag')
+  const shortcut = page.getByRole('button', { name: /^Показать прочитанные/ })
+  await authorFilter.selectOption(author)
+  await topicFilter.selectOption(topic)
+  await search.fill('Нет совпадений')
+  await expect(page.getByText('Ничего не найдено')).toBeVisible()
+  await expect(shortcut).toHaveCount(0)
+
+  await search.fill(query)
+  await expect(shortcut).toHaveText('Показать прочитанные (1)')
+  const box = (await shortcut.boundingBox())!
+  expect(box.x).toBeGreaterThanOrEqual(0)
+  expect(box.x + box.width).toBeLessThanOrEqual(390)
+  await shortcut.click()
+
+  const mobileCatalog = page.getByTestId('catalog-mobile')
+  await expect(mobileCatalog.getByRole('heading', { name: matchingBook.title })).toBeVisible()
+  await expect(mobileCatalog.getByTestId('book-card-mobile')).toHaveCount(1)
+  await expect(authorFilter).toHaveValue(author)
+  await expect(topicFilter).toHaveValue(topic)
+  await expect(search).toHaveValue(query)
+
+  await page.reload()
+  await expect(page.getByRole('button', { name: '✓ Прочитанные' })).toBeVisible()
+})
+
 test.describe('Home submit book CTA layout', () => {
   test('submit book button is compact on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
