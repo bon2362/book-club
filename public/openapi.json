@@ -573,6 +573,10 @@
             "type": "string",
             "nullable": true
           },
+          "recommendationLink": {
+            "type": "string",
+            "nullable": true
+          },
           "whyRead": {
             "type": "string"
           },
@@ -630,6 +634,11 @@
           },
           "coverUrl": {
             "type": "string"
+          },
+          "recommendationLink": {
+            "type": "string",
+            "nullable": true,
+            "description": "Ссылка или текст рекомендации со ссылкой в конце"
           }
         }
       },

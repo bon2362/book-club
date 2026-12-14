@@ -62,12 +62,13 @@ export default function SubmitBookForm({ isOpen, onClose, initialAuthor }: Props
   const [textUrl, setTextUrl] = useState('')
   const [description, setDescription] = useState('')
   const [coverUrl, setCoverUrl] = useState('')
+  const [recommendationLink, setRecommendationLink] = useState('')
   const [whyRead, setWhyRead] = useState('')
 
   // Сколько полей человек успел заполнить перед тем, как закрыть форму.
   // Через ref, чтобы не пересоздавать обработчик закрытия на каждую букву.
   const filledFieldsRef = useRef(0)
-  filledFieldsRef.current = [title, author, pages, publishedDate, textUrl, description, coverUrl, whyRead]
+  filledFieldsRef.current = [title, author, pages, publishedDate, textUrl, description, coverUrl, recommendationLink, whyRead]
     .filter(value => value.trim()).length
 
   const handleClose = useCallback(() => {
@@ -99,6 +100,7 @@ export default function SubmitBookForm({ isOpen, onClose, initialAuthor }: Props
       setTextUrl('')
       setDescription('')
       setCoverUrl('')
+      setRecommendationLink('')
       setWhyRead('')
     } else {
       track('submit_book_form_opened', { prefilled_author: Boolean(initialAuthor) })
@@ -140,6 +142,7 @@ export default function SubmitBookForm({ isOpen, onClose, initialAuthor }: Props
           textUrl: textUrl.trim() || undefined,
           description: description.trim() || undefined,
           coverUrl: coverUrl.trim() || undefined,
+          recommendationLink: recommendationLink.trim() || undefined,
         }),
       })
       if (!res.ok) throw new Error('Submit failed')
@@ -359,6 +362,17 @@ export default function SubmitBookForm({ isOpen, onClose, initialAuthor }: Props
                     onChange={e => setCoverUrl(e.target.value)}
                     placeholder="https://..."
                     style={inputStyle}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="sb-recommendation-link" style={labelStyle}>Ссылка на рекомендацию</label>
+                  <textarea
+                    id="sb-recommendation-link"
+                    value={recommendationLink}
+                    onChange={e => setRecommendationLink(e.target.value)}
+                    placeholder="Текст рекомендации и ссылка или только ссылка"
+                    rows={2}
+                    style={{ ...inputStyle, resize: 'vertical' }}
                   />
                 </div>
               </div>

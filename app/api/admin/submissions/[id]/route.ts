@@ -51,7 +51,11 @@ export async function PATCH(
 
   const { id } = params
   const body = await req.json()
-  const { status, title, author, whyRead, topic, pages, publishedDate, textUrl, description, coverUrl, rejectionReason } = body
+  const { status, title, author, whyRead, topic, pages, publishedDate, textUrl, description, coverUrl, recommendationLink, rejectionReason } = body
+
+  if (recommendationLink != null && typeof recommendationLink !== 'string') {
+    return NextResponse.json({ error: 'recommendationLink must be a string' }, { status: 400 })
+  }
 
   const [existing] = await db
     .select({ title: bookSubmissions.title, status: bookSubmissions.status })
@@ -74,6 +78,7 @@ export async function PATCH(
   if (textUrl !== undefined) updates.textUrl = textUrl
   if (description !== undefined) updates.description = description
   if (coverUrl !== undefined) updates.coverUrl = coverUrl
+  if (recommendationLink !== undefined) updates.recommendationLink = recommendationLink?.trim() || null
   if (rejectionReason !== undefined) updates.rejectionReason = rejectionReason
 
   const updated = await withAuditContext(
@@ -108,6 +113,9 @@ export async function PATCH(
             description: submission.description,
             coverUrl: submission.coverUrl,
             whyRead: submission.whyRead,
+            recommendationLink: submission.bookId && recommendationLink === undefined
+              ? undefined
+              : submission.recommendationLink,
           },
           tx,
         )

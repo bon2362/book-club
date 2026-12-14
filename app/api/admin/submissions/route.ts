@@ -27,6 +27,7 @@ export async function GET() {
       textUrl: bookSubmissions.textUrl,
       description: bookSubmissions.description,
       coverUrl: bookSubmissions.coverUrl,
+      recommendationLink: bookSubmissions.recommendationLink,
       whyRead: bookSubmissions.whyRead,
       status: bookSubmissions.status,
       createdAt: bookSubmissions.createdAt,

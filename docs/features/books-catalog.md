@@ -8,6 +8,7 @@
 - **Видимость** — публичный каталог показывает только `visibility='published'`. Админка показывает все книги, включая `hidden`.
 - **Управление каталогом** — админская вкладка «Каталог» (`AdminBooksCatalog.tsx` + `/api/admin/books`): создание, редактирование, публикация/скрытие.
 - **Approved-заявки** — при approval в `/api/admin/submissions/:id` создаётся `books` row с `source='submission'`, `visibility='published'` (см. `lib/book-publish.ts`).
+- **Рекомендация в заявке** — `book_submissions.recommendation_link` хранит ссылку с необязательным комментарием. При одобрении она переносится в `books.recommendation_link`. Перед первым деплоем примените `drizzle/0068_submission_recommendation_link.sql` через `scripts/apply-migration.mjs`.
 - **Обложки** — `cover_url` хранится прямо на `books`. Загружается админом при создании/редактировании.
 - **CoverImage** — client component (`components/nd/CoverImage.tsx`); показывает обложку если задан `coverUrl`, при ошибке загрузки показывает инициалы автора (`onError`).
 - **BookCard / BookCardMobile** — кнопка «Читать далее» появляется, только если описание фактически обрезано (`scrollHeight > clientHeight`, пересчёт через `ResizeObserver`, хук `components/nd/useDescriptionOverflow.ts`). Порог в 120 символов — лишь догадка до первого замера: сколько текста влезает в строки, зависит от ширины колонки.

@@ -17,6 +17,7 @@ interface SubmissionForPublish {
   description: string | null
   coverUrl: string | null
   whyRead: string
+  recommendationLink?: string | null
 }
 
 /**
@@ -37,6 +38,12 @@ export async function publishSubmissionAsBook(
     .where(eq(bookSubmissions.id, submission.id))
     .limit(1)
 
+  const recommendation = submission.recommendationLink
+  // Catalog cards expect a link label followed by the URL.
+  const recommendationLink = recommendation?.match(/^https?:\/\/\S+$/)
+    ? `Читать рекомендацию ${recommendation}`
+    : recommendation
+
   let bookId: string
   if (existing?.bookId) {
     bookId = existing.bookId
@@ -53,6 +60,7 @@ export async function publishSubmissionAsBook(
         description: submission.description ?? '',
         coverUrl: submission.coverUrl ?? null,
         whyRead: submission.whyRead || null,
+        recommendationLink,
         updatedAt: new Date(),
       })
       .where(eq(books.id, bookId))
@@ -71,7 +79,7 @@ export async function publishSubmissionAsBook(
       description: submission.description ?? '',
       coverUrl: submission.coverUrl ?? null,
       whyRead: submission.whyRead || null,
-      recommendationLink: null,
+      recommendationLink: recommendationLink ?? null,
       readingStatus: null,
       visibility: 'published',
       isNew: true,

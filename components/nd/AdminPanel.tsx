@@ -32,6 +32,7 @@ interface Submission {
   textUrl: string | null
   description: string | null
   coverUrl: string | null
+  recommendationLink: string | null
   whyRead: string
   status: string
   rejectionReason: string | null
@@ -1354,6 +1355,16 @@ export default function AdminPanel({
                                     style={fieldInput}
                                   />
                                 </div>
+                                <label>
+                                  <div style={fieldLabel}>Ссылка на рекомендацию</div>
+                                  <textarea
+                                    value={edits.recommendationLink ?? sub.recommendationLink ?? ''}
+                                    onChange={e => updateSubmissionEdit(sub.id, 'recommendationLink', e.target.value)}
+                                    rows={3}
+                                    placeholder="Текст рекомендации и ссылка или только ссылка"
+                                    style={{ ...fieldInput, resize: 'vertical' }}
+                                  />
+                                </label>
                                 <div>
                                   <div style={fieldLabel}>Ссылка на обложку</div>
                                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
