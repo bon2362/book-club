@@ -1,0 +1,5611 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]: Читательские круги
+      - link "Долгое наступление" [ref=e6] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e7]:
+        - link "Подборки" [ref=e8] [cursor=pointer]:
+          - /url: /collections
+        - button "Предложить книгу" [ref=e10] [cursor=pointer]
+        - button "E2E Telegram User" [ref=e11] [cursor=pointer]
+  - region "Читательские круги" [ref=e12] [cursor=pointer]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: Что это
+      - generic [ref=e15]:
+        - paragraph [ref=e17]: Мы собираемся группами по 3-4 человека читать книги по демократии
+        - generic [ref=e18]:
+          - button "Подробнее ↓" [ref=e19]
+          - button "×" [ref=e20]
+  - generic [ref=e22]:
+    - generic [ref=e23]:
+      - searchbox "Поиск по названию или автору…" [ref=e24]
+      - button "Переключить в таблицу" [ref=e25] [cursor=pointer]:
+        - img [ref=e26]
+    - generic [ref=e30]:
+      - combobox [ref=e31] [cursor=pointer]:
+        - 'option "Тема: все" [selected]'
+        - option "Государство"
+        - option "Демократия"
+        - option "Капитализм"
+        - option "Левая идея"
+        - option "Народные движения"
+        - option "Путинизм"
+        - option "государство"
+        - option "институты"
+      - combobox [ref=e32] [cursor=pointer]:
+        - 'option "Автор: все" [selected]'
+        - option "Armin Schäfer"
+        - option "Benjamin R. Barber"
+        - option "Bernard Manin"
+        - option "C. B. Macpherson"
+        - option "Charles Mills"
+        - option "Charles Tilly"
+        - option "Circle Author"
+        - option "CrimethInc"
+        - option "Daniel Treisman"
+        - option "Daron Acemoglu"
+        - option "David Graeber"
+        - option "David Harvey"
+        - option "David Wengrow"
+        - option "E2E Author"
+        - option "E2E Summary Author"
+        - option "E2E Автор"
+        - option "Filler Author"
+        - option "Gate Author"
+        - option "Giovanni Arrighi"
+        - option "Howard Zinn"
+        - option "Immanuel Wallerstein"
+        - option "James A. Robinson"
+        - option "James Scott"
+        - option "Jean Baudrillard"
+        - option "John Stuart Mill"
+        - option "Karl Polanyi"
+        - option "Layout Author"
+        - option "Marijana Macukato"
+        - option "Murray Bookchin"
+        - option "Naomi Klein"
+        - option "Patrick Champagne"
+        - option "Paul Krugman"
+        - option "Peter Gelderloos"
+        - option "Peter Mair"
+        - option "Pierre Bourdieu"
+        - option "Quentin Skinner"
+        - option "Registry Author"
+        - option "Robert Darnton"
+        - option "Schattschneider"
+        - option "Sidney Tarrow"
+        - option "Thomas Piketty"
+        - option "Wolfgang Streeck"
+        - option "Автор A"
+        - option "Автор B"
+        - option "Автор второго круга"
+        - option "Автор первого круга"
+        - option "Алексей Навальный"
+        - option "Артемий Магун"
+        - option "Борис Кагарлицкий"
+        - option "Вадим Волков"
+        - option "Владимир Гельман"
+        - option "Екатерина Шульман"
+        - option "Елена Костюченко"
+        - option "Роман Тиса"
+        - option "Сергей Гуриев"
+        - option "Теодор Шанин"
+      - button "Новинки" [ref=e33] [cursor=pointer]
+      - button "Прочитанные" [ref=e34] [cursor=pointer]
+  - main [ref=e35]:
+    - generic [ref=e37]:
+      - button "Предложить книгу" [ref=e38] [cursor=pointer]:
+        - img [ref=e43]
+        - generic [ref=e49]:
+          - generic [ref=e50]: Предложить книгу
+          - generic [ref=e51]: Расскажите, что и почему стоит прочитать
+      - article [ref=e52]:
+        - 'generic "Обложка: ZZZ Book sort-high" [ref=e55]':
+          - generic [ref=e56]: EA
+        - generic [ref=e58]:
+          - heading "ZZZ Book sort-high" [level=2] [ref=e59]
+          - generic [ref=e60]: "2024"
+        - paragraph [ref=e61]: E2E Author
+        - generic [ref=e63]: 100 стр.
+        - paragraph [ref=e65]: E2E test book
+        - button "Хочу читать" [ref=e68] [cursor=pointer]
+      - article [ref=e69]:
+        - 'generic "Обложка: E2E Книжный круг A bfd65775a72a121f35d4-e46a06fc460d87400638" [ref=e72]':
+          - generic [ref=e73]: АA
+        - generic [ref=e75]:
+          - heading "E2E Книжный круг A bfd65775a72a121f35d4-e46a06fc460d87400638" [level=2] [ref=e76]
+          - generic [ref=e77]: "2024"
+        - paragraph [ref=e78]: Автор A
+        - generic [ref=e80]: 100 стр.
+        - paragraph [ref=e82]: E2E test book
+        - button "Хочу читать" [ref=e84] [cursor=pointer]
+      - article [ref=e85]:
+        - 'generic "Обложка: E2E Книжный круг B bfd65775a72a121f35d4-e46a06fc460d87400638" [ref=e88]':
+          - generic [ref=e89]: АB
+        - generic [ref=e91]:
+          - heading "E2E Книжный круг B bfd65775a72a121f35d4-e46a06fc460d87400638" [level=2] [ref=e92]
+          - generic [ref=e93]: "2024"
+        - paragraph [ref=e94]: Автор B
+        - generic [ref=e96]: 100 стр.
+        - paragraph [ref=e98]: E2E test book
+        - button "Хочу читать" [ref=e100] [cursor=pointer]
+      - article [ref=e101]:
+        - 'generic "Обложка: E2E Книжный круг A bfd65775a72a121f35d4-e46a06fc460d87400638" [ref=e104]':
+          - generic [ref=e105]: АA
+        - generic [ref=e107]:
+          - heading "E2E Книжный круг A bfd65775a72a121f35d4-e46a06fc460d87400638" [level=2] [ref=e108]
+          - generic [ref=e109]: "2024"
+        - paragraph [ref=e110]: Автор A
+        - generic [ref=e112]: 100 стр.
+        - paragraph [ref=e114]: E2E test book
+        - button "Хочу читать" [ref=e116] [cursor=pointer]
+      - article [ref=e117]:
+        - 'generic "Обложка: E2E Книжный круг B bfd65775a72a121f35d4-e46a06fc460d87400638" [ref=e120]':
+          - generic [ref=e121]: АB
+        - generic [ref=e123]:
+          - heading "E2E Книжный круг B bfd65775a72a121f35d4-e46a06fc460d87400638" [level=2] [ref=e124]
+          - generic [ref=e125]: "2024"
+        - paragraph [ref=e126]: Автор B
+        - generic [ref=e128]: 100 стр.
+        - paragraph [ref=e130]: E2E test book
+        - button "Хочу читать" [ref=e132] [cursor=pointer]
+      - article [ref=e133]:
+        - 'generic "Обложка: E2E Книжный круг B bfd65775a72a121f35d4-e46a06fc460d87400638" [ref=e136]':
+          - generic [ref=e137]: АB
+        - generic [ref=e139]:
+          - heading "E2E Книжный круг B bfd65775a72a121f35d4-e46a06fc460d87400638" [level=2] [ref=e140]
+          - generic [ref=e141]: "2024"
+        - paragraph [ref=e142]: Автор B
+        - generic [ref=e144]: 100 стр.
+        - paragraph [ref=e146]: E2E test book
+        - button "Хочу читать" [ref=e148] [cursor=pointer]
+      - article [ref=e149]:
+        - 'generic "Обложка: E2E Книжный круг A bfd65775a72a121f35d4-e46a06fc460d87400638" [ref=e152]':
+          - generic [ref=e153]: АA
+        - generic [ref=e155]:
+          - heading "E2E Книжный круг A bfd65775a72a121f35d4-e46a06fc460d87400638" [level=2] [ref=e156]
+          - generic [ref=e157]: "2024"
+        - paragraph [ref=e158]: Автор A
+        - generic [ref=e160]: 100 стр.
+        - paragraph [ref=e162]: E2E test book
+        - button "Хочу читать" [ref=e164] [cursor=pointer]
+      - article [ref=e165]:
+        - 'generic "Обложка: E2E Book 2adfe3w9jrpu #1" [ref=e168]':
+          - generic [ref=e169]: EA
+        - generic [ref=e171]:
+          - 'heading "E2E Book 2adfe3w9jrpu #1" [level=2] [ref=e172]'
+          - generic [ref=e173]: "2024"
+        - paragraph [ref=e174]: E2E Author
+        - generic [ref=e176]: 100 стр.
+        - paragraph [ref=e178]: E2E test book
+        - button "Хочу читать" [ref=e181] [cursor=pointer]
+      - article [ref=e182]:
+        - 'generic "Обложка: E2E Книжный круг B 590145632e466b7eed11-09d97c767bb1593c120f" [ref=e185]':
+          - generic [ref=e186]: АB
+        - generic [ref=e188]:
+          - heading "E2E Книжный круг B 590145632e466b7eed11-09d97c767bb1593c120f" [level=2] [ref=e189]
+          - generic [ref=e190]: "2024"
+        - paragraph [ref=e191]: Автор B
+        - generic [ref=e193]: 100 стр.
+        - paragraph [ref=e195]: E2E test book
+        - button "Хочу читать" [ref=e197] [cursor=pointer]
+      - article [ref=e198]:
+        - 'generic "Обложка: E2E Книжный круг A 590145632e466b7eed11-09d97c767bb1593c120f" [ref=e201]':
+          - generic [ref=e202]: АA
+        - generic [ref=e204]:
+          - heading "E2E Книжный круг A 590145632e466b7eed11-09d97c767bb1593c120f" [level=2] [ref=e205]
+          - generic [ref=e206]: "2024"
+        - paragraph [ref=e207]: Автор A
+        - generic [ref=e209]: 100 стр.
+        - paragraph [ref=e211]: E2E test book
+        - button "Хочу читать" [ref=e213] [cursor=pointer]
+      - article [ref=e214]:
+        - 'generic "Обложка: E2E Book 2adfe3w9jrpu #0" [ref=e217]':
+          - generic [ref=e218]: EA
+        - generic [ref=e220]:
+          - 'heading "E2E Book 2adfe3w9jrpu #0" [level=2] [ref=e221]'
+          - generic [ref=e222]: "2024"
+        - paragraph [ref=e223]: E2E Author
+        - generic [ref=e225]: 100 стр.
+        - paragraph [ref=e227]: E2E test book
+        - button "Хочу читать" [ref=e230] [cursor=pointer]
+      - article [ref=e231]:
+        - 'generic "Обложка: E2E Книжный круг A 590145632e466b7eed11-09d97c767bb1593c120f" [ref=e234]':
+          - generic [ref=e235]: АA
+        - generic [ref=e237]:
+          - heading "E2E Книжный круг A 590145632e466b7eed11-09d97c767bb1593c120f" [level=2] [ref=e238]
+          - generic [ref=e239]: "2024"
+        - paragraph [ref=e240]: Автор A
+        - generic [ref=e242]: 100 стр.
+        - paragraph [ref=e244]: E2E test book
+        - button "Хочу читать" [ref=e246] [cursor=pointer]
+      - article [ref=e247]:
+        - 'generic "Обложка: E2E Книжный круг B 590145632e466b7eed11-09d97c767bb1593c120f" [ref=e250]':
+          - generic [ref=e251]: АB
+        - generic [ref=e253]:
+          - heading "E2E Книжный круг B 590145632e466b7eed11-09d97c767bb1593c120f" [level=2] [ref=e254]
+          - generic [ref=e255]: "2024"
+        - paragraph [ref=e256]: Автор B
+        - generic [ref=e258]: 100 стр.
+        - paragraph [ref=e260]: E2E test book
+        - button "Хочу читать" [ref=e262] [cursor=pointer]
+      - article [ref=e263]:
+        - 'generic "Обложка: E2E Book fc9035fs0lsv #1" [ref=e266]':
+          - generic [ref=e267]: EA
+        - generic [ref=e269]:
+          - 'heading "E2E Book fc9035fs0lsv #1" [level=2] [ref=e270]'
+          - generic [ref=e271]: "2024"
+        - paragraph [ref=e272]: E2E Author
+        - generic [ref=e274]: 100 стр.
+        - paragraph [ref=e276]: E2E test book
+        - button "Хочу читать" [ref=e279] [cursor=pointer]
+      - article [ref=e280]:
+        - 'generic "Обложка: E2E Book fc9035fs0lsv #0" [ref=e283]':
+          - generic [ref=e284]: EA
+        - generic [ref=e286]:
+          - 'heading "E2E Book fc9035fs0lsv #0" [level=2] [ref=e287]'
+          - generic [ref=e288]: "2024"
+        - paragraph [ref=e289]: E2E Author
+        - generic [ref=e291]: 100 стр.
+        - paragraph [ref=e293]: E2E test book
+        - button "Хочу читать" [ref=e296] [cursor=pointer]
+      - article [ref=e297]:
+        - 'generic "Обложка: E2E Книжный круг A 75b03fd0ef1ad590d868-bc2e61631a6d45182a8b" [ref=e300]':
+          - generic [ref=e301]: АA
+        - generic [ref=e303]:
+          - heading "E2E Книжный круг A 75b03fd0ef1ad590d868-bc2e61631a6d45182a8b" [level=2] [ref=e304]
+          - generic [ref=e305]: "2024"
+        - paragraph [ref=e306]: Автор A
+        - generic [ref=e308]: 100 стр.
+        - paragraph [ref=e310]: E2E test book
+        - button "Хочу читать" [ref=e312] [cursor=pointer]
+      - article [ref=e313]:
+        - 'generic "Обложка: E2E Книжный круг A 75b03fd0ef1ad590d868-8a82b9f9575a26e75a97" [ref=e316]':
+          - generic [ref=e317]: АA
+        - generic [ref=e319]:
+          - heading "E2E Книжный круг A 75b03fd0ef1ad590d868-8a82b9f9575a26e75a97" [level=2] [ref=e320]
+          - generic [ref=e321]: "2024"
+        - paragraph [ref=e322]: Автор A
+        - generic [ref=e324]: 100 стр.
+        - paragraph [ref=e326]: E2E test book
+        - button "Хочу читать" [ref=e328] [cursor=pointer]
+      - article [ref=e329]:
+        - 'generic "Обложка: E2E Книжный круг A 590145632e466b7eed11-f1367d06c2cc082a5704" [ref=e332]':
+          - generic [ref=e333]: АA
+        - generic [ref=e335]:
+          - heading "E2E Книжный круг A 590145632e466b7eed11-f1367d06c2cc082a5704" [level=2] [ref=e336]
+          - generic [ref=e337]: "2024"
+        - paragraph [ref=e338]: Автор A
+        - generic [ref=e340]: 100 стр.
+        - paragraph [ref=e342]: E2E test book
+        - button "Хочу читать" [ref=e344] [cursor=pointer]
+      - article [ref=e345]:
+        - 'generic "Обложка: E2E Книжный круг A 865319c7d23af0666721-2582374a2db920c54db3" [ref=e348]':
+          - generic [ref=e349]: АA
+        - generic [ref=e351]:
+          - heading "E2E Книжный круг A 865319c7d23af0666721-2582374a2db920c54db3" [level=2] [ref=e352]
+          - generic [ref=e353]: "2024"
+        - paragraph [ref=e354]: Автор A
+        - generic [ref=e356]: 100 стр.
+        - paragraph [ref=e358]: E2E test book
+        - button "Хочу читать" [ref=e360] [cursor=pointer]
+      - article [ref=e361]:
+        - 'generic "Обложка: E2E Книжный круг B 590145632e466b7eed11-f1367d06c2cc082a5704" [ref=e364]':
+          - generic [ref=e365]: АB
+        - generic [ref=e367]:
+          - heading "E2E Книжный круг B 590145632e466b7eed11-f1367d06c2cc082a5704" [level=2] [ref=e368]
+          - generic [ref=e369]: "2024"
+        - paragraph [ref=e370]: Автор B
+        - generic [ref=e372]: 100 стр.
+        - paragraph [ref=e374]: E2E test book
+        - button "Хочу читать" [ref=e376] [cursor=pointer]
+      - article [ref=e377]:
+        - 'generic "Обложка: E2E Книжный круг A 2137656a46371277b3e0-592e282c75a400ecf816" [ref=e380]':
+          - generic [ref=e381]: АA
+        - generic [ref=e383]:
+          - heading "E2E Книжный круг A 2137656a46371277b3e0-592e282c75a400ecf816" [level=2] [ref=e384]
+          - generic [ref=e385]: "2024"
+        - paragraph [ref=e386]: Автор A
+        - generic [ref=e388]: 100 стр.
+        - paragraph [ref=e390]: E2E test book
+        - button "Хочу читать" [ref=e392] [cursor=pointer]
+      - article [ref=e393]:
+        - 'generic "Обложка: E2E Книжный круг B 2137656a46371277b3e0-9b4d9b205b40adae6c37" [ref=e396]':
+          - generic [ref=e397]: АB
+        - generic [ref=e399]:
+          - heading "E2E Книжный круг B 2137656a46371277b3e0-9b4d9b205b40adae6c37" [level=2] [ref=e400]
+          - generic [ref=e401]: "2024"
+        - paragraph [ref=e402]: Автор B
+        - generic [ref=e404]: 100 стр.
+        - paragraph [ref=e406]: E2E test book
+        - button "Хочу читать" [ref=e408] [cursor=pointer]
+      - article [ref=e409]:
+        - 'generic "Обложка: E2E Книжный круг B 640b8448ead367c9f328-b349f6bffaaec1f38a6b" [ref=e412]':
+          - generic [ref=e413]: АB
+        - generic [ref=e415]:
+          - heading "E2E Книжный круг B 640b8448ead367c9f328-b349f6bffaaec1f38a6b" [level=2] [ref=e416]
+          - generic [ref=e417]: "2024"
+        - paragraph [ref=e418]: Автор B
+        - generic [ref=e420]: 100 стр.
+        - paragraph [ref=e422]: E2E test book
+        - button "Хочу читать" [ref=e424] [cursor=pointer]
+      - article [ref=e425]:
+        - 'generic "Обложка: E2E Книжный круг A 640b8448ead367c9f328-b349f6bffaaec1f38a6b" [ref=e428]':
+          - generic [ref=e429]: АA
+        - generic [ref=e431]:
+          - heading "E2E Книжный круг A 640b8448ead367c9f328-b349f6bffaaec1f38a6b" [level=2] [ref=e432]
+          - generic [ref=e433]: "2024"
+        - paragraph [ref=e434]: Автор A
+        - generic [ref=e436]: 100 стр.
+        - paragraph [ref=e438]: E2E test book
+        - button "Хочу читать" [ref=e440] [cursor=pointer]
+      - article [ref=e441]:
+        - 'generic "Обложка: E2E Второй круг e18c03f5a1d3060f8572-fb217eaaad776d0afd1f" [ref=e444]':
+          - generic [ref=e445]: АВ
+        - generic [ref=e447]:
+          - heading "E2E Второй круг e18c03f5a1d3060f8572-fb217eaaad776d0afd1f" [level=2] [ref=e448]
+          - generic [ref=e449]: "2024"
+        - paragraph [ref=e450]: Автор второго круга
+        - generic [ref=e452]: 100 стр.
+        - paragraph [ref=e454]: E2E test book
+        - button "Хочу читать" [ref=e456] [cursor=pointer]
+      - article [ref=e457]:
+        - 'generic "Обложка: E2E Первый круг e18c03f5a1d3060f8572-fb217eaaad776d0afd1f" [ref=e460]':
+          - generic [ref=e461]: АП
+        - generic [ref=e463]:
+          - heading "E2E Первый круг e18c03f5a1d3060f8572-fb217eaaad776d0afd1f" [level=2] [ref=e464]
+          - generic [ref=e465]: "2024"
+        - paragraph [ref=e466]: Автор первого круга
+        - generic [ref=e468]: 100 стр.
+        - paragraph [ref=e470]: E2E test book
+        - button "Хочу читать" [ref=e472] [cursor=pointer]
+      - article [ref=e473]:
+        - 'generic "Обложка: E2E Второй круг 640b8448ead367c9f328-78033c5b900f8d0eccb2" [ref=e476]':
+          - generic [ref=e477]: АВ
+        - generic [ref=e479]:
+          - heading "E2E Второй круг 640b8448ead367c9f328-78033c5b900f8d0eccb2" [level=2] [ref=e480]
+          - generic [ref=e481]: "2024"
+        - paragraph [ref=e482]: Автор второго круга
+        - generic [ref=e484]: 100 стр.
+        - paragraph [ref=e486]: E2E test book
+        - button "Хочу читать" [ref=e488] [cursor=pointer]
+      - article [ref=e489]:
+        - 'generic "Обложка: E2E Первый круг 640b8448ead367c9f328-78033c5b900f8d0eccb2" [ref=e492]':
+          - generic [ref=e493]: АП
+        - generic [ref=e495]:
+          - heading "E2E Первый круг 640b8448ead367c9f328-78033c5b900f8d0eccb2" [level=2] [ref=e496]
+          - generic [ref=e497]: "2024"
+        - paragraph [ref=e498]: Автор первого круга
+        - generic [ref=e500]: 100 стр.
+        - paragraph [ref=e502]: E2E test book
+        - button "Хочу читать" [ref=e504] [cursor=pointer]
+      - article [ref=e505]:
+        - 'generic "Обложка: E2E Circle cdd26653112562560bf6-99d5c065fb7fd4788e1c" [ref=e508]':
+          - generic [ref=e509]: CA
+        - generic [ref=e511]:
+          - heading "E2E Circle cdd26653112562560bf6-99d5c065fb7fd4788e1c" [level=2] [ref=e512]
+          - generic [ref=e513]: "2024"
+        - paragraph [ref=e514]: Circle Author
+        - generic [ref=e516]: 100 стр.
+        - paragraph [ref=e518]: E2E test book
+        - button "Хочу читать" [ref=e520] [cursor=pointer]
+      - article [ref=e521]:
+        - 'generic "Обложка: E2E Книжный круг A 2137656a46371277b3e0-9b4d9b205b40adae6c37" [ref=e524]':
+          - generic [ref=e525]: АA
+        - generic [ref=e527]:
+          - heading "E2E Книжный круг A 2137656a46371277b3e0-9b4d9b205b40adae6c37" [level=2] [ref=e528]
+          - generic [ref=e529]: "2024"
+        - paragraph [ref=e530]: Автор A
+        - generic [ref=e532]: 100 стр.
+        - paragraph [ref=e534]: E2E test book
+        - button "Хочу читать" [ref=e536] [cursor=pointer]
+      - article [ref=e537]:
+        - 'generic "Обложка: E2E Книжный круг A 640b8448ead367c9f328-b349f6bffaaec1f38a6b" [ref=e540]':
+          - generic [ref=e541]: АA
+        - generic [ref=e543]:
+          - heading "E2E Книжный круг A 640b8448ead367c9f328-b349f6bffaaec1f38a6b" [level=2] [ref=e544]
+          - generic [ref=e545]: "2024"
+        - paragraph [ref=e546]: Автор A
+        - generic [ref=e548]: 100 стр.
+        - paragraph [ref=e550]: E2E test book
+        - button "Хочу читать" [ref=e552] [cursor=pointer]
+      - article [ref=e553]:
+        - 'generic "Обложка: AAA Book sort-low" [ref=e556]':
+          - generic [ref=e557]: EA
+        - generic [ref=e559]:
+          - heading "AAA Book sort-low" [level=2] [ref=e560]
+          - generic [ref=e561]: "2024"
+        - paragraph [ref=e562]: E2E Author
+        - generic [ref=e564]: 100 стр.
+        - paragraph [ref=e566]: E2E test book
+        - button "Хочу читать" [ref=e569] [cursor=pointer]
+      - article [ref=e570]:
+        - 'generic "Обложка: ZZZ Book sort-high" [ref=e573]':
+          - generic [ref=e574]: EA
+        - generic [ref=e576]:
+          - heading "ZZZ Book sort-high" [level=2] [ref=e577]
+          - generic [ref=e578]: "2024"
+        - paragraph [ref=e579]: E2E Author
+        - generic [ref=e581]: 100 стр.
+        - paragraph [ref=e583]: E2E test book
+        - button "Хочу читать" [ref=e586] [cursor=pointer]
+      - article [ref=e587]:
+        - 'generic "Обложка: E2E Mandatory Rank Book f7d355fcdead56c481a9-ab4c45efac236b726dec" [ref=e590]':
+          - generic [ref=e591]: EA
+        - generic [ref=e593]:
+          - heading "E2E Mandatory Rank Book f7d355fcdead56c481a9-ab4c45efac236b726dec" [level=2] [ref=e594]
+          - generic [ref=e595]: "2024"
+        - paragraph [ref=e596]: E2E Author
+        - generic [ref=e598]: 100 стр.
+        - paragraph [ref=e600]: E2E test book
+        - button "Хочу читать" [ref=e602] [cursor=pointer]
+      - article [ref=e603]:
+        - 'generic "Обложка: E2E Mandatory Rank Decoy 3 f7d355fcdead56c481a9-ab4c45efac236b726dec" [ref=e606]':
+          - generic [ref=e607]: EA
+        - generic [ref=e609]:
+          - heading "E2E Mandatory Rank Decoy 3 f7d355fcdead56c481a9-ab4c45efac236b726dec" [level=2] [ref=e610]
+          - generic [ref=e611]: "2024"
+        - paragraph [ref=e612]: E2E Author
+        - generic [ref=e614]: 100 стр.
+        - paragraph [ref=e616]: E2E test book
+        - button "Хочу читать" [ref=e618] [cursor=pointer]
+      - article [ref=e619]:
+        - 'generic "Обложка: E2E Mandatory Rank Decoy 2 f7d355fcdead56c481a9-ab4c45efac236b726dec" [ref=e622]':
+          - generic [ref=e623]: EA
+        - generic [ref=e625]:
+          - heading "E2E Mandatory Rank Decoy 2 f7d355fcdead56c481a9-ab4c45efac236b726dec" [level=2] [ref=e626]
+          - generic [ref=e627]: "2024"
+        - paragraph [ref=e628]: E2E Author
+        - generic [ref=e630]: 100 стр.
+        - paragraph [ref=e632]: E2E test book
+        - button "Хочу читать" [ref=e634] [cursor=pointer]
+      - article [ref=e635]:
+        - 'generic "Обложка: E2E Mandatory Rank Decoy 1 f7d355fcdead56c481a9-ab4c45efac236b726dec" [ref=e638]':
+          - generic [ref=e639]: EA
+        - generic [ref=e641]:
+          - heading "E2E Mandatory Rank Decoy 1 f7d355fcdead56c481a9-ab4c45efac236b726dec" [level=2] [ref=e642]
+          - generic [ref=e643]: "2024"
+        - paragraph [ref=e644]: E2E Author
+        - generic [ref=e646]: 100 стр.
+        - paragraph [ref=e648]: E2E test book
+        - button "Хочу читать" [ref=e650] [cursor=pointer]
+      - article [ref=e651]:
+        - 'generic "Обложка: E2E Gate B cdd26653112562560bf6-bc2abc3668a6cd3b5fbf" [ref=e654]':
+          - generic [ref=e655]: GA
+        - generic [ref=e657]:
+          - heading "E2E Gate B cdd26653112562560bf6-bc2abc3668a6cd3b5fbf" [level=2] [ref=e658]
+          - generic [ref=e659]: "2024"
+        - paragraph [ref=e660]: Gate Author
+        - generic [ref=e662]: 100 стр.
+        - paragraph [ref=e664]: E2E test book
+        - button "Хочу читать" [ref=e666] [cursor=pointer]
+      - article [ref=e667]:
+        - 'generic "Обложка: E2E Gate A cdd26653112562560bf6-bc2abc3668a6cd3b5fbf" [ref=e670]':
+          - generic [ref=e671]: GA
+        - generic [ref=e673]:
+          - heading "E2E Gate A cdd26653112562560bf6-bc2abc3668a6cd3b5fbf" [level=2] [ref=e674]
+          - generic [ref=e675]: "2024"
+        - paragraph [ref=e676]: Gate Author
+        - generic [ref=e678]: 100 стр.
+        - paragraph [ref=e680]: E2E test book
+        - button "Хочу читать" [ref=e682] [cursor=pointer]
+      - article [ref=e683]:
+        - 'generic "Обложка: UI Registry 79251f24774a879fe953-3fcf3001408420f8ec1a" [ref=e686]':
+          - generic [ref=e687]: RA
+        - generic [ref=e689]:
+          - heading "UI Registry 79251f24774a879fe953-3fcf3001408420f8ec1a" [level=2] [ref=e690]
+          - generic [ref=e691]: "2024"
+        - paragraph [ref=e692]: Registry Author
+        - generic [ref=e694]: 100 стр.
+        - paragraph [ref=e696]: E2E test book
+        - button "Хочу читать" [ref=e698] [cursor=pointer]
+      - article [ref=e699]:
+        - 'generic "Обложка: E2E Victim Book 1779992008528" [ref=e702]':
+          - generic [ref=e703]: EA
+        - generic [ref=e705]:
+          - heading "E2E Victim Book 1779992008528" [level=2] [ref=e706]
+          - generic [ref=e707]: "2024"
+        - paragraph [ref=e708]: E2E Author
+        - generic [ref=e710]: 100 стр.
+        - paragraph [ref=e712]: E2E test book
+        - button "Хочу читать" [ref=e715] [cursor=pointer]
+      - article [ref=e716]:
+        - 'generic "Обложка: E2E Book be994998p02p #0" [ref=e719]':
+          - generic [ref=e720]: EA
+        - generic [ref=e722]: государство
+        - generic [ref=e724]:
+          - 'heading "E2E Book be994998p02p #0" [level=2] [ref=e725]'
+          - generic [ref=e726]: "2024"
+        - paragraph [ref=e727]: E2E Author
+        - generic [ref=e729]: 100 стр.
+        - paragraph [ref=e731]: E2E test book
+        - button "Хочу читать" [ref=e734] [cursor=pointer]
+      - article [ref=e735]:
+        - 'generic "Обложка: E2E Book be99490zvcau #0" [ref=e738]':
+          - generic [ref=e739]: EA
+        - generic [ref=e741]: государство
+        - generic [ref=e743]:
+          - 'heading "E2E Book be99490zvcau #0" [level=2] [ref=e744]'
+          - generic [ref=e745]: "2024"
+        - paragraph [ref=e746]: E2E Author
+        - generic [ref=e748]: 100 стр.
+        - paragraph [ref=e750]: E2E test book
+        - button "Хочу читать" [ref=e753] [cursor=pointer]
+      - article [ref=e754]:
+        - 'generic "Обложка: AAA Book sort-low" [ref=e757]':
+          - generic [ref=e758]: EA
+        - generic [ref=e760]:
+          - heading "AAA Book sort-low" [level=2] [ref=e761]
+          - generic [ref=e762]: "2024"
+        - paragraph [ref=e763]: E2E Author
+        - generic [ref=e765]: 100 стр.
+        - paragraph [ref=e767]: E2E test book
+        - button "Хочу читать" [ref=e770] [cursor=pointer]
+      - article [ref=e771]:
+        - 'generic "Обложка: E2E Book be9949tafu7p #0" [ref=e774]':
+          - generic [ref=e775]: EA
+        - generic [ref=e777]: государство
+        - generic [ref=e779]:
+          - 'heading "E2E Book be9949tafu7p #0" [level=2] [ref=e780]'
+          - generic [ref=e781]: "2024"
+        - paragraph [ref=e782]: E2E Author
+        - generic [ref=e784]: 100 стр.
+        - paragraph [ref=e786]: E2E test book
+        - button "Хочу читать" [ref=e788] [cursor=pointer]
+      - article [ref=e789]:
+        - 'generic "Обложка: E2E Book be9949n7dfi8 #0" [ref=e792]':
+          - generic [ref=e793]: EA
+        - generic [ref=e795]: государство
+        - generic [ref=e797]:
+          - 'heading "E2E Book be9949n7dfi8 #0" [level=2] [ref=e798]'
+          - generic [ref=e799]: "2024"
+        - paragraph [ref=e800]: E2E Author
+        - generic [ref=e802]: 100 стр.
+        - paragraph [ref=e804]: E2E test book
+        - button "Хочу читать" [ref=e806] [cursor=pointer]
+      - article [ref=e807]:
+        - 'generic "Обложка: ZZZ Book sort-high" [ref=e810]':
+          - generic [ref=e811]: EA
+        - generic [ref=e813]:
+          - heading "ZZZ Book sort-high" [level=2] [ref=e814]
+          - generic [ref=e815]: "2024"
+        - paragraph [ref=e816]: E2E Author
+        - generic [ref=e818]: 100 стр.
+        - paragraph [ref=e820]: E2E test book
+        - button "Хочу читать" [ref=e823] [cursor=pointer]
+      - article [ref=e824]:
+        - 'generic "Обложка: AAA Book sort-low" [ref=e827]':
+          - generic [ref=e828]: EA
+        - generic [ref=e830]:
+          - heading "AAA Book sort-low" [level=2] [ref=e831]
+          - generic [ref=e832]: "2024"
+        - paragraph [ref=e833]: E2E Author
+        - generic [ref=e835]: 100 стр.
+        - paragraph [ref=e837]: E2E test book
+        - button "Хочу читать" [ref=e840] [cursor=pointer]
+      - article [ref=e841]:
+        - 'generic "Обложка: E2E Filler B bda32326707131a1f0cd-506c54e2c09c661d680b" [ref=e844]':
+          - generic [ref=e845]: FA
+        - generic [ref=e847]:
+          - heading "E2E Filler B bda32326707131a1f0cd-506c54e2c09c661d680b" [level=2] [ref=e848]
+          - generic [ref=e849]: "2024"
+        - paragraph [ref=e850]: Filler Author
+        - generic [ref=e852]: 100 стр.
+        - paragraph [ref=e854]: Книга-заполнитель для рангов
+        - button "Хочу читать" [ref=e856] [cursor=pointer]
+      - article [ref=e857]:
+        - 'generic "Обложка: UI Circle 1780237583417" [ref=e860]':
+          - generic [ref=e861]: LA
+        - generic [ref=e863]:
+          - heading "UI Circle 1780237583417" [level=2] [ref=e864]
+          - generic [ref=e865]: "2024"
+        - paragraph [ref=e866]: Layout Author
+        - generic [ref=e868]: 100 стр.
+        - paragraph [ref=e870]: E2E test book
+        - button "Хочу читать" [ref=e873] [cursor=pointer]
+      - article [ref=e874]:
+        - 'generic "Обложка: UI Move 1780237583509" [ref=e877]':
+          - generic [ref=e878]: LA
+        - generic [ref=e880]:
+          - heading "UI Move 1780237583509" [level=2] [ref=e881]
+          - generic [ref=e882]: "2024"
+        - paragraph [ref=e883]: Layout Author
+        - generic [ref=e885]: 100 стр.
+        - paragraph [ref=e887]: E2E test book
+        - button "Хочу читать" [ref=e890] [cursor=pointer]
+      - article [ref=e891]:
+        - 'generic "Обложка: E2E Summary Book" [ref=e894]':
+          - generic [ref=e895]: ES
+        - generic [ref=e897]: институты
+        - generic [ref=e899]:
+          - heading "E2E Summary Book" [level=2] [ref=e900]
+          - generic [ref=e901]: "2024"
+        - paragraph [ref=e902]: E2E Summary Author
+        - generic [ref=e904]: 100 стр.
+        - paragraph [ref=e906]: E2E test book
+        - button "Хочу читать" [ref=e909] [cursor=pointer]
+      - article [ref=e910]:
+        - 'generic "Обложка: E2E Admin Users Book B 0-0-1779991072799" [ref=e913]':
+          - generic [ref=e914]: EA
+        - generic [ref=e916]:
+          - heading "E2E Admin Users Book B 0-0-1779991072799" [level=2] [ref=e917]
+          - generic [ref=e918]: "2024"
+        - paragraph [ref=e919]: E2E Author
+        - generic [ref=e921]: 100 стр.
+        - paragraph [ref=e923]: E2E test book
+        - button "Хочу читать" [ref=e926] [cursor=pointer]
+      - article [ref=e927]:
+        - 'generic "Обложка: E2E Admin Users Book A 0-0-1779991072799" [ref=e930]':
+          - generic [ref=e931]: EA
+        - generic [ref=e933]:
+          - heading "E2E Admin Users Book A 0-0-1779991072799" [level=2] [ref=e934]
+          - generic [ref=e935]: "2024"
+        - paragraph [ref=e936]: E2E Author
+        - generic [ref=e938]: 100 стр.
+        - paragraph [ref=e940]: E2E test book
+        - button "Хочу читать" [ref=e943] [cursor=pointer]
+      - article [ref=e944]:
+        - 'generic "Обложка: E2E Auto Signup 1797172331282" [ref=e947]':
+          - generic [ref=e948]: EА
+        - generic [ref=e949]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e950]:
+            - img [ref=e951]
+          - generic [ref=e953]: Новая
+        - heading "E2E Auto Signup 1797172331282" [level=2] [ref=e956]
+        - paragraph [ref=e957]: E2E Автор
+        - generic [ref=e959]:
+          - paragraph [ref=e960]: Почему предлагаю прочитать
+          - paragraph [ref=e961]: Ещё одно изменение
+        - button "Хочу читать" [ref=e963] [cursor=pointer]
+      - article [ref=e964]:
+        - 'generic "Обложка: E2E Auto Signup 1797164312904" [ref=e967]':
+          - generic [ref=e968]: EА
+        - generic [ref=e969]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e970]:
+            - img [ref=e971]
+          - generic [ref=e973]: Новая
+        - heading "E2E Auto Signup 1797164312904" [level=2] [ref=e976]
+        - paragraph [ref=e977]: E2E Автор
+        - generic [ref=e979]:
+          - paragraph [ref=e980]: Почему предлагаю прочитать
+          - paragraph [ref=e981]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e983] [cursor=pointer]
+      - article [ref=e984]:
+        - 'generic "Обложка: E2E Auto Signup 1797084690030" [ref=e987]':
+          - generic [ref=e988]: EА
+        - generic [ref=e989]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e990]:
+            - img [ref=e991]
+          - generic [ref=e993]: Новая
+        - heading "E2E Auto Signup 1797084690030" [level=2] [ref=e996]
+        - paragraph [ref=e997]: E2E Автор
+        - generic [ref=e999]:
+          - paragraph [ref=e1000]: Почему предлагаю прочитать
+          - paragraph [ref=e1001]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1003] [cursor=pointer]
+      - article [ref=e1004]:
+        - 'generic "Обложка: E2E Auto Signup 1796998861119" [ref=e1007]':
+          - generic [ref=e1008]: EА
+        - generic [ref=e1009]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1010]:
+            - img [ref=e1011]
+          - generic [ref=e1013]: Новая
+        - heading "E2E Auto Signup 1796998861119" [level=2] [ref=e1016]
+        - paragraph [ref=e1017]: E2E Автор
+        - generic [ref=e1019]:
+          - paragraph [ref=e1020]: Почему предлагаю прочитать
+          - paragraph [ref=e1021]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1023] [cursor=pointer]
+      - article [ref=e1024]:
+        - 'generic "Обложка: E2E Auto Signup 1796910356618" [ref=e1027]':
+          - generic [ref=e1028]: EА
+        - generic [ref=e1029]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1030]:
+            - img [ref=e1031]
+          - generic [ref=e1033]: Новая
+        - heading "E2E Auto Signup 1796910356618" [level=2] [ref=e1036]
+        - paragraph [ref=e1037]: E2E Автор
+        - generic [ref=e1039]:
+          - paragraph [ref=e1040]: Почему предлагаю прочитать
+          - paragraph [ref=e1041]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1043] [cursor=pointer]
+      - article [ref=e1044]:
+        - 'generic "Обложка: E2E Auto Signup 1796811383406" [ref=e1047]':
+          - generic [ref=e1048]: EА
+        - generic [ref=e1049]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1050]:
+            - img [ref=e1051]
+          - generic [ref=e1053]: Новая
+        - heading "E2E Auto Signup 1796811383406" [level=2] [ref=e1056]
+        - paragraph [ref=e1057]: E2E Автор
+        - generic [ref=e1059]:
+          - paragraph [ref=e1060]: Почему предлагаю прочитать
+          - paragraph [ref=e1061]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1063] [cursor=pointer]
+      - article [ref=e1064]:
+        - 'generic "Обложка: E2E Auto Signup 1796725252617" [ref=e1067]':
+          - generic [ref=e1068]: EА
+        - generic [ref=e1069]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1070]:
+            - img [ref=e1071]
+          - generic [ref=e1073]: Новая
+        - heading "E2E Auto Signup 1796725252617" [level=2] [ref=e1076]
+        - paragraph [ref=e1077]: E2E Автор
+        - generic [ref=e1079]:
+          - paragraph [ref=e1080]: Почему предлагаю прочитать
+          - paragraph [ref=e1081]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1083] [cursor=pointer]
+      - article [ref=e1084]:
+        - 'generic "Обложка: E2E Auto Signup 1796625973718" [ref=e1087]':
+          - generic [ref=e1088]: EА
+        - generic [ref=e1089]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1090]:
+            - img [ref=e1091]
+          - generic [ref=e1093]: Новая
+        - heading "E2E Auto Signup 1796625973718" [level=2] [ref=e1096]
+        - paragraph [ref=e1097]: E2E Автор
+        - generic [ref=e1099]:
+          - paragraph [ref=e1100]: Почему предлагаю прочитать
+          - paragraph [ref=e1101]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1103] [cursor=pointer]
+      - article [ref=e1104]:
+        - 'generic "Обложка: E2E Auto Signup 1796538261706" [ref=e1107]':
+          - generic [ref=e1108]: EА
+        - generic [ref=e1109]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1110]:
+            - img [ref=e1111]
+          - generic [ref=e1113]: Новая
+        - heading "E2E Auto Signup 1796538261706" [level=2] [ref=e1116]
+        - paragraph [ref=e1117]: E2E Автор
+        - generic [ref=e1119]:
+          - paragraph [ref=e1120]: Почему предлагаю прочитать
+          - paragraph [ref=e1121]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1123] [cursor=pointer]
+      - article [ref=e1124]:
+        - 'generic "Обложка: E2E Auto Signup 1796452714364" [ref=e1127]':
+          - generic [ref=e1128]: EА
+        - generic [ref=e1129]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1130]:
+            - img [ref=e1131]
+          - generic [ref=e1133]: Новая
+        - heading "E2E Auto Signup 1796452714364" [level=2] [ref=e1136]
+        - paragraph [ref=e1137]: E2E Автор
+        - generic [ref=e1139]:
+          - paragraph [ref=e1140]: Почему предлагаю прочитать
+          - paragraph [ref=e1141]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1143] [cursor=pointer]
+      - article [ref=e1144]:
+        - 'generic "Обложка: E2E Auto Signup 1796390706822" [ref=e1147]':
+          - generic [ref=e1148]: EА
+        - generic [ref=e1149]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1150]:
+            - img [ref=e1151]
+          - generic [ref=e1153]: Новая
+        - heading "E2E Auto Signup 1796390706822" [level=2] [ref=e1156]
+        - paragraph [ref=e1157]: E2E Автор
+        - generic [ref=e1159]:
+          - paragraph [ref=e1160]: Почему предлагаю прочитать
+          - paragraph [ref=e1161]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1163] [cursor=pointer]
+      - article [ref=e1164]:
+        - 'generic "Обложка: E2E Auto Signup 1796343504979" [ref=e1167]':
+          - generic [ref=e1168]: EА
+        - generic [ref=e1169]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1170]:
+            - img [ref=e1171]
+          - generic [ref=e1173]: Новая
+        - heading "E2E Auto Signup 1796343504979" [level=2] [ref=e1176]
+        - paragraph [ref=e1177]: E2E Автор
+        - generic [ref=e1179]:
+          - paragraph [ref=e1180]: Почему предлагаю прочитать
+          - paragraph [ref=e1181]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1183] [cursor=pointer]
+      - article [ref=e1184]:
+        - 'generic "Обложка: E2E Auto Signup 1796243642489" [ref=e1187]':
+          - generic [ref=e1188]: EА
+        - generic [ref=e1189]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1190]:
+            - img [ref=e1191]
+          - generic [ref=e1193]: Новая
+        - heading "E2E Auto Signup 1796243642489" [level=2] [ref=e1196]
+        - paragraph [ref=e1197]: E2E Автор
+        - generic [ref=e1199]:
+          - paragraph [ref=e1200]: Почему предлагаю прочитать
+          - paragraph [ref=e1201]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1203] [cursor=pointer]
+      - article [ref=e1204]:
+        - 'generic "Обложка: E2E Auto Signup 1796136631929" [ref=e1207]':
+          - generic [ref=e1208]: EА
+        - generic [ref=e1209]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1210]:
+            - img [ref=e1211]
+          - generic [ref=e1213]: Новая
+        - heading "E2E Auto Signup 1796136631929" [level=2] [ref=e1216]
+        - paragraph [ref=e1217]: E2E Автор
+        - generic [ref=e1219]:
+          - paragraph [ref=e1220]: Почему предлагаю прочитать
+          - paragraph [ref=e1221]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1223] [cursor=pointer]
+      - article [ref=e1224]:
+        - 'generic "Обложка: E2E Auto Signup 1796020992451" [ref=e1227]':
+          - generic [ref=e1228]: EА
+        - generic [ref=e1229]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1230]:
+            - img [ref=e1231]
+          - generic [ref=e1233]: Новая
+        - heading "E2E Auto Signup 1796020992451" [level=2] [ref=e1236]
+        - paragraph [ref=e1237]: E2E Автор
+        - generic [ref=e1239]:
+          - paragraph [ref=e1240]: Почему предлагаю прочитать
+          - paragraph [ref=e1241]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1243] [cursor=pointer]
+      - article [ref=e1244]:
+        - 'generic "Обложка: E2E Auto Signup 1795932692600" [ref=e1247]':
+          - generic [ref=e1248]: EА
+        - generic [ref=e1249]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1250]:
+            - img [ref=e1251]
+          - generic [ref=e1253]: Новая
+        - heading "E2E Auto Signup 1795932692600" [level=2] [ref=e1256]
+        - paragraph [ref=e1257]: E2E Автор
+        - generic [ref=e1259]:
+          - paragraph [ref=e1260]: Почему предлагаю прочитать
+          - paragraph [ref=e1261]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1263] [cursor=pointer]
+      - article [ref=e1264]:
+        - 'generic "Обложка: E2E Auto Signup 1795848751717" [ref=e1267]':
+          - generic [ref=e1268]: EА
+        - generic [ref=e1269]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1270]:
+            - img [ref=e1271]
+          - generic [ref=e1273]: Новая
+        - heading "E2E Auto Signup 1795848751717" [level=2] [ref=e1276]
+        - paragraph [ref=e1277]: E2E Автор
+        - generic [ref=e1279]:
+          - paragraph [ref=e1280]: Почему предлагаю прочитать
+          - paragraph [ref=e1281]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1283] [cursor=pointer]
+      - article [ref=e1284]:
+        - 'generic "Обложка: E2E Auto Signup 1795763728516" [ref=e1287]':
+          - generic [ref=e1288]: EА
+        - generic [ref=e1289]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1290]:
+            - img [ref=e1291]
+          - generic [ref=e1293]: Новая
+        - heading "E2E Auto Signup 1795763728516" [level=2] [ref=e1296]
+        - paragraph [ref=e1297]: E2E Автор
+        - generic [ref=e1299]:
+          - paragraph [ref=e1300]: Почему предлагаю прочитать
+          - paragraph [ref=e1301]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1303] [cursor=pointer]
+      - article [ref=e1304]:
+        - 'generic "Обложка: E2E Auto Signup 1795677581703" [ref=e1307]':
+          - generic [ref=e1308]: EА
+        - generic [ref=e1309]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1310]:
+            - img [ref=e1311]
+          - generic [ref=e1313]: Новая
+        - heading "E2E Auto Signup 1795677581703" [level=2] [ref=e1316]
+        - paragraph [ref=e1317]: E2E Автор
+        - generic [ref=e1319]:
+          - paragraph [ref=e1320]: Почему предлагаю прочитать
+          - paragraph [ref=e1321]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1323] [cursor=pointer]
+      - article [ref=e1324]:
+        - 'generic "Обложка: E2E Auto Signup 1795591996181" [ref=e1327]':
+          - generic [ref=e1328]: EА
+        - generic [ref=e1329]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1330]:
+            - img [ref=e1331]
+          - generic [ref=e1333]: Новая
+        - heading "E2E Auto Signup 1795591996181" [level=2] [ref=e1336]
+        - paragraph [ref=e1337]: E2E Автор
+        - generic [ref=e1339]:
+          - paragraph [ref=e1340]: Почему предлагаю прочитать
+          - paragraph [ref=e1341]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1343] [cursor=pointer]
+      - article [ref=e1344]:
+        - 'generic "Обложка: E2E Auto Signup 1795510840170" [ref=e1347]':
+          - generic [ref=e1348]: EА
+        - generic [ref=e1349]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1350]:
+            - img [ref=e1351]
+          - generic [ref=e1353]: Новая
+        - heading "E2E Auto Signup 1795510840170" [level=2] [ref=e1356]
+        - paragraph [ref=e1357]: E2E Автор
+        - generic [ref=e1359]:
+          - paragraph [ref=e1360]: Почему предлагаю прочитать
+          - paragraph [ref=e1361]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1363] [cursor=pointer]
+      - article [ref=e1364]:
+        - 'generic "Обложка: E2E Auto Signup 1795414657997" [ref=e1367]':
+          - generic [ref=e1368]: EА
+        - generic [ref=e1369]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1370]:
+            - img [ref=e1371]
+          - generic [ref=e1373]: Новая
+        - heading "E2E Auto Signup 1795414657997" [level=2] [ref=e1376]
+        - paragraph [ref=e1377]: E2E Автор
+        - generic [ref=e1379]:
+          - paragraph [ref=e1380]: Почему предлагаю прочитать
+          - paragraph [ref=e1381]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1383] [cursor=pointer]
+      - article [ref=e1384]:
+        - 'generic "Обложка: E2E Auto Signup 1795326092724" [ref=e1387]':
+          - generic [ref=e1388]: EА
+        - generic [ref=e1389]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1390]:
+            - img [ref=e1391]
+          - generic [ref=e1393]: Новая
+        - heading "E2E Auto Signup 1795326092724" [level=2] [ref=e1396]
+        - paragraph [ref=e1397]: E2E Автор
+        - generic [ref=e1399]:
+          - paragraph [ref=e1400]: Почему предлагаю прочитать
+          - paragraph [ref=e1401]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1403] [cursor=pointer]
+      - article [ref=e1404]:
+        - 'generic "Обложка: E2E Auto Signup 1795241463469" [ref=e1407]':
+          - generic [ref=e1408]: EА
+        - generic [ref=e1409]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1410]:
+            - img [ref=e1411]
+          - generic [ref=e1413]: Новая
+        - heading "E2E Auto Signup 1795241463469" [level=2] [ref=e1416]
+        - paragraph [ref=e1417]: E2E Автор
+        - generic [ref=e1419]:
+          - paragraph [ref=e1420]: Почему предлагаю прочитать
+          - paragraph [ref=e1421]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1423] [cursor=pointer]
+      - article [ref=e1424]:
+        - 'generic "Обложка: E2E Auto Signup 1795154969105" [ref=e1427]':
+          - generic [ref=e1428]: EА
+        - generic [ref=e1429]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1430]:
+            - img [ref=e1431]
+          - generic [ref=e1433]: Новая
+        - heading "E2E Auto Signup 1795154969105" [level=2] [ref=e1436]
+        - paragraph [ref=e1437]: E2E Автор
+        - generic [ref=e1439]:
+          - paragraph [ref=e1440]: Почему предлагаю прочитать
+          - paragraph [ref=e1441]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1443] [cursor=pointer]
+      - article [ref=e1444]:
+        - 'generic "Обложка: E2E Auto Signup 1795069801387" [ref=e1447]':
+          - generic [ref=e1448]: EА
+        - generic [ref=e1449]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1450]:
+            - img [ref=e1451]
+          - generic [ref=e1453]: Новая
+        - heading "E2E Auto Signup 1795069801387" [level=2] [ref=e1456]
+        - paragraph [ref=e1457]: E2E Автор
+        - generic [ref=e1459]:
+          - paragraph [ref=e1460]: Почему предлагаю прочитать
+          - paragraph [ref=e1461]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1463] [cursor=pointer]
+      - article [ref=e1464]:
+        - 'generic "Обложка: E2E Auto Signup 1794982993144" [ref=e1467]':
+          - generic [ref=e1468]: EА
+        - generic [ref=e1469]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1470]:
+            - img [ref=e1471]
+          - generic [ref=e1473]: Новая
+        - heading "E2E Auto Signup 1794982993144" [level=2] [ref=e1476]
+        - paragraph [ref=e1477]: E2E Автор
+        - generic [ref=e1479]:
+          - paragraph [ref=e1480]: Почему предлагаю прочитать
+          - paragraph [ref=e1481]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1483] [cursor=pointer]
+      - article [ref=e1484]:
+        - 'generic "Обложка: E2E Auto Signup 1794899225997" [ref=e1487]':
+          - generic [ref=e1488]: EА
+        - generic [ref=e1489]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1490]:
+            - img [ref=e1491]
+          - generic [ref=e1493]: Новая
+        - heading "E2E Auto Signup 1794899225997" [level=2] [ref=e1496]
+        - paragraph [ref=e1497]: E2E Автор
+        - generic [ref=e1499]:
+          - paragraph [ref=e1500]: Почему предлагаю прочитать
+          - paragraph [ref=e1501]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1503] [cursor=pointer]
+      - article [ref=e1504]:
+        - 'generic "Обложка: E2E Auto Signup 1794806486591" [ref=e1507]':
+          - generic [ref=e1508]: EА
+        - generic [ref=e1509]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1510]:
+            - img [ref=e1511]
+          - generic [ref=e1513]: Новая
+        - heading "E2E Auto Signup 1794806486591" [level=2] [ref=e1516]
+        - paragraph [ref=e1517]: E2E Автор
+        - generic [ref=e1519]:
+          - paragraph [ref=e1520]: Почему предлагаю прочитать
+          - paragraph [ref=e1521]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1523] [cursor=pointer]
+      - article [ref=e1524]:
+        - 'generic "Обложка: E2E Auto Signup 1794720043427" [ref=e1527]':
+          - generic [ref=e1528]: EА
+        - generic [ref=e1529]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1530]:
+            - img [ref=e1531]
+          - generic [ref=e1533]: Новая
+        - heading "E2E Auto Signup 1794720043427" [level=2] [ref=e1536]
+        - paragraph [ref=e1537]: E2E Автор
+        - generic [ref=e1539]:
+          - paragraph [ref=e1540]: Почему предлагаю прочитать
+          - paragraph [ref=e1541]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1543] [cursor=pointer]
+      - article [ref=e1544]:
+        - 'generic "Обложка: E2E Auto Signup 1794634469375" [ref=e1547]':
+          - generic [ref=e1548]: EА
+        - generic [ref=e1549]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1550]:
+            - img [ref=e1551]
+          - generic [ref=e1553]: Новая
+        - heading "E2E Auto Signup 1794634469375" [level=2] [ref=e1556]
+        - paragraph [ref=e1557]: E2E Автор
+        - generic [ref=e1559]:
+          - paragraph [ref=e1560]: Почему предлагаю прочитать
+          - paragraph [ref=e1561]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1563] [cursor=pointer]
+      - article [ref=e1564]:
+        - 'generic "Обложка: E2E Auto Signup 1794548501667" [ref=e1567]':
+          - generic [ref=e1568]: EА
+        - generic [ref=e1569]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1570]:
+            - img [ref=e1571]
+          - generic [ref=e1573]: Новая
+        - heading "E2E Auto Signup 1794548501667" [level=2] [ref=e1576]
+        - paragraph [ref=e1577]: E2E Автор
+        - generic [ref=e1579]:
+          - paragraph [ref=e1580]: Почему предлагаю прочитать
+          - paragraph [ref=e1581]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1583] [cursor=pointer]
+      - article [ref=e1584]:
+        - 'generic "Обложка: E2E Auto Signup 1794464279629" [ref=e1587]':
+          - generic [ref=e1588]: EА
+        - generic [ref=e1589]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1590]:
+            - img [ref=e1591]
+          - generic [ref=e1593]: Новая
+        - heading "E2E Auto Signup 1794464279629" [level=2] [ref=e1596]
+        - paragraph [ref=e1597]: E2E Автор
+        - generic [ref=e1599]:
+          - paragraph [ref=e1600]: Почему предлагаю прочитать
+          - paragraph [ref=e1601]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1603] [cursor=pointer]
+      - article [ref=e1604]:
+        - 'generic "Обложка: E2E Auto Signup 1794374286644" [ref=e1607]':
+          - generic [ref=e1608]: EА
+        - generic [ref=e1609]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1610]:
+            - img [ref=e1611]
+          - generic [ref=e1613]: Новая
+        - heading "E2E Auto Signup 1794374286644" [level=2] [ref=e1616]
+        - paragraph [ref=e1617]: E2E Автор
+        - generic [ref=e1619]:
+          - paragraph [ref=e1620]: Почему предлагаю прочитать
+          - paragraph [ref=e1621]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1623] [cursor=pointer]
+      - article [ref=e1624]:
+        - 'generic "Обложка: E2E Auto Signup 1794291971557" [ref=e1627]':
+          - generic [ref=e1628]: EА
+        - generic [ref=e1629]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1630]:
+            - img [ref=e1631]
+          - generic [ref=e1633]: Новая
+        - heading "E2E Auto Signup 1794291971557" [level=2] [ref=e1636]
+        - paragraph [ref=e1637]: E2E Автор
+        - generic [ref=e1639]:
+          - paragraph [ref=e1640]: Почему предлагаю прочитать
+          - paragraph [ref=e1641]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1643] [cursor=pointer]
+      - article [ref=e1644]:
+        - 'generic "Обложка: E2E Auto Signup 1794200855942" [ref=e1647]':
+          - generic [ref=e1648]: EА
+        - generic [ref=e1649]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1650]:
+            - img [ref=e1651]
+          - generic [ref=e1653]: Новая
+        - heading "E2E Auto Signup 1794200855942" [level=2] [ref=e1656]
+        - paragraph [ref=e1657]: E2E Автор
+        - generic [ref=e1659]:
+          - paragraph [ref=e1660]: Почему предлагаю прочитать
+          - paragraph [ref=e1661]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1663] [cursor=pointer]
+      - article [ref=e1664]:
+        - 'generic "Обложка: E2E Auto Signup 1794114283759" [ref=e1667]':
+          - generic [ref=e1668]: EА
+        - generic [ref=e1669]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1670]:
+            - img [ref=e1671]
+          - generic [ref=e1673]: Новая
+        - heading "E2E Auto Signup 1794114283759" [level=2] [ref=e1676]
+        - paragraph [ref=e1677]: E2E Автор
+        - generic [ref=e1679]:
+          - paragraph [ref=e1680]: Почему предлагаю прочитать
+          - paragraph [ref=e1681]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1683] [cursor=pointer]
+      - article [ref=e1684]:
+        - 'generic "Обложка: E2E Auto Signup 1794028273603" [ref=e1687]':
+          - generic [ref=e1688]: EА
+        - generic [ref=e1689]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1690]:
+            - img [ref=e1691]
+          - generic [ref=e1693]: Новая
+        - heading "E2E Auto Signup 1794028273603" [level=2] [ref=e1696]
+        - paragraph [ref=e1697]: E2E Автор
+        - generic [ref=e1699]:
+          - paragraph [ref=e1700]: Почему предлагаю прочитать
+          - paragraph [ref=e1701]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1703] [cursor=pointer]
+      - article [ref=e1704]:
+        - 'generic "Обложка: E2E Auto Signup 1793943610780" [ref=e1707]':
+          - generic [ref=e1708]: EА
+        - generic [ref=e1709]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1710]:
+            - img [ref=e1711]
+          - generic [ref=e1713]: Новая
+        - heading "E2E Auto Signup 1793943610780" [level=2] [ref=e1716]
+        - paragraph [ref=e1717]: E2E Автор
+        - generic [ref=e1719]:
+          - paragraph [ref=e1720]: Почему предлагаю прочитать
+          - paragraph [ref=e1721]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1723] [cursor=pointer]
+      - article [ref=e1724]:
+        - 'generic "Обложка: E2E Auto Signup 1793857630733" [ref=e1727]':
+          - generic [ref=e1728]: EА
+        - generic [ref=e1729]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1730]:
+            - img [ref=e1731]
+          - generic [ref=e1733]: Новая
+        - heading "E2E Auto Signup 1793857630733" [level=2] [ref=e1736]
+        - paragraph [ref=e1737]: E2E Автор
+        - generic [ref=e1739]:
+          - paragraph [ref=e1740]: Почему предлагаю прочитать
+          - paragraph [ref=e1741]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1743] [cursor=pointer]
+      - article [ref=e1744]:
+        - 'generic "Обложка: E2E Auto Signup 1793769487775" [ref=e1747]':
+          - generic [ref=e1748]: EА
+        - generic [ref=e1749]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1750]:
+            - img [ref=e1751]
+          - generic [ref=e1753]: Новая
+        - heading "E2E Auto Signup 1793769487775" [level=2] [ref=e1756]
+        - paragraph [ref=e1757]: E2E Автор
+        - generic [ref=e1759]:
+          - paragraph [ref=e1760]: Почему предлагаю прочитать
+          - paragraph [ref=e1761]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1763] [cursor=pointer]
+      - article [ref=e1764]:
+        - 'generic "Обложка: E2E Auto Signup 1793685399695" [ref=e1767]':
+          - generic [ref=e1768]: EА
+        - generic [ref=e1769]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1770]:
+            - img [ref=e1771]
+          - generic [ref=e1773]: Новая
+        - heading "E2E Auto Signup 1793685399695" [level=2] [ref=e1776]
+        - paragraph [ref=e1777]: E2E Автор
+        - generic [ref=e1779]:
+          - paragraph [ref=e1780]: Почему предлагаю прочитать
+          - paragraph [ref=e1781]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1783] [cursor=pointer]
+      - article [ref=e1784]:
+        - 'generic "Обложка: E2E Auto Signup 1793595826298" [ref=e1787]':
+          - generic [ref=e1788]: EА
+        - generic [ref=e1789]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1790]:
+            - img [ref=e1791]
+          - generic [ref=e1793]: Новая
+        - heading "E2E Auto Signup 1793595826298" [level=2] [ref=e1796]
+        - paragraph [ref=e1797]: E2E Автор
+        - generic [ref=e1799]:
+          - paragraph [ref=e1800]: Почему предлагаю прочитать
+          - paragraph [ref=e1801]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1803] [cursor=pointer]
+      - article [ref=e1804]:
+        - 'generic "Обложка: E2E Auto Signup 1793509062208" [ref=e1807]':
+          - generic [ref=e1808]: EА
+        - generic [ref=e1809]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1810]:
+            - img [ref=e1811]
+          - generic [ref=e1813]: Новая
+        - heading "E2E Auto Signup 1793509062208" [level=2] [ref=e1816]
+        - paragraph [ref=e1817]: E2E Автор
+        - generic [ref=e1819]:
+          - paragraph [ref=e1820]: Почему предлагаю прочитать
+          - paragraph [ref=e1821]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1823] [cursor=pointer]
+      - article [ref=e1824]:
+        - 'generic "Обложка: E2E Auto Signup 1793421589029" [ref=e1827]':
+          - generic [ref=e1828]: EА
+        - generic [ref=e1829]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1830]:
+            - img [ref=e1831]
+          - generic [ref=e1833]: Новая
+        - heading "E2E Auto Signup 1793421589029" [level=2] [ref=e1836]
+        - paragraph [ref=e1837]: E2E Автор
+        - generic [ref=e1839]:
+          - paragraph [ref=e1840]: Почему предлагаю прочитать
+          - paragraph [ref=e1841]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1843] [cursor=pointer]
+      - article [ref=e1844]:
+        - 'generic "Обложка: E2E Auto Signup 1793336287033" [ref=e1847]':
+          - generic [ref=e1848]: EА
+        - generic [ref=e1849]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1850]:
+            - img [ref=e1851]
+          - generic [ref=e1853]: Новая
+        - heading "E2E Auto Signup 1793336287033" [level=2] [ref=e1856]
+        - paragraph [ref=e1857]: E2E Автор
+        - generic [ref=e1859]:
+          - paragraph [ref=e1860]: Почему предлагаю прочитать
+          - paragraph [ref=e1861]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1863] [cursor=pointer]
+      - article [ref=e1864]:
+        - 'generic "Обложка: E2E Auto Signup 1793250195329" [ref=e1867]':
+          - generic [ref=e1868]: EА
+        - generic [ref=e1869]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1870]:
+            - img [ref=e1871]
+          - generic [ref=e1873]: Новая
+        - heading "E2E Auto Signup 1793250195329" [level=2] [ref=e1876]
+        - paragraph [ref=e1877]: E2E Автор
+        - generic [ref=e1879]:
+          - paragraph [ref=e1880]: Почему предлагаю прочитать
+          - paragraph [ref=e1881]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1883] [cursor=pointer]
+      - article [ref=e1884]:
+        - 'generic "Обложка: E2E Auto Signup 1793162012602" [ref=e1887]':
+          - generic [ref=e1888]: EА
+        - generic [ref=e1889]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1890]:
+            - img [ref=e1891]
+          - generic [ref=e1893]: Новая
+        - heading "E2E Auto Signup 1793162012602" [level=2] [ref=e1896]
+        - paragraph [ref=e1897]: E2E Автор
+        - generic [ref=e1899]:
+          - paragraph [ref=e1900]: Почему предлагаю прочитать
+          - paragraph [ref=e1901]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1903] [cursor=pointer]
+      - article [ref=e1904]:
+        - 'generic "Обложка: E2E Auto Signup 1793074348527" [ref=e1907]':
+          - generic [ref=e1908]: EА
+        - generic [ref=e1909]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1910]:
+            - img [ref=e1911]
+          - generic [ref=e1913]: Новая
+        - heading "E2E Auto Signup 1793074348527" [level=2] [ref=e1916]
+        - paragraph [ref=e1917]: E2E Автор
+        - generic [ref=e1919]:
+          - paragraph [ref=e1920]: Почему предлагаю прочитать
+          - paragraph [ref=e1921]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1923] [cursor=pointer]
+      - article [ref=e1924]:
+        - 'generic "Обложка: E2E Auto Signup 1792986401517" [ref=e1927]':
+          - generic [ref=e1928]: EА
+        - generic [ref=e1929]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1930]:
+            - img [ref=e1931]
+          - generic [ref=e1933]: Новая
+        - heading "E2E Auto Signup 1792986401517" [level=2] [ref=e1936]
+        - paragraph [ref=e1937]: E2E Автор
+        - generic [ref=e1939]:
+          - paragraph [ref=e1940]: Почему предлагаю прочитать
+          - paragraph [ref=e1941]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1943] [cursor=pointer]
+      - article [ref=e1944]:
+        - 'generic "Обложка: E2E Auto Signup 1792900244228" [ref=e1947]':
+          - generic [ref=e1948]: EА
+        - generic [ref=e1949]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1950]:
+            - img [ref=e1951]
+          - generic [ref=e1953]: Новая
+        - heading "E2E Auto Signup 1792900244228" [level=2] [ref=e1956]
+        - paragraph [ref=e1957]: E2E Автор
+        - generic [ref=e1959]:
+          - paragraph [ref=e1960]: Почему предлагаю прочитать
+          - paragraph [ref=e1961]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1963] [cursor=pointer]
+      - article [ref=e1964]:
+        - 'generic "Обложка: E2E Auto Signup 1792814291826" [ref=e1967]':
+          - generic [ref=e1968]: EА
+        - generic [ref=e1969]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1970]:
+            - img [ref=e1971]
+          - generic [ref=e1973]: Новая
+        - heading "E2E Auto Signup 1792814291826" [level=2] [ref=e1976]
+        - paragraph [ref=e1977]: E2E Автор
+        - generic [ref=e1979]:
+          - paragraph [ref=e1980]: Почему предлагаю прочитать
+          - paragraph [ref=e1981]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e1983] [cursor=pointer]
+      - article [ref=e1984]:
+        - 'generic "Обложка: E2E Auto Signup 1792728152775" [ref=e1987]':
+          - generic [ref=e1988]: EА
+        - generic [ref=e1989]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e1990]:
+            - img [ref=e1991]
+          - generic [ref=e1993]: Новая
+        - heading "E2E Auto Signup 1792728152775" [level=2] [ref=e1996]
+        - paragraph [ref=e1997]: E2E Автор
+        - generic [ref=e1999]:
+          - paragraph [ref=e2000]: Почему предлагаю прочитать
+          - paragraph [ref=e2001]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2003] [cursor=pointer]
+      - article [ref=e2004]:
+        - 'generic "Обложка: E2E Auto Signup 1792641146487" [ref=e2007]':
+          - generic [ref=e2008]: EА
+        - generic [ref=e2009]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2010]:
+            - img [ref=e2011]
+          - generic [ref=e2013]: Новая
+        - heading "E2E Auto Signup 1792641146487" [level=2] [ref=e2016]
+        - paragraph [ref=e2017]: E2E Автор
+        - generic [ref=e2019]:
+          - paragraph [ref=e2020]: Почему предлагаю прочитать
+          - paragraph [ref=e2021]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2023] [cursor=pointer]
+      - article [ref=e2024]:
+        - 'generic "Обложка: E2E Auto Signup 1792554608085" [ref=e2027]':
+          - generic [ref=e2028]: EА
+        - generic [ref=e2029]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2030]:
+            - img [ref=e2031]
+          - generic [ref=e2033]: Новая
+        - heading "E2E Auto Signup 1792554608085" [level=2] [ref=e2036]
+        - paragraph [ref=e2037]: E2E Автор
+        - generic [ref=e2039]:
+          - paragraph [ref=e2040]: Почему предлагаю прочитать
+          - paragraph [ref=e2041]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2043] [cursor=pointer]
+      - article [ref=e2044]:
+        - 'generic "Обложка: E2E Auto Signup 1792468377522" [ref=e2047]':
+          - generic [ref=e2048]: EА
+        - generic [ref=e2049]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2050]:
+            - img [ref=e2051]
+          - generic [ref=e2053]: Новая
+        - heading "E2E Auto Signup 1792468377522" [level=2] [ref=e2056]
+        - paragraph [ref=e2057]: E2E Автор
+        - generic [ref=e2059]:
+          - paragraph [ref=e2060]: Почему предлагаю прочитать
+          - paragraph [ref=e2061]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2063] [cursor=pointer]
+      - article [ref=e2064]:
+        - 'generic "Обложка: E2E Auto Signup 1792381849827" [ref=e2067]':
+          - generic [ref=e2068]: EА
+        - generic [ref=e2069]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2070]:
+            - img [ref=e2071]
+          - generic [ref=e2073]: Новая
+        - heading "E2E Auto Signup 1792381849827" [level=2] [ref=e2076]
+        - paragraph [ref=e2077]: E2E Автор
+        - generic [ref=e2079]:
+          - paragraph [ref=e2080]: Почему предлагаю прочитать
+          - paragraph [ref=e2081]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2083] [cursor=pointer]
+      - article [ref=e2084]:
+        - 'generic "Обложка: E2E Auto Signup 1792294476238" [ref=e2087]':
+          - generic [ref=e2088]: EА
+        - generic [ref=e2089]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2090]:
+            - img [ref=e2091]
+          - generic [ref=e2093]: Новая
+        - heading "E2E Auto Signup 1792294476238" [level=2] [ref=e2096]
+        - paragraph [ref=e2097]: E2E Автор
+        - generic [ref=e2099]:
+          - paragraph [ref=e2100]: Почему предлагаю прочитать
+          - paragraph [ref=e2101]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2103] [cursor=pointer]
+      - article [ref=e2104]:
+        - 'generic "Обложка: E2E Auto Signup 1792208015873" [ref=e2107]':
+          - generic [ref=e2108]: EА
+        - generic [ref=e2109]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2110]:
+            - img [ref=e2111]
+          - generic [ref=e2113]: Новая
+        - heading "E2E Auto Signup 1792208015873" [level=2] [ref=e2116]
+        - paragraph [ref=e2117]: E2E Автор
+        - generic [ref=e2119]:
+          - paragraph [ref=e2120]: Почему предлагаю прочитать
+          - paragraph [ref=e2121]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2123] [cursor=pointer]
+      - article [ref=e2124]:
+        - 'generic "Обложка: E2E Auto Signup 1792121849181" [ref=e2127]':
+          - generic [ref=e2128]: EА
+        - generic [ref=e2129]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2130]:
+            - img [ref=e2131]
+          - generic [ref=e2133]: Новая
+        - heading "E2E Auto Signup 1792121849181" [level=2] [ref=e2136]
+        - paragraph [ref=e2137]: E2E Автор
+        - generic [ref=e2139]:
+          - paragraph [ref=e2140]: Почему предлагаю прочитать
+          - paragraph [ref=e2141]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2143] [cursor=pointer]
+      - article [ref=e2144]:
+        - 'generic "Обложка: E2E Auto Signup 1792035791010" [ref=e2147]':
+          - generic [ref=e2148]: EА
+        - generic [ref=e2149]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2150]:
+            - img [ref=e2151]
+          - generic [ref=e2153]: Новая
+        - heading "E2E Auto Signup 1792035791010" [level=2] [ref=e2156]
+        - paragraph [ref=e2157]: E2E Автор
+        - generic [ref=e2159]:
+          - paragraph [ref=e2160]: Почему предлагаю прочитать
+          - paragraph [ref=e2161]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2163] [cursor=pointer]
+      - article [ref=e2164]:
+        - 'generic "Обложка: E2E Auto Signup 1791950588620" [ref=e2167]':
+          - generic [ref=e2168]: EА
+        - generic [ref=e2169]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2170]:
+            - img [ref=e2171]
+          - generic [ref=e2173]: Новая
+        - heading "E2E Auto Signup 1791950588620" [level=2] [ref=e2176]
+        - paragraph [ref=e2177]: E2E Автор
+        - generic [ref=e2179]:
+          - paragraph [ref=e2180]: Почему предлагаю прочитать
+          - paragraph [ref=e2181]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2183] [cursor=pointer]
+      - article [ref=e2184]:
+        - 'generic "Обложка: E2E Auto Signup 1791871213684" [ref=e2187]':
+          - generic [ref=e2188]: EА
+        - generic [ref=e2189]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2190]:
+            - img [ref=e2191]
+          - generic [ref=e2193]: Новая
+        - heading "E2E Auto Signup 1791871213684" [level=2] [ref=e2196]
+        - paragraph [ref=e2197]: E2E Автор
+        - generic [ref=e2199]:
+          - paragraph [ref=e2200]: Почему предлагаю прочитать
+          - paragraph [ref=e2201]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2203] [cursor=pointer]
+      - article [ref=e2204]:
+        - 'generic "Обложка: E2E Auto Signup 1791781334279" [ref=e2207]':
+          - generic [ref=e2208]: EА
+        - generic [ref=e2209]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2210]:
+            - img [ref=e2211]
+          - generic [ref=e2213]: Новая
+        - heading "E2E Auto Signup 1791781334279" [level=2] [ref=e2216]
+        - paragraph [ref=e2217]: E2E Автор
+        - generic [ref=e2219]:
+          - paragraph [ref=e2220]: Почему предлагаю прочитать
+          - paragraph [ref=e2221]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2223] [cursor=pointer]
+      - article [ref=e2224]:
+        - 'generic "Обложка: E2E Auto Signup 1791693344401" [ref=e2227]':
+          - generic [ref=e2228]: EА
+        - generic [ref=e2229]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2230]:
+            - img [ref=e2231]
+          - generic [ref=e2233]: Новая
+        - heading "E2E Auto Signup 1791693344401" [level=2] [ref=e2236]
+        - paragraph [ref=e2237]: E2E Автор
+        - generic [ref=e2239]:
+          - paragraph [ref=e2240]: Почему предлагаю прочитать
+          - paragraph [ref=e2241]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2243] [cursor=pointer]
+      - article [ref=e2244]:
+        - 'generic "Обложка: E2E Auto Signup 1791607964681" [ref=e2247]':
+          - generic [ref=e2248]: EА
+        - generic [ref=e2249]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2250]:
+            - img [ref=e2251]
+          - generic [ref=e2253]: Новая
+        - heading "E2E Auto Signup 1791607964681" [level=2] [ref=e2256]
+        - paragraph [ref=e2257]: E2E Автор
+        - generic [ref=e2259]:
+          - paragraph [ref=e2260]: Почему предлагаю прочитать
+          - paragraph [ref=e2261]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2263] [cursor=pointer]
+      - article [ref=e2264]:
+        - 'generic "Обложка: E2E Auto Signup 1791522777716" [ref=e2267]':
+          - generic [ref=e2268]: EА
+        - generic [ref=e2269]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2270]:
+            - img [ref=e2271]
+          - generic [ref=e2273]: Новая
+        - heading "E2E Auto Signup 1791522777716" [level=2] [ref=e2276]
+        - paragraph [ref=e2277]: E2E Автор
+        - generic [ref=e2279]:
+          - paragraph [ref=e2280]: Почему предлагаю прочитать
+          - paragraph [ref=e2281]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2283] [cursor=pointer]
+      - article [ref=e2284]:
+        - 'generic "Обложка: E2E Auto Signup 1791435619477" [ref=e2287]':
+          - generic [ref=e2288]: EА
+        - generic [ref=e2289]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2290]:
+            - img [ref=e2291]
+          - generic [ref=e2293]: Новая
+        - heading "E2E Auto Signup 1791435619477" [level=2] [ref=e2296]
+        - paragraph [ref=e2297]: E2E Автор
+        - generic [ref=e2299]:
+          - paragraph [ref=e2300]: Почему предлагаю прочитать
+          - paragraph [ref=e2301]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2303] [cursor=pointer]
+      - article [ref=e2304]:
+        - 'generic "Обложка: E2E Auto Signup 1791348636239" [ref=e2307]':
+          - generic [ref=e2308]: EА
+        - generic [ref=e2309]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2310]:
+            - img [ref=e2311]
+          - generic [ref=e2313]: Новая
+        - heading "E2E Auto Signup 1791348636239" [level=2] [ref=e2316]
+        - paragraph [ref=e2317]: E2E Автор
+        - generic [ref=e2319]:
+          - paragraph [ref=e2320]: Почему предлагаю прочитать
+          - paragraph [ref=e2321]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2323] [cursor=pointer]
+      - article [ref=e2324]:
+        - 'generic "Обложка: E2E Auto Signup 1791264358490" [ref=e2327]':
+          - generic [ref=e2328]: EА
+        - generic [ref=e2329]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2330]:
+            - img [ref=e2331]
+          - generic [ref=e2333]: Новая
+        - heading "E2E Auto Signup 1791264358490" [level=2] [ref=e2336]
+        - paragraph [ref=e2337]: E2E Автор
+        - generic [ref=e2339]:
+          - paragraph [ref=e2340]: Почему предлагаю прочитать
+          - paragraph [ref=e2341]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2343] [cursor=pointer]
+      - article [ref=e2344]:
+        - 'generic "Обложка: E2E Auto Signup 1791175221421" [ref=e2347]':
+          - generic [ref=e2348]: EА
+        - generic [ref=e2349]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2350]:
+            - img [ref=e2351]
+          - generic [ref=e2353]: Новая
+        - heading "E2E Auto Signup 1791175221421" [level=2] [ref=e2356]
+        - paragraph [ref=e2357]: E2E Автор
+        - generic [ref=e2359]:
+          - paragraph [ref=e2360]: Почему предлагаю прочитать
+          - paragraph [ref=e2361]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2363] [cursor=pointer]
+      - article [ref=e2364]:
+        - 'generic "Обложка: E2E Auto Signup 1791089530568" [ref=e2367]':
+          - generic [ref=e2368]: EА
+        - generic [ref=e2369]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2370]:
+            - img [ref=e2371]
+          - generic [ref=e2373]: Новая
+        - heading "E2E Auto Signup 1791089530568" [level=2] [ref=e2376]
+        - paragraph [ref=e2377]: E2E Автор
+        - generic [ref=e2379]:
+          - paragraph [ref=e2380]: Почему предлагаю прочитать
+          - paragraph [ref=e2381]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2383] [cursor=pointer]
+      - article [ref=e2384]:
+        - 'generic "Обложка: E2E Auto Signup 1791001023965" [ref=e2387]':
+          - generic [ref=e2388]: EА
+        - generic [ref=e2389]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2390]:
+            - img [ref=e2391]
+          - generic [ref=e2393]: Новая
+        - heading "E2E Auto Signup 1791001023965" [level=2] [ref=e2396]
+        - paragraph [ref=e2397]: E2E Автор
+        - generic [ref=e2399]:
+          - paragraph [ref=e2400]: Почему предлагаю прочитать
+          - paragraph [ref=e2401]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2403] [cursor=pointer]
+      - article [ref=e2404]:
+        - 'generic "Обложка: E2E Auto Signup 1790916331932" [ref=e2407]':
+          - generic [ref=e2408]: EА
+        - generic [ref=e2409]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2410]:
+            - img [ref=e2411]
+          - generic [ref=e2413]: Новая
+        - heading "E2E Auto Signup 1790916331932" [level=2] [ref=e2416]
+        - paragraph [ref=e2417]: E2E Автор
+        - generic [ref=e2419]:
+          - paragraph [ref=e2420]: Почему предлагаю прочитать
+          - paragraph [ref=e2421]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2423] [cursor=pointer]
+      - article [ref=e2424]:
+        - 'generic "Обложка: E2E Auto Signup 1790842808910" [ref=e2427]':
+          - generic [ref=e2428]: EА
+        - generic [ref=e2429]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2430]:
+            - img [ref=e2431]
+          - generic [ref=e2433]: Новая
+        - heading "E2E Auto Signup 1790842808910" [level=2] [ref=e2436]
+        - paragraph [ref=e2437]: E2E Автор
+        - generic [ref=e2439]:
+          - paragraph [ref=e2440]: Почему предлагаю прочитать
+          - paragraph [ref=e2441]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2443] [cursor=pointer]
+      - article [ref=e2444]:
+        - 'generic "Обложка: E2E Auto Signup 1790829849231" [ref=e2447]':
+          - generic [ref=e2448]: EА
+        - generic [ref=e2449]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2450]:
+            - img [ref=e2451]
+          - generic [ref=e2453]: Новая
+        - heading "E2E Auto Signup 1790829849231" [level=2] [ref=e2456]
+        - paragraph [ref=e2457]: E2E Автор
+        - generic [ref=e2459]:
+          - paragraph [ref=e2460]: Почему предлагаю прочитать
+          - paragraph [ref=e2461]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2463] [cursor=pointer]
+      - article [ref=e2464]:
+        - 'generic "Обложка: E2E Auto Signup 1790742769664" [ref=e2467]':
+          - generic [ref=e2468]: EА
+        - generic [ref=e2469]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2470]:
+            - img [ref=e2471]
+          - generic [ref=e2473]: Новая
+        - heading "E2E Auto Signup 1790742769664" [level=2] [ref=e2476]
+        - paragraph [ref=e2477]: E2E Автор
+        - generic [ref=e2479]:
+          - paragraph [ref=e2480]: Почему предлагаю прочитать
+          - paragraph [ref=e2481]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2483] [cursor=pointer]
+      - article [ref=e2484]:
+        - 'generic "Обложка: E2E Auto Signup 1790657273765" [ref=e2487]':
+          - generic [ref=e2488]: EА
+        - generic [ref=e2489]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2490]:
+            - img [ref=e2491]
+          - generic [ref=e2493]: Новая
+        - heading "E2E Auto Signup 1790657273765" [level=2] [ref=e2496]
+        - paragraph [ref=e2497]: E2E Автор
+        - generic [ref=e2499]:
+          - paragraph [ref=e2500]: Почему предлагаю прочитать
+          - paragraph [ref=e2501]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2503] [cursor=pointer]
+      - article [ref=e2504]:
+        - 'generic "Обложка: E2E Auto Signup 1790569041029" [ref=e2507]':
+          - generic [ref=e2508]: EА
+        - generic [ref=e2509]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2510]:
+            - img [ref=e2511]
+          - generic [ref=e2513]: Новая
+        - heading "E2E Auto Signup 1790569041029" [level=2] [ref=e2516]
+        - paragraph [ref=e2517]: E2E Автор
+        - generic [ref=e2519]:
+          - paragraph [ref=e2520]: Почему предлагаю прочитать
+          - paragraph [ref=e2521]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2523] [cursor=pointer]
+      - article [ref=e2524]:
+        - 'generic "Обложка: E2E Auto Signup 1790482523222" [ref=e2527]':
+          - generic [ref=e2528]: EА
+        - generic [ref=e2529]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2530]:
+            - img [ref=e2531]
+          - generic [ref=e2533]: Новая
+        - heading "E2E Auto Signup 1790482523222" [level=2] [ref=e2536]
+        - paragraph [ref=e2537]: E2E Автор
+        - generic [ref=e2539]:
+          - paragraph [ref=e2540]: Почему предлагаю прочитать
+          - paragraph [ref=e2541]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2543] [cursor=pointer]
+      - article [ref=e2544]:
+        - 'generic "Обложка: E2E Auto Signup 1790395751232" [ref=e2547]':
+          - generic [ref=e2548]: EА
+        - generic [ref=e2549]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2550]:
+            - img [ref=e2551]
+          - generic [ref=e2553]: Новая
+        - heading "E2E Auto Signup 1790395751232" [level=2] [ref=e2556]
+        - paragraph [ref=e2557]: E2E Автор
+        - generic [ref=e2559]:
+          - paragraph [ref=e2560]: Почему предлагаю прочитать
+          - paragraph [ref=e2561]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2563] [cursor=pointer]
+      - article [ref=e2564]:
+        - 'generic "Обложка: E2E Auto Signup 1790309103084" [ref=e2567]':
+          - generic [ref=e2568]: EА
+        - generic [ref=e2569]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2570]:
+            - img [ref=e2571]
+          - generic [ref=e2573]: Новая
+        - heading "E2E Auto Signup 1790309103084" [level=2] [ref=e2576]
+        - paragraph [ref=e2577]: E2E Автор
+        - generic [ref=e2579]:
+          - paragraph [ref=e2580]: Почему предлагаю прочитать
+          - paragraph [ref=e2581]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2583] [cursor=pointer]
+      - article [ref=e2584]:
+        - 'generic "Обложка: E2E Auto Signup 1790221144746" [ref=e2587]':
+          - generic [ref=e2588]: EА
+        - generic [ref=e2589]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2590]:
+            - img [ref=e2591]
+          - generic [ref=e2593]: Новая
+        - heading "E2E Auto Signup 1790221144746" [level=2] [ref=e2596]
+        - paragraph [ref=e2597]: E2E Автор
+        - generic [ref=e2599]:
+          - paragraph [ref=e2600]: Почему предлагаю прочитать
+          - paragraph [ref=e2601]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2603] [cursor=pointer]
+      - article [ref=e2604]:
+        - 'generic "Обложка: E2E Auto Signup 1790135337719" [ref=e2607]':
+          - generic [ref=e2608]: EА
+        - generic [ref=e2609]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2610]:
+            - img [ref=e2611]
+          - generic [ref=e2613]: Новая
+        - heading "E2E Auto Signup 1790135337719" [level=2] [ref=e2616]
+        - paragraph [ref=e2617]: E2E Автор
+        - generic [ref=e2619]:
+          - paragraph [ref=e2620]: Почему предлагаю прочитать
+          - paragraph [ref=e2621]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2623] [cursor=pointer]
+      - article [ref=e2624]:
+        - 'generic "Обложка: E2E Auto Signup 1790048863466" [ref=e2627]':
+          - generic [ref=e2628]: EА
+        - generic [ref=e2629]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2630]:
+            - img [ref=e2631]
+          - generic [ref=e2633]: Новая
+        - heading "E2E Auto Signup 1790048863466" [level=2] [ref=e2636]
+        - paragraph [ref=e2637]: E2E Автор
+        - generic [ref=e2639]:
+          - paragraph [ref=e2640]: Почему предлагаю прочитать
+          - paragraph [ref=e2641]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2643] [cursor=pointer]
+      - article [ref=e2644]:
+        - 'generic "Обложка: E2E Auto Signup 1789962921428" [ref=e2647]':
+          - generic [ref=e2648]: EА
+        - generic [ref=e2649]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2650]:
+            - img [ref=e2651]
+          - generic [ref=e2653]: Новая
+        - heading "E2E Auto Signup 1789962921428" [level=2] [ref=e2656]
+        - paragraph [ref=e2657]: E2E Автор
+        - generic [ref=e2659]:
+          - paragraph [ref=e2660]: Почему предлагаю прочитать
+          - paragraph [ref=e2661]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2663] [cursor=pointer]
+      - article [ref=e2664]:
+        - 'generic "Обложка: E2E Auto Signup 1789876490760" [ref=e2667]':
+          - generic [ref=e2668]: EА
+        - generic [ref=e2669]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2670]:
+            - img [ref=e2671]
+          - generic [ref=e2673]: Новая
+        - heading "E2E Auto Signup 1789876490760" [level=2] [ref=e2676]
+        - paragraph [ref=e2677]: E2E Автор
+        - generic [ref=e2679]:
+          - paragraph [ref=e2680]: Почему предлагаю прочитать
+          - paragraph [ref=e2681]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2683] [cursor=pointer]
+      - article [ref=e2684]:
+        - 'generic "Обложка: E2E Auto Signup 1789789183094" [ref=e2687]':
+          - generic [ref=e2688]: EА
+        - generic [ref=e2689]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2690]:
+            - img [ref=e2691]
+          - generic [ref=e2693]: Новая
+        - heading "E2E Auto Signup 1789789183094" [level=2] [ref=e2696]
+        - paragraph [ref=e2697]: E2E Автор
+        - generic [ref=e2699]:
+          - paragraph [ref=e2700]: Почему предлагаю прочитать
+          - paragraph [ref=e2701]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2703] [cursor=pointer]
+      - article [ref=e2704]:
+        - 'generic "Обложка: E2E Auto Signup 1789703011860" [ref=e2707]':
+          - generic [ref=e2708]: EА
+        - generic [ref=e2709]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2710]:
+            - img [ref=e2711]
+          - generic [ref=e2713]: Новая
+        - heading "E2E Auto Signup 1789703011860" [level=2] [ref=e2716]
+        - paragraph [ref=e2717]: E2E Автор
+        - generic [ref=e2719]:
+          - paragraph [ref=e2720]: Почему предлагаю прочитать
+          - paragraph [ref=e2721]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2723] [cursor=pointer]
+      - article [ref=e2724]:
+        - 'generic "Обложка: E2E Auto Signup 1789617994904" [ref=e2727]':
+          - generic [ref=e2728]: EА
+        - generic [ref=e2729]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2730]:
+            - img [ref=e2731]
+          - generic [ref=e2733]: Новая
+        - heading "E2E Auto Signup 1789617994904" [level=2] [ref=e2736]
+        - paragraph [ref=e2737]: E2E Автор
+        - generic [ref=e2739]:
+          - paragraph [ref=e2740]: Почему предлагаю прочитать
+          - paragraph [ref=e2741]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2743] [cursor=pointer]
+      - article [ref=e2744]:
+        - 'generic "Обложка: E2E Auto Signup 1789531112845" [ref=e2747]':
+          - generic [ref=e2748]: EА
+        - generic [ref=e2749]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2750]:
+            - img [ref=e2751]
+          - generic [ref=e2753]: Новая
+        - heading "E2E Auto Signup 1789531112845" [level=2] [ref=e2756]
+        - paragraph [ref=e2757]: E2E Автор
+        - generic [ref=e2759]:
+          - paragraph [ref=e2760]: Почему предлагаю прочитать
+          - paragraph [ref=e2761]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2763] [cursor=pointer]
+      - article [ref=e2764]:
+        - 'generic "Обложка: E2E Auto Signup 1789444621832" [ref=e2767]':
+          - generic [ref=e2768]: EА
+        - generic [ref=e2769]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2770]:
+            - img [ref=e2771]
+          - generic [ref=e2773]: Новая
+        - heading "E2E Auto Signup 1789444621832" [level=2] [ref=e2776]
+        - paragraph [ref=e2777]: E2E Автор
+        - generic [ref=e2779]:
+          - paragraph [ref=e2780]: Почему предлагаю прочитать
+          - paragraph [ref=e2781]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2783] [cursor=pointer]
+      - article [ref=e2784]:
+        - 'generic "Обложка: E2E Auto Signup 1789393761164" [ref=e2787]':
+          - generic [ref=e2788]: EА
+        - generic [ref=e2789]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2790]:
+            - img [ref=e2791]
+          - generic [ref=e2793]: Новая
+        - heading "E2E Auto Signup 1789393761164" [level=2] [ref=e2796]
+        - paragraph [ref=e2797]: E2E Автор
+        - generic [ref=e2799]:
+          - paragraph [ref=e2800]: Почему предлагаю прочитать
+          - paragraph [ref=e2801]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2803] [cursor=pointer]
+      - article [ref=e2804]:
+        - 'generic "Обложка: E2E Auto Signup 1789392385322" [ref=e2807]':
+          - generic [ref=e2808]: EА
+        - generic [ref=e2809]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2810]:
+            - img [ref=e2811]
+          - generic [ref=e2813]: Новая
+        - heading "E2E Auto Signup 1789392385322" [level=2] [ref=e2816]
+        - paragraph [ref=e2817]: E2E Автор
+        - generic [ref=e2819]:
+          - paragraph [ref=e2820]: Почему предлагаю прочитать
+          - paragraph [ref=e2821]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2823] [cursor=pointer]
+      - article [ref=e2824]:
+        - 'generic "Обложка: E2E Auto Signup 1789358398736" [ref=e2827]':
+          - generic [ref=e2828]: EА
+        - generic [ref=e2829]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2830]:
+            - img [ref=e2831]
+          - generic [ref=e2833]: Новая
+        - heading "E2E Auto Signup 1789358398736" [level=2] [ref=e2836]
+        - paragraph [ref=e2837]: E2E Автор
+        - generic [ref=e2839]:
+          - paragraph [ref=e2840]: Почему предлагаю прочитать
+          - paragraph [ref=e2841]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2843] [cursor=pointer]
+      - article [ref=e2844]:
+        - 'generic "Обложка: E2E Auto Signup 1789344646511" [ref=e2847]':
+          - generic [ref=e2848]: EА
+        - generic [ref=e2849]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2850]:
+            - img [ref=e2851]
+          - generic [ref=e2853]: Новая
+        - heading "E2E Auto Signup 1789344646511" [level=2] [ref=e2856]
+        - paragraph [ref=e2857]: E2E Автор
+        - generic [ref=e2859]:
+          - paragraph [ref=e2860]: Почему предлагаю прочитать
+          - paragraph [ref=e2861]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2863] [cursor=pointer]
+      - article [ref=e2864]:
+        - 'generic "Обложка: E2E Auto Signup 1789340400412" [ref=e2867]':
+          - generic [ref=e2868]: EА
+        - generic [ref=e2869]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2870]:
+            - img [ref=e2871]
+          - generic [ref=e2873]: Новая
+        - heading "E2E Auto Signup 1789340400412" [level=2] [ref=e2876]
+        - paragraph [ref=e2877]: E2E Автор
+        - generic [ref=e2879]:
+          - paragraph [ref=e2880]: Почему предлагаю прочитать
+          - paragraph [ref=e2881]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2883] [cursor=pointer]
+      - article [ref=e2884]:
+        - 'generic "Обложка: E2E Auto Signup 1789324625022" [ref=e2887]':
+          - generic [ref=e2888]: EА
+        - generic [ref=e2889]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2890]:
+            - img [ref=e2891]
+          - generic [ref=e2893]: Новая
+        - heading "E2E Auto Signup 1789324625022" [level=2] [ref=e2896]
+        - paragraph [ref=e2897]: E2E Автор
+        - generic [ref=e2899]:
+          - paragraph [ref=e2900]: Почему предлагаю прочитать
+          - paragraph [ref=e2901]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2903] [cursor=pointer]
+      - article [ref=e2904]:
+        - 'generic "Обложка: E2E Auto Signup 1789321734577" [ref=e2907]':
+          - generic [ref=e2908]: EА
+        - generic [ref=e2909]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2910]:
+            - img [ref=e2911]
+          - generic [ref=e2913]: Новая
+        - heading "E2E Auto Signup 1789321734577" [level=2] [ref=e2916]
+        - paragraph [ref=e2917]: E2E Автор
+        - generic [ref=e2919]:
+          - paragraph [ref=e2920]: Почему предлагаю прочитать
+          - paragraph [ref=e2921]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2923] [cursor=pointer]
+      - article [ref=e2924]:
+        - 'generic "Обложка: E2E Auto Signup 1789271097072" [ref=e2927]':
+          - generic [ref=e2928]: EА
+        - generic [ref=e2929]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2930]:
+            - img [ref=e2931]
+          - generic [ref=e2933]: Новая
+        - heading "E2E Auto Signup 1789271097072" [level=2] [ref=e2936]
+        - paragraph [ref=e2937]: E2E Автор
+        - generic [ref=e2939]:
+          - paragraph [ref=e2940]: Почему предлагаю прочитать
+          - paragraph [ref=e2941]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2943] [cursor=pointer]
+      - article [ref=e2944]:
+        - 'generic "Обложка: E2E Auto Signup 1789241400472" [ref=e2947]':
+          - generic [ref=e2948]: EА
+        - generic [ref=e2949]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2950]:
+            - img [ref=e2951]
+          - generic [ref=e2953]: Новая
+        - heading "E2E Auto Signup 1789241400472" [level=2] [ref=e2956]
+        - paragraph [ref=e2957]: E2E Автор
+        - generic [ref=e2959]:
+          - paragraph [ref=e2960]: Почему предлагаю прочитать
+          - paragraph [ref=e2961]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2963] [cursor=pointer]
+      - article [ref=e2964]:
+        - 'generic "Обложка: E2E Auto Signup 1789184112427" [ref=e2967]':
+          - generic [ref=e2968]: EА
+        - generic [ref=e2969]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2970]:
+            - img [ref=e2971]
+          - generic [ref=e2973]: Новая
+        - heading "E2E Auto Signup 1789184112427" [level=2] [ref=e2976]
+        - paragraph [ref=e2977]: E2E Автор
+        - generic [ref=e2979]:
+          - paragraph [ref=e2980]: Почему предлагаю прочитать
+          - paragraph [ref=e2981]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e2983] [cursor=pointer]
+      - article [ref=e2984]:
+        - 'generic "Обложка: E2E Auto Signup 1789097663527" [ref=e2987]':
+          - generic [ref=e2988]: EА
+        - generic [ref=e2989]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e2990]:
+            - img [ref=e2991]
+          - generic [ref=e2993]: Новая
+        - heading "E2E Auto Signup 1789097663527" [level=2] [ref=e2996]
+        - paragraph [ref=e2997]: E2E Автор
+        - generic [ref=e2999]:
+          - paragraph [ref=e3000]: Почему предлагаю прочитать
+          - paragraph [ref=e3001]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3003] [cursor=pointer]
+      - article [ref=e3004]:
+        - 'generic "Обложка: E2E Auto Signup 1789011487142" [ref=e3007]':
+          - generic [ref=e3008]: EА
+        - generic [ref=e3009]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3010]:
+            - img [ref=e3011]
+          - generic [ref=e3013]: Новая
+        - heading "E2E Auto Signup 1789011487142" [level=2] [ref=e3016]
+        - paragraph [ref=e3017]: E2E Автор
+        - generic [ref=e3019]:
+          - paragraph [ref=e3020]: Почему предлагаю прочитать
+          - paragraph [ref=e3021]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3023] [cursor=pointer]
+      - article [ref=e3024]:
+        - 'generic "Обложка: E2E Auto Signup 1788925033503" [ref=e3027]':
+          - generic [ref=e3028]: EА
+        - generic [ref=e3029]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3030]:
+            - img [ref=e3031]
+          - generic [ref=e3033]: Новая
+        - heading "E2E Auto Signup 1788925033503" [level=2] [ref=e3036]
+        - paragraph [ref=e3037]: E2E Автор
+        - generic [ref=e3039]:
+          - paragraph [ref=e3040]: Почему предлагаю прочитать
+          - paragraph [ref=e3041]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3043] [cursor=pointer]
+      - article [ref=e3044]:
+        - 'generic "Обложка: E2E Auto Signup 1788838270459" [ref=e3047]':
+          - generic [ref=e3048]: EА
+        - generic [ref=e3049]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3050]:
+            - img [ref=e3051]
+          - generic [ref=e3053]: Новая
+        - heading "E2E Auto Signup 1788838270459" [level=2] [ref=e3056]
+        - paragraph [ref=e3057]: E2E Автор
+        - generic [ref=e3059]:
+          - paragraph [ref=e3060]: Почему предлагаю прочитать
+          - paragraph [ref=e3061]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3063] [cursor=pointer]
+      - article [ref=e3064]:
+        - 'generic "Обложка: E2E Auto Signup 1788773772647" [ref=e3067]':
+          - generic [ref=e3068]: EА
+        - generic [ref=e3069]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3070]:
+            - img [ref=e3071]
+          - generic [ref=e3073]: Новая
+        - heading "E2E Auto Signup 1788773772647" [level=2] [ref=e3076]
+        - paragraph [ref=e3077]: E2E Автор
+        - generic [ref=e3079]:
+          - paragraph [ref=e3080]: Почему предлагаю прочитать
+          - paragraph [ref=e3081]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3083] [cursor=pointer]
+      - article [ref=e3084]:
+        - 'generic "Обложка: E2E Auto Signup 1788751577872" [ref=e3087]':
+          - generic [ref=e3088]: EА
+        - generic [ref=e3089]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3090]:
+            - img [ref=e3091]
+          - generic [ref=e3093]: Новая
+        - heading "E2E Auto Signup 1788751577872" [level=2] [ref=e3096]
+        - paragraph [ref=e3097]: E2E Автор
+        - generic [ref=e3099]:
+          - paragraph [ref=e3100]: Почему предлагаю прочитать
+          - paragraph [ref=e3101]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3103] [cursor=pointer]
+      - article [ref=e3104]:
+        - 'generic "Обложка: E2E Auto Signup 1788737003236" [ref=e3107]':
+          - generic [ref=e3108]: EА
+        - generic [ref=e3109]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3110]:
+            - img [ref=e3111]
+          - generic [ref=e3113]: Новая
+        - heading "E2E Auto Signup 1788737003236" [level=2] [ref=e3116]
+        - paragraph [ref=e3117]: E2E Автор
+        - generic [ref=e3119]:
+          - paragraph [ref=e3120]: Почему предлагаю прочитать
+          - paragraph [ref=e3121]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3123] [cursor=pointer]
+      - article [ref=e3124]:
+        - 'generic "Обложка: E2E Auto Signup 1788735952049" [ref=e3127]':
+          - generic [ref=e3128]: EА
+        - generic [ref=e3129]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3130]:
+            - img [ref=e3131]
+          - generic [ref=e3133]: Новая
+        - heading "E2E Auto Signup 1788735952049" [level=2] [ref=e3136]
+        - paragraph [ref=e3137]: E2E Автор
+        - generic [ref=e3139]:
+          - paragraph [ref=e3140]: Почему предлагаю прочитать
+          - paragraph [ref=e3141]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3143] [cursor=pointer]
+      - article [ref=e3144]:
+        - 'generic "Обложка: E2E Auto Signup 1788735899827" [ref=e3147]':
+          - generic [ref=e3148]: EА
+        - generic [ref=e3149]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3150]:
+            - img [ref=e3151]
+          - generic [ref=e3153]: Новая
+        - heading "E2E Auto Signup 1788735899827" [level=2] [ref=e3156]
+        - paragraph [ref=e3157]: E2E Автор
+        - generic [ref=e3159]:
+          - paragraph [ref=e3160]: Почему предлагаю прочитать
+          - paragraph [ref=e3161]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3163] [cursor=pointer]
+      - article [ref=e3164]:
+        - 'generic "Обложка: E2E Auto Signup 1788735851974" [ref=e3167]':
+          - generic [ref=e3168]: EА
+        - generic [ref=e3169]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3170]:
+            - img [ref=e3171]
+          - generic [ref=e3173]: Новая
+        - heading "E2E Auto Signup 1788735851974" [level=2] [ref=e3176]
+        - paragraph [ref=e3177]: E2E Автор
+        - generic [ref=e3179]:
+          - paragraph [ref=e3180]: Почему предлагаю прочитать
+          - paragraph [ref=e3181]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3183] [cursor=pointer]
+      - article [ref=e3184]:
+        - 'generic "Обложка: E2E Auto Signup 1788665354806" [ref=e3187]':
+          - generic [ref=e3188]: EА
+        - generic [ref=e3189]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3190]:
+            - img [ref=e3191]
+          - generic [ref=e3193]: Новая
+        - heading "E2E Auto Signup 1788665354806" [level=2] [ref=e3196]
+        - paragraph [ref=e3197]: E2E Автор
+        - generic [ref=e3199]:
+          - paragraph [ref=e3200]: Почему предлагаю прочитать
+          - paragraph [ref=e3201]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3203] [cursor=pointer]
+      - article [ref=e3204]:
+        - 'generic "Обложка: E2E Auto Signup 1788578636850" [ref=e3207]':
+          - generic [ref=e3208]: EА
+        - generic [ref=e3209]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3210]:
+            - img [ref=e3211]
+          - generic [ref=e3213]: Новая
+        - heading "E2E Auto Signup 1788578636850" [level=2] [ref=e3216]
+        - paragraph [ref=e3217]: E2E Автор
+        - generic [ref=e3219]:
+          - paragraph [ref=e3220]: Почему предлагаю прочитать
+          - paragraph [ref=e3221]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3223] [cursor=pointer]
+      - article [ref=e3224]:
+        - 'generic "Обложка: E2E Auto Signup 1788492718682" [ref=e3227]':
+          - generic [ref=e3228]: EА
+        - generic [ref=e3229]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3230]:
+            - img [ref=e3231]
+          - generic [ref=e3233]: Новая
+        - heading "E2E Auto Signup 1788492718682" [level=2] [ref=e3236]
+        - paragraph [ref=e3237]: E2E Автор
+        - generic [ref=e3239]:
+          - paragraph [ref=e3240]: Почему предлагаю прочитать
+          - paragraph [ref=e3241]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3243] [cursor=pointer]
+      - article [ref=e3244]:
+        - 'generic "Обложка: E2E Auto Signup 1788405844778" [ref=e3247]':
+          - generic [ref=e3248]: EА
+        - generic [ref=e3249]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3250]:
+            - img [ref=e3251]
+          - generic [ref=e3253]: Новая
+        - heading "E2E Auto Signup 1788405844778" [level=2] [ref=e3256]
+        - paragraph [ref=e3257]: E2E Автор
+        - generic [ref=e3259]:
+          - paragraph [ref=e3260]: Почему предлагаю прочитать
+          - paragraph [ref=e3261]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3263] [cursor=pointer]
+      - article [ref=e3264]:
+        - 'generic "Обложка: E2E Auto Signup 1788319557908" [ref=e3267]':
+          - generic [ref=e3268]: EА
+        - generic [ref=e3269]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3270]:
+            - img [ref=e3271]
+          - generic [ref=e3273]: Новая
+        - heading "E2E Auto Signup 1788319557908" [level=2] [ref=e3276]
+        - paragraph [ref=e3277]: E2E Автор
+        - generic [ref=e3279]:
+          - paragraph [ref=e3280]: Почему предлагаю прочитать
+          - paragraph [ref=e3281]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3283] [cursor=pointer]
+      - article [ref=e3284]:
+        - 'generic "Обложка: E2E Auto Signup 1788235318082" [ref=e3287]':
+          - generic [ref=e3288]: EА
+        - generic [ref=e3289]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3290]:
+            - img [ref=e3291]
+          - generic [ref=e3293]: Новая
+        - heading "E2E Auto Signup 1788235318082" [level=2] [ref=e3296]
+        - paragraph [ref=e3297]: E2E Автор
+        - generic [ref=e3299]:
+          - paragraph [ref=e3300]: Почему предлагаю прочитать
+          - paragraph [ref=e3301]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3303] [cursor=pointer]
+      - article [ref=e3304]:
+        - 'generic "Обложка: E2E Auto Signup 1788149539067" [ref=e3307]':
+          - generic [ref=e3308]: EА
+        - generic [ref=e3309]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3310]:
+            - img [ref=e3311]
+          - generic [ref=e3313]: Новая
+        - heading "E2E Auto Signup 1788149539067" [level=2] [ref=e3316]
+        - paragraph [ref=e3317]: E2E Автор
+        - generic [ref=e3319]:
+          - paragraph [ref=e3320]: Почему предлагаю прочитать
+          - paragraph [ref=e3321]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3323] [cursor=pointer]
+      - article [ref=e3324]:
+        - 'generic "Обложка: E2E Auto Signup 1788063138562" [ref=e3327]':
+          - generic [ref=e3328]: EА
+        - generic [ref=e3329]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3330]:
+            - img [ref=e3331]
+          - generic [ref=e3333]: Новая
+        - heading "E2E Auto Signup 1788063138562" [level=2] [ref=e3336]
+        - paragraph [ref=e3337]: E2E Автор
+        - generic [ref=e3339]:
+          - paragraph [ref=e3340]: Почему предлагаю прочитать
+          - paragraph [ref=e3341]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3343] [cursor=pointer]
+      - article [ref=e3344]:
+        - 'generic "Обложка: E2E Auto Signup 1787983447780" [ref=e3347]':
+          - generic [ref=e3348]: EА
+        - generic [ref=e3349]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3350]:
+            - img [ref=e3351]
+          - generic [ref=e3353]: Новая
+        - heading "E2E Auto Signup 1787983447780" [level=2] [ref=e3356]
+        - paragraph [ref=e3357]: E2E Автор
+        - generic [ref=e3359]:
+          - paragraph [ref=e3360]: Почему предлагаю прочитать
+          - paragraph [ref=e3361]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3363] [cursor=pointer]
+      - article [ref=e3364]:
+        - 'generic "Обложка: E2E Auto Signup 1787911322246" [ref=e3367]':
+          - generic [ref=e3368]: EА
+        - generic [ref=e3369]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3370]:
+            - img [ref=e3371]
+          - generic [ref=e3373]: Новая
+        - heading "E2E Auto Signup 1787911322246" [level=2] [ref=e3376]
+        - paragraph [ref=e3377]: E2E Автор
+        - generic [ref=e3379]:
+          - paragraph [ref=e3380]: Почему предлагаю прочитать
+          - paragraph [ref=e3381]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3383] [cursor=pointer]
+      - article [ref=e3384]:
+        - 'generic "Обложка: E2E Auto Signup 1787817893945" [ref=e3387]':
+          - generic [ref=e3388]: EА
+        - generic [ref=e3389]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3390]:
+            - img [ref=e3391]
+          - generic [ref=e3393]: Новая
+        - heading "E2E Auto Signup 1787817893945" [level=2] [ref=e3396]
+        - paragraph [ref=e3397]: E2E Автор
+        - generic [ref=e3399]:
+          - paragraph [ref=e3400]: Почему предлагаю прочитать
+          - paragraph [ref=e3401]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3403] [cursor=pointer]
+      - article [ref=e3404]:
+        - 'generic "Обложка: E2E Auto Signup 1787708281495" [ref=e3407]':
+          - generic [ref=e3408]: EА
+        - generic [ref=e3409]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3410]:
+            - img [ref=e3411]
+          - generic [ref=e3413]: Новая
+        - heading "E2E Auto Signup 1787708281495" [level=2] [ref=e3416]
+        - paragraph [ref=e3417]: E2E Автор
+        - generic [ref=e3419]:
+          - paragraph [ref=e3420]: Почему предлагаю прочитать
+          - paragraph [ref=e3421]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3423] [cursor=pointer]
+      - article [ref=e3424]:
+        - 'generic "Обложка: E2E Auto Signup 1787621538550" [ref=e3427]':
+          - generic [ref=e3428]: EА
+        - generic [ref=e3429]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3430]:
+            - img [ref=e3431]
+          - generic [ref=e3433]: Новая
+        - heading "E2E Auto Signup 1787621538550" [level=2] [ref=e3436]
+        - paragraph [ref=e3437]: E2E Автор
+        - generic [ref=e3439]:
+          - paragraph [ref=e3440]: Почему предлагаю прочитать
+          - paragraph [ref=e3441]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3443] [cursor=pointer]
+      - article [ref=e3444]:
+        - 'generic "Обложка: E2E Auto Signup 1787535047727" [ref=e3447]':
+          - generic [ref=e3448]: EА
+        - generic [ref=e3449]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3450]:
+            - img [ref=e3451]
+          - generic [ref=e3453]: Новая
+        - heading "E2E Auto Signup 1787535047727" [level=2] [ref=e3456]
+        - paragraph [ref=e3457]: E2E Автор
+        - generic [ref=e3459]:
+          - paragraph [ref=e3460]: Почему предлагаю прочитать
+          - paragraph [ref=e3461]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3463] [cursor=pointer]
+      - article [ref=e3464]:
+        - 'generic "Обложка: E2E Auto Signup 1787448664881" [ref=e3467]':
+          - generic [ref=e3468]: EА
+        - generic [ref=e3469]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3470]:
+            - img [ref=e3471]
+          - generic [ref=e3473]: Новая
+        - heading "E2E Auto Signup 1787448664881" [level=2] [ref=e3476]
+        - paragraph [ref=e3477]: E2E Автор
+        - generic [ref=e3479]:
+          - paragraph [ref=e3480]: Почему предлагаю прочитать
+          - paragraph [ref=e3481]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3483] [cursor=pointer]
+      - article [ref=e3484]:
+        - 'generic "Обложка: E2E Auto Signup 1787362371693" [ref=e3487]':
+          - generic [ref=e3488]: EА
+        - generic [ref=e3489]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3490]:
+            - img [ref=e3491]
+          - generic [ref=e3493]: Новая
+        - heading "E2E Auto Signup 1787362371693" [level=2] [ref=e3496]
+        - paragraph [ref=e3497]: E2E Автор
+        - generic [ref=e3499]:
+          - paragraph [ref=e3500]: Почему предлагаю прочитать
+          - paragraph [ref=e3501]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3503] [cursor=pointer]
+      - article [ref=e3504]:
+        - 'generic "Обложка: E2E Auto Signup 1787276240435" [ref=e3507]':
+          - generic [ref=e3508]: EА
+        - generic [ref=e3509]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3510]:
+            - img [ref=e3511]
+          - generic [ref=e3513]: Новая
+        - heading "E2E Auto Signup 1787276240435" [level=2] [ref=e3516]
+        - paragraph [ref=e3517]: E2E Автор
+        - generic [ref=e3519]:
+          - paragraph [ref=e3520]: Почему предлагаю прочитать
+          - paragraph [ref=e3521]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3523] [cursor=pointer]
+      - article [ref=e3524]:
+        - 'generic "Обложка: E2E Auto Signup 1787189160215" [ref=e3527]':
+          - generic [ref=e3528]: EА
+        - generic [ref=e3529]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3530]:
+            - img [ref=e3531]
+          - generic [ref=e3533]: Новая
+        - heading "E2E Auto Signup 1787189160215" [level=2] [ref=e3536]
+        - paragraph [ref=e3537]: E2E Автор
+        - generic [ref=e3539]:
+          - paragraph [ref=e3540]: Почему предлагаю прочитать
+          - paragraph [ref=e3541]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3543] [cursor=pointer]
+      - article [ref=e3544]:
+        - 'generic "Обложка: E2E Auto Signup 1787103133142" [ref=e3547]':
+          - generic [ref=e3548]: EА
+        - generic [ref=e3549]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3550]:
+            - img [ref=e3551]
+          - generic [ref=e3553]: Новая
+        - heading "E2E Auto Signup 1787103133142" [level=2] [ref=e3556]
+        - paragraph [ref=e3557]: E2E Автор
+        - generic [ref=e3559]:
+          - paragraph [ref=e3560]: Почему предлагаю прочитать
+          - paragraph [ref=e3561]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3563] [cursor=pointer]
+      - article [ref=e3564]:
+        - 'generic "Обложка: E2E Auto Signup 1786930528549" [ref=e3567]':
+          - generic [ref=e3568]: EА
+        - generic [ref=e3569]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3570]:
+            - img [ref=e3571]
+          - generic [ref=e3573]: Новая
+        - heading "E2E Auto Signup 1786930528549" [level=2] [ref=e3576]
+        - paragraph [ref=e3577]: E2E Автор
+        - generic [ref=e3579]:
+          - paragraph [ref=e3580]: Почему предлагаю прочитать
+          - paragraph [ref=e3581]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3583] [cursor=pointer]
+      - article [ref=e3584]:
+        - 'generic "Обложка: E2E Auto Signup 1786844093314" [ref=e3587]':
+          - generic [ref=e3588]: EА
+        - generic [ref=e3589]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3590]:
+            - img [ref=e3591]
+          - generic [ref=e3593]: Новая
+        - heading "E2E Auto Signup 1786844093314" [level=2] [ref=e3596]
+        - paragraph [ref=e3597]: E2E Автор
+        - generic [ref=e3599]:
+          - paragraph [ref=e3600]: Почему предлагаю прочитать
+          - paragraph [ref=e3601]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3603] [cursor=pointer]
+      - article [ref=e3604]:
+        - 'generic "Обложка: E2E Auto Signup 1786757535205" [ref=e3607]':
+          - generic [ref=e3608]: EА
+        - generic [ref=e3609]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3610]:
+            - img [ref=e3611]
+          - generic [ref=e3613]: Новая
+        - heading "E2E Auto Signup 1786757535205" [level=2] [ref=e3616]
+        - paragraph [ref=e3617]: E2E Автор
+        - generic [ref=e3619]:
+          - paragraph [ref=e3620]: Почему предлагаю прочитать
+          - paragraph [ref=e3621]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3623] [cursor=pointer]
+      - article [ref=e3624]:
+        - 'generic "Обложка: E2E Auto Signup 1786673696812" [ref=e3627]':
+          - generic [ref=e3628]: EА
+        - generic [ref=e3629]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3630]:
+            - img [ref=e3631]
+          - generic [ref=e3633]: Новая
+        - heading "E2E Auto Signup 1786673696812" [level=2] [ref=e3636]
+        - paragraph [ref=e3637]: E2E Автор
+        - generic [ref=e3639]:
+          - paragraph [ref=e3640]: Почему предлагаю прочитать
+          - paragraph [ref=e3641]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3643] [cursor=pointer]
+      - article [ref=e3644]:
+        - 'generic "Обложка: E2E Auto Signup 1786587446286" [ref=e3647]':
+          - generic [ref=e3648]: EА
+        - generic [ref=e3649]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3650]:
+            - img [ref=e3651]
+          - generic [ref=e3653]: Новая
+        - heading "E2E Auto Signup 1786587446286" [level=2] [ref=e3656]
+        - paragraph [ref=e3657]: E2E Автор
+        - generic [ref=e3659]:
+          - paragraph [ref=e3660]: Почему предлагаю прочитать
+          - paragraph [ref=e3661]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3663] [cursor=pointer]
+      - article [ref=e3664]:
+        - 'generic "Обложка: E2E Auto Signup 1786500789988" [ref=e3667]':
+          - generic [ref=e3668]: EА
+        - generic [ref=e3669]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3670]:
+            - img [ref=e3671]
+          - generic [ref=e3673]: Новая
+        - heading "E2E Auto Signup 1786500789988" [level=2] [ref=e3676]
+        - paragraph [ref=e3677]: E2E Автор
+        - generic [ref=e3679]:
+          - paragraph [ref=e3680]: Почему предлагаю прочитать
+          - paragraph [ref=e3681]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3683] [cursor=pointer]
+      - article [ref=e3684]:
+        - 'generic "Обложка: E2E Auto Signup 1786413730228" [ref=e3687]':
+          - generic [ref=e3688]: EА
+        - generic [ref=e3689]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3690]:
+            - img [ref=e3691]
+          - generic [ref=e3693]: Новая
+        - heading "E2E Auto Signup 1786413730228" [level=2] [ref=e3696]
+        - paragraph [ref=e3697]: E2E Автор
+        - generic [ref=e3699]:
+          - paragraph [ref=e3700]: Почему предлагаю прочитать
+          - paragraph [ref=e3701]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3703] [cursor=pointer]
+      - article [ref=e3704]:
+        - 'generic "Обложка: E2E Auto Signup 1786327300055" [ref=e3707]':
+          - generic [ref=e3708]: EА
+        - generic [ref=e3709]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3710]:
+            - img [ref=e3711]
+          - generic [ref=e3713]: Новая
+        - heading "E2E Auto Signup 1786327300055" [level=2] [ref=e3716]
+        - paragraph [ref=e3717]: E2E Автор
+        - generic [ref=e3719]:
+          - paragraph [ref=e3720]: Почему предлагаю прочитать
+          - paragraph [ref=e3721]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3723] [cursor=pointer]
+      - article [ref=e3724]:
+        - 'generic "Обложка: E2E Auto Signup 1786240396543" [ref=e3727]':
+          - generic [ref=e3728]: EА
+        - generic [ref=e3729]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3730]:
+            - img [ref=e3731]
+          - generic [ref=e3733]: Новая
+        - heading "E2E Auto Signup 1786240396543" [level=2] [ref=e3736]
+        - paragraph [ref=e3737]: E2E Автор
+        - generic [ref=e3739]:
+          - paragraph [ref=e3740]: Почему предлагаю прочитать
+          - paragraph [ref=e3741]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3743] [cursor=pointer]
+      - article [ref=e3744]:
+        - 'generic "Обложка: E2E Auto Signup 1786153316161" [ref=e3747]':
+          - generic [ref=e3748]: EА
+        - generic [ref=e3749]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3750]:
+            - img [ref=e3751]
+          - generic [ref=e3753]: Новая
+        - heading "E2E Auto Signup 1786153316161" [level=2] [ref=e3756]
+        - paragraph [ref=e3757]: E2E Автор
+        - generic [ref=e3759]:
+          - paragraph [ref=e3760]: Почему предлагаю прочитать
+          - paragraph [ref=e3761]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3763] [cursor=pointer]
+      - article [ref=e3764]:
+        - 'generic "Обложка: E2E Auto Signup 1786071222501" [ref=e3767]':
+          - generic [ref=e3768]: EА
+        - generic [ref=e3769]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3770]:
+            - img [ref=e3771]
+          - generic [ref=e3773]: Новая
+        - heading "E2E Auto Signup 1786071222501" [level=2] [ref=e3776]
+        - paragraph [ref=e3777]: E2E Автор
+        - generic [ref=e3779]:
+          - paragraph [ref=e3780]: Почему предлагаю прочитать
+          - paragraph [ref=e3781]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3783] [cursor=pointer]
+      - article [ref=e3784]:
+        - 'generic "Обложка: E2E Auto Signup 1785984297016" [ref=e3787]':
+          - generic [ref=e3788]: EА
+        - generic [ref=e3789]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3790]:
+            - img [ref=e3791]
+          - generic [ref=e3793]: Новая
+        - heading "E2E Auto Signup 1785984297016" [level=2] [ref=e3796]
+        - paragraph [ref=e3797]: E2E Автор
+        - generic [ref=e3799]:
+          - paragraph [ref=e3800]: Почему предлагаю прочитать
+          - paragraph [ref=e3801]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3803] [cursor=pointer]
+      - article [ref=e3804]:
+        - 'generic "Обложка: E2E Auto Signup 1785897604892" [ref=e3807]':
+          - generic [ref=e3808]: EА
+        - generic [ref=e3809]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3810]:
+            - img [ref=e3811]
+          - generic [ref=e3813]: Новая
+        - heading "E2E Auto Signup 1785897604892" [level=2] [ref=e3816]
+        - paragraph [ref=e3817]: E2E Автор
+        - generic [ref=e3819]:
+          - paragraph [ref=e3820]: Почему предлагаю прочитать
+          - paragraph [ref=e3821]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3823] [cursor=pointer]
+      - article [ref=e3824]:
+        - 'generic "Обложка: E2E Auto Signup 1785811561441" [ref=e3827]':
+          - generic [ref=e3828]: EА
+        - generic [ref=e3829]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3830]:
+            - img [ref=e3831]
+          - generic [ref=e3833]: Новая
+        - heading "E2E Auto Signup 1785811561441" [level=2] [ref=e3836]
+        - paragraph [ref=e3837]: E2E Автор
+        - generic [ref=e3839]:
+          - paragraph [ref=e3840]: Почему предлагаю прочитать
+          - paragraph [ref=e3841]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3843] [cursor=pointer]
+      - article [ref=e3844]:
+        - 'generic "Обложка: E2E Auto Signup 1785725795047" [ref=e3847]':
+          - generic [ref=e3848]: EА
+        - generic [ref=e3849]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3850]:
+            - img [ref=e3851]
+          - generic [ref=e3853]: Новая
+        - heading "E2E Auto Signup 1785725795047" [level=2] [ref=e3856]
+        - paragraph [ref=e3857]: E2E Автор
+        - generic [ref=e3859]:
+          - paragraph [ref=e3860]: Почему предлагаю прочитать
+          - paragraph [ref=e3861]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3863] [cursor=pointer]
+      - article [ref=e3864]:
+        - 'generic "Обложка: E2E Auto Signup 1785639341333" [ref=e3867]':
+          - generic [ref=e3868]: EА
+        - generic [ref=e3869]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3870]:
+            - img [ref=e3871]
+          - generic [ref=e3873]: Новая
+        - heading "E2E Auto Signup 1785639341333" [level=2] [ref=e3876]
+        - paragraph [ref=e3877]: E2E Автор
+        - generic [ref=e3879]:
+          - paragraph [ref=e3880]: Почему предлагаю прочитать
+          - paragraph [ref=e3881]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3883] [cursor=pointer]
+      - article [ref=e3884]:
+        - 'generic "Обложка: E2E Auto Signup 1785553010462" [ref=e3887]':
+          - generic [ref=e3888]: EА
+        - generic [ref=e3889]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3890]:
+            - img [ref=e3891]
+          - generic [ref=e3893]: Новая
+        - heading "E2E Auto Signup 1785553010462" [level=2] [ref=e3896]
+        - paragraph [ref=e3897]: E2E Автор
+        - generic [ref=e3899]:
+          - paragraph [ref=e3900]: Почему предлагаю прочитать
+          - paragraph [ref=e3901]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3903] [cursor=pointer]
+      - article [ref=e3904]:
+        - 'generic "Обложка: E2E Auto Signup 1785466653217" [ref=e3907]':
+          - generic [ref=e3908]: EА
+        - generic [ref=e3909]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3910]:
+            - img [ref=e3911]
+          - generic [ref=e3913]: Новая
+        - heading "E2E Auto Signup 1785466653217" [level=2] [ref=e3916]
+        - paragraph [ref=e3917]: E2E Автор
+        - generic [ref=e3919]:
+          - paragraph [ref=e3920]: Почему предлагаю прочитать
+          - paragraph [ref=e3921]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3923] [cursor=pointer]
+      - article [ref=e3924]:
+        - 'generic "Обложка: E2E Auto Signup 1785378832626" [ref=e3927]':
+          - generic [ref=e3928]: EА
+        - generic [ref=e3929]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3930]:
+            - img [ref=e3931]
+          - generic [ref=e3933]: Новая
+        - heading "E2E Auto Signup 1785378832626" [level=2] [ref=e3936]
+        - paragraph [ref=e3937]: E2E Автор
+        - generic [ref=e3939]:
+          - paragraph [ref=e3940]: Почему предлагаю прочитать
+          - paragraph [ref=e3941]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3943] [cursor=pointer]
+      - article [ref=e3944]:
+        - 'generic "Обложка: E2E Auto Signup 1785293494598" [ref=e3947]':
+          - generic [ref=e3948]: EА
+        - generic [ref=e3949]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3950]:
+            - img [ref=e3951]
+          - generic [ref=e3953]: Новая
+        - heading "E2E Auto Signup 1785293494598" [level=2] [ref=e3956]
+        - paragraph [ref=e3957]: E2E Автор
+        - generic [ref=e3959]:
+          - paragraph [ref=e3960]: Почему предлагаю прочитать
+          - paragraph [ref=e3961]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3963] [cursor=pointer]
+      - article [ref=e3964]:
+        - 'generic "Обложка: E2E Auto Signup 1785206571815" [ref=e3967]':
+          - generic [ref=e3968]: EА
+        - generic [ref=e3969]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3970]:
+            - img [ref=e3971]
+          - generic [ref=e3973]: Новая
+        - heading "E2E Auto Signup 1785206571815" [level=2] [ref=e3976]
+        - paragraph [ref=e3977]: E2E Автор
+        - generic [ref=e3979]:
+          - paragraph [ref=e3980]: Почему предлагаю прочитать
+          - paragraph [ref=e3981]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e3983] [cursor=pointer]
+      - article [ref=e3984]:
+        - 'generic "Обложка: E2E Auto Signup 1785121415025" [ref=e3987]':
+          - generic [ref=e3988]: EА
+        - generic [ref=e3989]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e3990]:
+            - img [ref=e3991]
+          - generic [ref=e3993]: Новая
+        - heading "E2E Auto Signup 1785121415025" [level=2] [ref=e3996]
+        - paragraph [ref=e3997]: E2E Автор
+        - generic [ref=e3999]:
+          - paragraph [ref=e4000]: Почему предлагаю прочитать
+          - paragraph [ref=e4001]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4003] [cursor=pointer]
+      - article [ref=e4004]:
+        - 'generic "Обложка: E2E Auto Signup 1785034523594" [ref=e4007]':
+          - generic [ref=e4008]: EА
+        - generic [ref=e4009]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4010]:
+            - img [ref=e4011]
+          - generic [ref=e4013]: Новая
+        - heading "E2E Auto Signup 1785034523594" [level=2] [ref=e4016]
+        - paragraph [ref=e4017]: E2E Автор
+        - generic [ref=e4019]:
+          - paragraph [ref=e4020]: Почему предлагаю прочитать
+          - paragraph [ref=e4021]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4023] [cursor=pointer]
+      - article [ref=e4024]:
+        - 'generic "Обложка: E2E Auto Signup 1784947977585" [ref=e4027]':
+          - generic [ref=e4028]: EА
+        - generic [ref=e4029]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4030]:
+            - img [ref=e4031]
+          - generic [ref=e4033]: Новая
+        - heading "E2E Auto Signup 1784947977585" [level=2] [ref=e4036]
+        - paragraph [ref=e4037]: E2E Автор
+        - generic [ref=e4039]:
+          - paragraph [ref=e4040]: Почему предлагаю прочитать
+          - paragraph [ref=e4041]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4043] [cursor=pointer]
+      - article [ref=e4044]:
+        - 'generic "Обложка: E2E Auto Signup 1784861335130" [ref=e4047]':
+          - generic [ref=e4048]: EА
+        - generic [ref=e4049]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4050]:
+            - img [ref=e4051]
+          - generic [ref=e4053]: Новая
+        - heading "E2E Auto Signup 1784861335130" [level=2] [ref=e4056]
+        - paragraph [ref=e4057]: E2E Автор
+        - generic [ref=e4059]:
+          - paragraph [ref=e4060]: Почему предлагаю прочитать
+          - paragraph [ref=e4061]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4063] [cursor=pointer]
+      - article [ref=e4064]:
+        - 'generic "Обложка: E2E Auto Signup 1784775471853" [ref=e4067]':
+          - generic [ref=e4068]: EА
+        - generic [ref=e4069]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4070]:
+            - img [ref=e4071]
+          - generic [ref=e4073]: Новая
+        - heading "E2E Auto Signup 1784775471853" [level=2] [ref=e4076]
+        - paragraph [ref=e4077]: E2E Автор
+        - generic [ref=e4079]:
+          - paragraph [ref=e4080]: Почему предлагаю прочитать
+          - paragraph [ref=e4081]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4083] [cursor=pointer]
+      - article [ref=e4084]:
+        - 'generic "Обложка: E2E Auto Signup 1784688406969" [ref=e4087]':
+          - generic [ref=e4088]: EА
+        - generic [ref=e4089]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4090]:
+            - img [ref=e4091]
+          - generic [ref=e4093]: Новая
+        - heading "E2E Auto Signup 1784688406969" [level=2] [ref=e4096]
+        - paragraph [ref=e4097]: E2E Автор
+        - generic [ref=e4099]:
+          - paragraph [ref=e4100]: Почему предлагаю прочитать
+          - paragraph [ref=e4101]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4103] [cursor=pointer]
+      - article [ref=e4104]:
+        - 'generic "Обложка: E2E Auto Signup 1784602162123" [ref=e4107]':
+          - generic [ref=e4108]: EА
+        - generic [ref=e4109]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4110]:
+            - img [ref=e4111]
+          - generic [ref=e4113]: Новая
+        - heading "E2E Auto Signup 1784602162123" [level=2] [ref=e4116]
+        - paragraph [ref=e4117]: E2E Автор
+        - generic [ref=e4119]:
+          - paragraph [ref=e4120]: Почему предлагаю прочитать
+          - paragraph [ref=e4121]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4123] [cursor=pointer]
+      - article [ref=e4124]:
+        - 'generic "Обложка: E2E Auto Signup 1784516731210" [ref=e4127]':
+          - generic [ref=e4128]: EА
+        - generic [ref=e4129]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4130]:
+            - img [ref=e4131]
+          - generic [ref=e4133]: Новая
+        - heading "E2E Auto Signup 1784516731210" [level=2] [ref=e4136]
+        - paragraph [ref=e4137]: E2E Автор
+        - generic [ref=e4139]:
+          - paragraph [ref=e4140]: Почему предлагаю прочитать
+          - paragraph [ref=e4141]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4143] [cursor=pointer]
+      - article [ref=e4144]:
+        - 'generic "Обложка: E2E Auto Signup 1784429446601" [ref=e4147]':
+          - generic [ref=e4148]: EА
+        - generic [ref=e4149]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4150]:
+            - img [ref=e4151]
+          - generic [ref=e4153]: Новая
+        - heading "E2E Auto Signup 1784429446601" [level=2] [ref=e4156]
+        - paragraph [ref=e4157]: E2E Автор
+        - generic [ref=e4159]:
+          - paragraph [ref=e4160]: Почему предлагаю прочитать
+          - paragraph [ref=e4161]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4163] [cursor=pointer]
+      - article [ref=e4164]:
+        - 'generic "Обложка: E2E Auto Signup 1784342522146" [ref=e4167]':
+          - generic [ref=e4168]: EА
+        - generic [ref=e4169]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4170]:
+            - img [ref=e4171]
+          - generic [ref=e4173]: Новая
+        - heading "E2E Auto Signup 1784342522146" [level=2] [ref=e4176]
+        - paragraph [ref=e4177]: E2E Автор
+        - generic [ref=e4179]:
+          - paragraph [ref=e4180]: Почему предлагаю прочитать
+          - paragraph [ref=e4181]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4183] [cursor=pointer]
+      - article [ref=e4184]:
+        - 'generic "Обложка: E2E Auto Signup 1784256484115" [ref=e4187]':
+          - generic [ref=e4188]: EА
+        - generic [ref=e4189]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4190]:
+            - img [ref=e4191]
+          - generic [ref=e4193]: Новая
+        - heading "E2E Auto Signup 1784256484115" [level=2] [ref=e4196]
+        - paragraph [ref=e4197]: E2E Автор
+        - generic [ref=e4199]:
+          - paragraph [ref=e4200]: Почему предлагаю прочитать
+          - paragraph [ref=e4201]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4203] [cursor=pointer]
+      - article [ref=e4204]:
+        - 'generic "Обложка: E2E Auto Signup 1784208728303" [ref=e4207]':
+          - generic [ref=e4208]: EА
+        - generic [ref=e4209]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4210]:
+            - img [ref=e4211]
+          - generic [ref=e4213]: Новая
+        - heading "E2E Auto Signup 1784208728303" [level=2] [ref=e4216]
+        - paragraph [ref=e4217]: E2E Автор
+        - generic [ref=e4219]:
+          - paragraph [ref=e4220]: Почему предлагаю прочитать
+          - paragraph [ref=e4221]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4223] [cursor=pointer]
+      - article [ref=e4224]:
+        - 'generic "Обложка: E2E Auto Signup 1784205350111" [ref=e4227]':
+          - generic [ref=e4228]: EА
+        - generic [ref=e4229]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4230]:
+            - img [ref=e4231]
+          - generic [ref=e4233]: Новая
+        - heading "E2E Auto Signup 1784205350111" [level=2] [ref=e4236]
+        - paragraph [ref=e4237]: E2E Автор
+        - generic [ref=e4239]:
+          - paragraph [ref=e4240]: Почему предлагаю прочитать
+          - paragraph [ref=e4241]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4243] [cursor=pointer]
+      - article [ref=e4244]:
+        - 'generic "Обложка: E2E Auto Signup 1784170211489" [ref=e4247]':
+          - generic [ref=e4248]: EА
+        - generic [ref=e4249]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4250]:
+            - img [ref=e4251]
+          - generic [ref=e4253]: Новая
+        - heading "E2E Auto Signup 1784170211489" [level=2] [ref=e4256]
+        - paragraph [ref=e4257]: E2E Автор
+        - generic [ref=e4259]:
+          - paragraph [ref=e4260]: Почему предлагаю прочитать
+          - paragraph [ref=e4261]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4263] [cursor=pointer]
+      - article [ref=e4264]:
+        - 'generic "Обложка: E2E Auto Signup 1784082978234" [ref=e4267]':
+          - generic [ref=e4268]: EА
+        - generic [ref=e4269]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4270]:
+            - img [ref=e4271]
+          - generic [ref=e4273]: Новая
+        - heading "E2E Auto Signup 1784082978234" [level=2] [ref=e4276]
+        - paragraph [ref=e4277]: E2E Автор
+        - generic [ref=e4279]:
+          - paragraph [ref=e4280]: Почему предлагаю прочитать
+          - paragraph [ref=e4281]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4283] [cursor=pointer]
+      - article [ref=e4284]:
+        - 'generic "Обложка: E2E Auto Signup 1784074396996" [ref=e4287]':
+          - generic [ref=e4288]: EА
+        - generic [ref=e4289]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4290]:
+            - img [ref=e4291]
+          - generic [ref=e4293]: Новая
+        - heading "E2E Auto Signup 1784074396996" [level=2] [ref=e4296]
+        - paragraph [ref=e4297]: E2E Автор
+        - generic [ref=e4299]:
+          - paragraph [ref=e4300]: Почему предлагаю прочитать
+          - paragraph [ref=e4301]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4303] [cursor=pointer]
+      - article [ref=e4304]:
+        - 'generic "Обложка: E2E Auto Signup 1784073453963" [ref=e4307]':
+          - generic [ref=e4308]: EА
+        - generic [ref=e4309]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4310]:
+            - img [ref=e4311]
+          - generic [ref=e4313]: Новая
+        - heading "E2E Auto Signup 1784073453963" [level=2] [ref=e4316]
+        - paragraph [ref=e4317]: E2E Автор
+        - generic [ref=e4319]:
+          - paragraph [ref=e4320]: Почему предлагаю прочитать
+          - paragraph [ref=e4321]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4323] [cursor=pointer]
+      - article [ref=e4324]:
+        - 'generic "Обложка: E2E Auto Signup 1784071680159" [ref=e4327]':
+          - generic [ref=e4328]: EА
+        - generic [ref=e4329]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4330]:
+            - img [ref=e4331]
+          - generic [ref=e4333]: Новая
+        - heading "E2E Auto Signup 1784071680159" [level=2] [ref=e4336]
+        - paragraph [ref=e4337]: E2E Автор
+        - generic [ref=e4339]:
+          - paragraph [ref=e4340]: Почему предлагаю прочитать
+          - paragraph [ref=e4341]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4343] [cursor=pointer]
+      - article [ref=e4344]:
+        - 'generic "Обложка: E2E Auto Signup 1783998094813" [ref=e4347]':
+          - generic [ref=e4348]: EА
+        - generic [ref=e4349]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4350]:
+            - img [ref=e4351]
+          - generic [ref=e4353]: Новая
+        - heading "E2E Auto Signup 1783998094813" [level=2] [ref=e4356]
+        - paragraph [ref=e4357]: E2E Автор
+        - generic [ref=e4359]:
+          - paragraph [ref=e4360]: Почему предлагаю прочитать
+          - paragraph [ref=e4361]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4363] [cursor=pointer]
+      - article [ref=e4364]:
+        - 'generic "Обложка: E2E Auto Signup 1783981234472" [ref=e4367]':
+          - generic [ref=e4368]: EА
+        - generic [ref=e4369]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4370]:
+            - img [ref=e4371]
+          - generic [ref=e4373]: Новая
+        - heading "E2E Auto Signup 1783981234472" [level=2] [ref=e4376]
+        - paragraph [ref=e4377]: E2E Автор
+        - generic [ref=e4379]:
+          - paragraph [ref=e4380]: Почему предлагаю прочитать
+          - paragraph [ref=e4381]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4383] [cursor=pointer]
+      - article [ref=e4384]:
+        - 'generic "Обложка: E2E Auto Signup 1783977996956" [ref=e4387]':
+          - generic [ref=e4388]: EА
+        - generic [ref=e4389]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4390]:
+            - img [ref=e4391]
+          - generic [ref=e4393]: Новая
+        - heading "E2E Auto Signup 1783977996956" [level=2] [ref=e4396]
+        - paragraph [ref=e4397]: E2E Автор
+        - generic [ref=e4399]:
+          - paragraph [ref=e4400]: Почему предлагаю прочитать
+          - paragraph [ref=e4401]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4403] [cursor=pointer]
+      - article [ref=e4404]:
+        - 'generic "Обложка: E2E Auto Signup 1783912196139" [ref=e4407]':
+          - generic [ref=e4408]: EА
+        - generic [ref=e4409]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4410]:
+            - img [ref=e4411]
+          - generic [ref=e4413]: Новая
+        - heading "E2E Auto Signup 1783912196139" [level=2] [ref=e4416]
+        - paragraph [ref=e4417]: E2E Автор
+        - generic [ref=e4419]:
+          - paragraph [ref=e4420]: Почему предлагаю прочитать
+          - paragraph [ref=e4421]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4423] [cursor=pointer]
+      - article [ref=e4424]:
+        - 'generic "Обложка: E2E Auto Signup 1783825154743" [ref=e4427]':
+          - generic [ref=e4428]: EА
+        - generic [ref=e4429]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4430]:
+            - img [ref=e4431]
+          - generic [ref=e4433]: Новая
+        - heading "E2E Auto Signup 1783825154743" [level=2] [ref=e4436]
+        - paragraph [ref=e4437]: E2E Автор
+        - generic [ref=e4439]:
+          - paragraph [ref=e4440]: Почему предлагаю прочитать
+          - paragraph [ref=e4441]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4443] [cursor=pointer]
+      - article [ref=e4444]:
+        - 'generic "Обложка: E2E Auto Signup 1783805671654" [ref=e4447]':
+          - generic [ref=e4448]: EА
+        - generic [ref=e4449]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4450]:
+            - img [ref=e4451]
+          - generic [ref=e4453]: Новая
+        - heading "E2E Auto Signup 1783805671654" [level=2] [ref=e4456]
+        - paragraph [ref=e4457]: E2E Автор
+        - generic [ref=e4459]:
+          - paragraph [ref=e4460]: Почему предлагаю прочитать
+          - paragraph [ref=e4461]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4463] [cursor=pointer]
+      - article [ref=e4464]:
+        - 'generic "Обложка: E2E Auto Signup 1783803218730" [ref=e4467]':
+          - generic [ref=e4468]: EА
+        - generic [ref=e4469]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4470]:
+            - img [ref=e4471]
+          - generic [ref=e4473]: Новая
+        - heading "E2E Auto Signup 1783803218730" [level=2] [ref=e4476]
+        - paragraph [ref=e4477]: E2E Автор
+        - generic [ref=e4479]:
+          - paragraph [ref=e4480]: Почему предлагаю прочитать
+          - paragraph [ref=e4481]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4483] [cursor=pointer]
+      - article [ref=e4484]:
+        - 'generic "Обложка: E2E Auto Signup 1783797056060" [ref=e4487]':
+          - generic [ref=e4488]: EА
+        - generic [ref=e4489]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4490]:
+            - img [ref=e4491]
+          - generic [ref=e4493]: Новая
+        - heading "E2E Auto Signup 1783797056060" [level=2] [ref=e4496]
+        - paragraph [ref=e4497]: E2E Автор
+        - generic [ref=e4499]:
+          - paragraph [ref=e4500]: Почему предлагаю прочитать
+          - paragraph [ref=e4501]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4503] [cursor=pointer]
+      - article [ref=e4504]:
+        - 'generic "Обложка: E2E Auto Signup 1783738426717" [ref=e4507]':
+          - generic [ref=e4508]: EА
+        - generic [ref=e4509]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4510]:
+            - img [ref=e4511]
+          - generic [ref=e4513]: Новая
+        - heading "E2E Auto Signup 1783738426717" [level=2] [ref=e4516]
+        - paragraph [ref=e4517]: E2E Автор
+        - generic [ref=e4519]:
+          - paragraph [ref=e4520]: Почему предлагаю прочитать
+          - paragraph [ref=e4521]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4523] [cursor=pointer]
+      - article [ref=e4524]:
+        - 'generic "Обложка: E2E Auto Signup 1783654461906" [ref=e4527]':
+          - generic [ref=e4528]: EА
+        - generic [ref=e4529]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4530]:
+            - img [ref=e4531]
+          - generic [ref=e4533]: Новая
+        - heading "E2E Auto Signup 1783654461906" [level=2] [ref=e4536]
+        - paragraph [ref=e4537]: E2E Автор
+        - generic [ref=e4539]:
+          - paragraph [ref=e4540]: Почему предлагаю прочитать
+          - paragraph [ref=e4541]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4543] [cursor=pointer]
+      - article [ref=e4544]:
+        - 'generic "Обложка: E2E Auto Signup 1783566906963" [ref=e4547]':
+          - generic [ref=e4548]: EА
+        - generic [ref=e4549]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4550]:
+            - img [ref=e4551]
+          - generic [ref=e4553]: Новая
+        - heading "E2E Auto Signup 1783566906963" [level=2] [ref=e4556]
+        - paragraph [ref=e4557]: E2E Автор
+        - generic [ref=e4559]:
+          - paragraph [ref=e4560]: Почему предлагаю прочитать
+          - paragraph [ref=e4561]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4563] [cursor=pointer]
+      - article [ref=e4564]:
+        - 'generic "Обложка: E2E Auto Signup 1783479255828" [ref=e4567]':
+          - generic [ref=e4568]: EА
+        - generic [ref=e4569]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4570]:
+            - img [ref=e4571]
+          - generic [ref=e4573]: Новая
+        - heading "E2E Auto Signup 1783479255828" [level=2] [ref=e4576]
+        - paragraph [ref=e4577]: E2E Автор
+        - generic [ref=e4579]:
+          - paragraph [ref=e4580]: Почему предлагаю прочитать
+          - paragraph [ref=e4581]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4583] [cursor=pointer]
+      - article [ref=e4584]:
+        - 'generic "Обложка: E2E Auto Signup 1783395875864" [ref=e4587]':
+          - generic [ref=e4588]: EА
+        - generic [ref=e4589]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4590]:
+            - img [ref=e4591]
+          - generic [ref=e4593]: Новая
+        - heading "E2E Auto Signup 1783395875864" [level=2] [ref=e4596]
+        - paragraph [ref=e4597]: E2E Автор
+        - generic [ref=e4599]:
+          - paragraph [ref=e4600]: Почему предлагаю прочитать
+          - paragraph [ref=e4601]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4603] [cursor=pointer]
+      - article [ref=e4604]:
+        - 'generic "Обложка: E2E Auto Signup 1783343448018" [ref=e4607]':
+          - generic [ref=e4608]: EА
+        - generic [ref=e4609]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4610]:
+            - img [ref=e4611]
+          - generic [ref=e4613]: Новая
+        - heading "E2E Auto Signup 1783343448018" [level=2] [ref=e4616]
+        - paragraph [ref=e4617]: E2E Автор
+        - generic [ref=e4619]:
+          - paragraph [ref=e4620]: Почему предлагаю прочитать
+          - paragraph [ref=e4621]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4623] [cursor=pointer]
+      - article [ref=e4624]:
+        - 'generic "Обложка: E2E Auto Signup 1783338123612" [ref=e4627]':
+          - generic [ref=e4628]: EА
+        - generic [ref=e4629]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4630]:
+            - img [ref=e4631]
+          - generic [ref=e4633]: Новая
+        - heading "E2E Auto Signup 1783338123612" [level=2] [ref=e4636]
+        - paragraph [ref=e4637]: E2E Автор
+        - generic [ref=e4639]:
+          - paragraph [ref=e4640]: Почему предлагаю прочитать
+          - paragraph [ref=e4641]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4643] [cursor=pointer]
+      - article [ref=e4644]:
+        - 'generic "Обложка: E2E Auto Signup 1783335757267" [ref=e4647]':
+          - generic [ref=e4648]: EА
+        - generic [ref=e4649]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4650]:
+            - img [ref=e4651]
+          - generic [ref=e4653]: Новая
+        - heading "E2E Auto Signup 1783335757267" [level=2] [ref=e4656]
+        - paragraph [ref=e4657]: E2E Автор
+        - generic [ref=e4659]:
+          - paragraph [ref=e4660]: Почему предлагаю прочитать
+          - paragraph [ref=e4661]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4663] [cursor=pointer]
+      - article [ref=e4664]:
+        - 'generic "Обложка: E2E Auto Signup 1783333514332" [ref=e4667]':
+          - generic [ref=e4668]: EА
+        - generic [ref=e4669]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4670]:
+            - img [ref=e4671]
+          - generic [ref=e4673]: Новая
+        - heading "E2E Auto Signup 1783333514332" [level=2] [ref=e4676]
+        - paragraph [ref=e4677]: E2E Автор
+        - generic [ref=e4679]:
+          - paragraph [ref=e4680]: Почему предлагаю прочитать
+          - paragraph [ref=e4681]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4683] [cursor=pointer]
+      - article [ref=e4684]:
+        - 'generic "Обложка: E2E Auto Signup 1783325529538" [ref=e4687]':
+          - generic [ref=e4688]: EА
+        - generic [ref=e4689]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4690]:
+            - img [ref=e4691]
+          - generic [ref=e4693]: Новая
+        - heading "E2E Auto Signup 1783325529538" [level=2] [ref=e4696]
+        - paragraph [ref=e4697]: E2E Автор
+        - generic [ref=e4699]:
+          - paragraph [ref=e4700]: Почему предлагаю прочитать
+          - paragraph [ref=e4701]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4703] [cursor=pointer]
+      - article [ref=e4704]:
+        - 'generic "Обложка: E2E Auto Signup 1783309612861" [ref=e4707]':
+          - generic [ref=e4708]: EА
+        - generic [ref=e4709]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4710]:
+            - img [ref=e4711]
+          - generic [ref=e4713]: Новая
+        - heading "E2E Auto Signup 1783309612861" [level=2] [ref=e4716]
+        - paragraph [ref=e4717]: E2E Автор
+        - generic [ref=e4719]:
+          - paragraph [ref=e4720]: Почему предлагаю прочитать
+          - paragraph [ref=e4721]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4723] [cursor=pointer]
+      - article [ref=e4724]:
+        - 'generic "Обложка: E2E Auto Signup 1783223105425" [ref=e4727]':
+          - generic [ref=e4728]: EА
+        - generic [ref=e4729]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4730]:
+            - img [ref=e4731]
+          - generic [ref=e4733]: Новая
+        - heading "E2E Auto Signup 1783223105425" [level=2] [ref=e4736]
+        - paragraph [ref=e4737]: E2E Автор
+        - generic [ref=e4739]:
+          - paragraph [ref=e4740]: Почему предлагаю прочитать
+          - paragraph [ref=e4741]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4743] [cursor=pointer]
+      - article [ref=e4744]:
+        - 'generic "Обложка: E2E Auto Signup 1783134654312" [ref=e4747]':
+          - generic [ref=e4748]: EА
+        - generic [ref=e4749]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4750]:
+            - img [ref=e4751]
+          - generic [ref=e4753]: Новая
+        - heading "E2E Auto Signup 1783134654312" [level=2] [ref=e4756]
+        - paragraph [ref=e4757]: E2E Автор
+        - generic [ref=e4759]:
+          - paragraph [ref=e4760]: Почему предлагаю прочитать
+          - paragraph [ref=e4761]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4763] [cursor=pointer]
+      - article [ref=e4764]:
+        - 'generic "Обложка: E2E Auto Signup 1783074355506" [ref=e4767]':
+          - generic [ref=e4768]: EА
+        - generic [ref=e4769]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4770]:
+            - img [ref=e4771]
+          - generic [ref=e4773]: Новая
+        - heading "E2E Auto Signup 1783074355506" [level=2] [ref=e4776]
+        - paragraph [ref=e4777]: E2E Автор
+        - generic [ref=e4779]:
+          - paragraph [ref=e4780]: Почему предлагаю прочитать
+          - paragraph [ref=e4781]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4783] [cursor=pointer]
+      - article [ref=e4784]:
+        - 'generic "Обложка: E2E Auto Signup 1783071769133" [ref=e4787]':
+          - generic [ref=e4788]: EА
+        - generic [ref=e4789]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4790]:
+            - img [ref=e4791]
+          - generic [ref=e4793]: Новая
+        - heading "E2E Auto Signup 1783071769133" [level=2] [ref=e4796]
+        - paragraph [ref=e4797]: E2E Автор
+        - generic [ref=e4799]:
+          - paragraph [ref=e4800]: Почему предлагаю прочитать
+          - paragraph [ref=e4801]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4803] [cursor=pointer]
+      - article [ref=e4804]:
+        - 'generic "Обложка: E2E Auto Signup 1783048370763" [ref=e4807]':
+          - generic [ref=e4808]: EА
+        - generic [ref=e4809]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4810]:
+            - img [ref=e4811]
+          - generic [ref=e4813]: Новая
+        - heading "E2E Auto Signup 1783048370763" [level=2] [ref=e4816]
+        - paragraph [ref=e4817]: E2E Автор
+        - generic [ref=e4819]:
+          - paragraph [ref=e4820]: Почему предлагаю прочитать
+          - paragraph [ref=e4821]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4823] [cursor=pointer]
+      - article [ref=e4824]:
+        - 'generic "Обложка: E2E Auto Signup 1783023810323" [ref=e4827]':
+          - generic [ref=e4828]: EА
+        - generic [ref=e4829]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4830]:
+            - img [ref=e4831]
+          - generic [ref=e4833]: Новая
+        - heading "E2E Auto Signup 1783023810323" [level=2] [ref=e4836]
+        - paragraph [ref=e4837]: E2E Автор
+        - generic [ref=e4839]:
+          - paragraph [ref=e4840]: Почему предлагаю прочитать
+          - paragraph [ref=e4841]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4843] [cursor=pointer]
+      - article [ref=e4844]:
+        - 'generic "Обложка: E2E Auto Signup 1783019854833" [ref=e4847]':
+          - generic [ref=e4848]: EА
+        - generic [ref=e4849]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4850]:
+            - img [ref=e4851]
+          - generic [ref=e4853]: Новая
+        - heading "E2E Auto Signup 1783019854833" [level=2] [ref=e4856]
+        - paragraph [ref=e4857]: E2E Автор
+        - generic [ref=e4859]:
+          - paragraph [ref=e4860]: Почему предлагаю прочитать
+          - paragraph [ref=e4861]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4863] [cursor=pointer]
+      - article [ref=e4864]:
+        - 'generic "Обложка: E2E Auto Signup 1783002393095" [ref=e4867]':
+          - generic [ref=e4868]: EА
+        - generic [ref=e4869]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4870]:
+            - img [ref=e4871]
+          - generic [ref=e4873]: Новая
+        - heading "E2E Auto Signup 1783002393095" [level=2] [ref=e4876]
+        - paragraph [ref=e4877]: E2E Автор
+        - generic [ref=e4879]:
+          - paragraph [ref=e4880]: Почему предлагаю прочитать
+          - paragraph [ref=e4881]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4883] [cursor=pointer]
+      - article [ref=e4884]:
+        - 'generic "Обложка: E2E Auto Signup 1782983985198" [ref=e4887]':
+          - generic [ref=e4888]: EА
+        - generic [ref=e4889]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4890]:
+            - img [ref=e4891]
+          - generic [ref=e4893]: Новая
+        - heading "E2E Auto Signup 1782983985198" [level=2] [ref=e4896]
+        - paragraph [ref=e4897]: E2E Автор
+        - generic [ref=e4899]:
+          - paragraph [ref=e4900]: Почему предлагаю прочитать
+          - paragraph [ref=e4901]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4903] [cursor=pointer]
+      - article [ref=e4904]:
+        - 'generic "Обложка: E2E Auto Signup 1782980929067" [ref=e4907]':
+          - generic [ref=e4908]: EА
+        - generic [ref=e4909]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4910]:
+            - img [ref=e4911]
+          - generic [ref=e4913]: Новая
+        - heading "E2E Auto Signup 1782980929067" [level=2] [ref=e4916]
+        - paragraph [ref=e4917]: E2E Автор
+        - generic [ref=e4919]:
+          - paragraph [ref=e4920]: Почему предлагаю прочитать
+          - paragraph [ref=e4921]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4923] [cursor=pointer]
+      - article [ref=e4924]:
+        - 'generic "Обложка: E2E Auto Signup 1782964399347" [ref=e4927]':
+          - generic [ref=e4928]: EА
+        - generic [ref=e4929]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4930]:
+            - img [ref=e4931]
+          - generic [ref=e4933]: Новая
+        - heading "E2E Auto Signup 1782964399347" [level=2] [ref=e4936]
+        - paragraph [ref=e4937]: E2E Автор
+        - generic [ref=e4939]:
+          - paragraph [ref=e4940]: Почему предлагаю прочитать
+          - paragraph [ref=e4941]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4943] [cursor=pointer]
+      - article [ref=e4944]:
+        - 'generic "Обложка: E2E Auto Signup 1782878508521" [ref=e4947]':
+          - generic [ref=e4948]: EА
+        - generic [ref=e4949]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4950]:
+            - img [ref=e4951]
+          - generic [ref=e4953]: Новая
+        - heading "E2E Auto Signup 1782878508521" [level=2] [ref=e4956]
+        - paragraph [ref=e4957]: E2E Автор
+        - generic [ref=e4959]:
+          - paragraph [ref=e4960]: Почему предлагаю прочитать
+          - paragraph [ref=e4961]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4963] [cursor=pointer]
+      - article [ref=e4964]:
+        - 'generic "Обложка: E2E Auto Signup 1782791222539" [ref=e4967]':
+          - generic [ref=e4968]: EА
+        - generic [ref=e4969]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4970]:
+            - img [ref=e4971]
+          - generic [ref=e4973]: Новая
+        - heading "E2E Auto Signup 1782791222539" [level=2] [ref=e4976]
+        - paragraph [ref=e4977]: E2E Автор
+        - generic [ref=e4979]:
+          - paragraph [ref=e4980]: Почему предлагаю прочитать
+          - paragraph [ref=e4981]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e4983] [cursor=pointer]
+      - article [ref=e4984]:
+        - 'generic "Обложка: E2E Auto Signup 1782705924173" [ref=e4987]':
+          - generic [ref=e4988]: EА
+        - generic [ref=e4989]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e4990]:
+            - img [ref=e4991]
+          - generic [ref=e4993]: Новая
+        - heading "E2E Auto Signup 1782705924173" [level=2] [ref=e4996]
+        - paragraph [ref=e4997]: E2E Автор
+        - generic [ref=e4999]:
+          - paragraph [ref=e5000]: Почему предлагаю прочитать
+          - paragraph [ref=e5001]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5003] [cursor=pointer]
+      - article [ref=e5004]:
+        - 'generic "Обложка: E2E Auto Signup 1782619230888" [ref=e5007]':
+          - generic [ref=e5008]: EА
+        - generic [ref=e5009]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5010]:
+            - img [ref=e5011]
+          - generic [ref=e5013]: Новая
+        - heading "E2E Auto Signup 1782619230888" [level=2] [ref=e5016]
+        - paragraph [ref=e5017]: E2E Автор
+        - generic [ref=e5019]:
+          - paragraph [ref=e5020]: Почему предлагаю прочитать
+          - paragraph [ref=e5021]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5023] [cursor=pointer]
+      - article [ref=e5024]:
+        - 'generic "Обложка: E2E Auto Signup 1782531383124" [ref=e5027]':
+          - generic [ref=e5028]: EА
+        - generic [ref=e5029]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5030]:
+            - img [ref=e5031]
+          - generic [ref=e5033]: Новая
+        - heading "E2E Auto Signup 1782531383124" [level=2] [ref=e5036]
+        - paragraph [ref=e5037]: E2E Автор
+        - generic [ref=e5039]:
+          - paragraph [ref=e5040]: Почему предлагаю прочитать
+          - paragraph [ref=e5041]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5043] [cursor=pointer]
+      - article [ref=e5044]:
+        - 'generic "Обложка: E2E Auto Signup 1782445920315" [ref=e5047]':
+          - generic [ref=e5048]: EА
+        - generic [ref=e5049]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5050]:
+            - img [ref=e5051]
+          - generic [ref=e5053]: Новая
+        - heading "E2E Auto Signup 1782445920315" [level=2] [ref=e5056]
+        - paragraph [ref=e5057]: E2E Автор
+        - generic [ref=e5059]:
+          - paragraph [ref=e5060]: Почему предлагаю прочитать
+          - paragraph [ref=e5061]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5063] [cursor=pointer]
+      - article [ref=e5064]:
+        - 'generic "Обложка: E2E Auto Signup 1782359268060" [ref=e5067]':
+          - generic [ref=e5068]: EА
+        - generic [ref=e5069]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5070]:
+            - img [ref=e5071]
+          - generic [ref=e5073]: Новая
+        - heading "E2E Auto Signup 1782359268060" [level=2] [ref=e5076]
+        - paragraph [ref=e5077]: E2E Автор
+        - generic [ref=e5079]:
+          - paragraph [ref=e5080]: Почему предлагаю прочитать
+          - paragraph [ref=e5081]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5083] [cursor=pointer]
+      - article [ref=e5084]:
+        - 'generic "Обложка: E2E Auto Signup 1782272878476" [ref=e5087]':
+          - generic [ref=e5088]: EА
+        - generic [ref=e5089]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5090]:
+            - img [ref=e5091]
+          - generic [ref=e5093]: Новая
+        - heading "E2E Auto Signup 1782272878476" [level=2] [ref=e5096]
+        - paragraph [ref=e5097]: E2E Автор
+        - generic [ref=e5099]:
+          - paragraph [ref=e5100]: Почему предлагаю прочитать
+          - paragraph [ref=e5101]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5103] [cursor=pointer]
+      - article [ref=e5104]:
+        - 'generic "Обложка: E2E Auto Signup 1781927480126" [ref=e5107]':
+          - generic [ref=e5108]: EА
+        - generic [ref=e5109]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5110]:
+            - img [ref=e5111]
+          - generic [ref=e5113]: Новая
+        - heading "E2E Auto Signup 1781927480126" [level=2] [ref=e5116]
+        - paragraph [ref=e5117]: E2E Автор
+        - generic [ref=e5119]:
+          - paragraph [ref=e5120]: Почему предлагаю прочитать
+          - paragraph [ref=e5121]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5123] [cursor=pointer]
+      - article [ref=e5124]:
+        - 'generic "Обложка: E2E Auto Signup 1781843223795" [ref=e5127]':
+          - generic [ref=e5128]: EА
+        - generic [ref=e5129]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5130]:
+            - img [ref=e5131]
+          - generic [ref=e5133]: Новая
+        - heading "E2E Auto Signup 1781843223795" [level=2] [ref=e5136]
+        - paragraph [ref=e5137]: E2E Автор
+        - generic [ref=e5139]:
+          - paragraph [ref=e5140]: Почему предлагаю прочитать
+          - paragraph [ref=e5141]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5143] [cursor=pointer]
+      - article [ref=e5144]:
+        - 'generic "Обложка: E2E Auto Signup 1781755695421" [ref=e5147]':
+          - generic [ref=e5148]: EА
+        - generic [ref=e5149]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5150]:
+            - img [ref=e5151]
+          - generic [ref=e5153]: Новая
+        - heading "E2E Auto Signup 1781755695421" [level=2] [ref=e5156]
+        - paragraph [ref=e5157]: E2E Автор
+        - generic [ref=e5159]:
+          - paragraph [ref=e5160]: Почему предлагаю прочитать
+          - paragraph [ref=e5161]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5163] [cursor=pointer]
+      - article [ref=e5164]:
+        - 'generic "Обложка: E2E Auto Signup 1781670059734" [ref=e5167]':
+          - generic [ref=e5168]: EА
+        - generic [ref=e5169]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5170]:
+            - img [ref=e5171]
+          - generic [ref=e5173]: Новая
+        - heading "E2E Auto Signup 1781670059734" [level=2] [ref=e5176]
+        - paragraph [ref=e5177]: E2E Автор
+        - generic [ref=e5179]:
+          - paragraph [ref=e5180]: Почему предлагаю прочитать
+          - paragraph [ref=e5181]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5183] [cursor=pointer]
+      - article [ref=e5184]:
+        - 'generic "Обложка: E2E Auto Signup 1781614850168" [ref=e5187]':
+          - generic [ref=e5188]: EА
+        - generic [ref=e5189]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5190]:
+            - img [ref=e5191]
+          - generic [ref=e5193]: Новая
+        - heading "E2E Auto Signup 1781614850168" [level=2] [ref=e5196]
+        - paragraph [ref=e5197]: E2E Автор
+        - generic [ref=e5199]:
+          - paragraph [ref=e5200]: Почему предлагаю прочитать
+          - paragraph [ref=e5201]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5203] [cursor=pointer]
+      - article [ref=e5204]:
+        - 'generic "Обложка: E2E Auto Signup 1781612943631" [ref=e5207]':
+          - generic [ref=e5208]: EА
+        - generic [ref=e5209]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5210]:
+            - img [ref=e5211]
+          - generic [ref=e5213]: Новая
+        - heading "E2E Auto Signup 1781612943631" [level=2] [ref=e5216]
+        - paragraph [ref=e5217]: E2E Автор
+        - generic [ref=e5219]:
+          - paragraph [ref=e5220]: Почему предлагаю прочитать
+          - paragraph [ref=e5221]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5223] [cursor=pointer]
+      - article [ref=e5224]:
+        - 'generic "Обложка: E2E Auto Signup 1781583497500" [ref=e5227]':
+          - generic [ref=e5228]: EА
+        - generic [ref=e5229]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5230]:
+            - img [ref=e5231]
+          - generic [ref=e5233]: Новая
+        - heading "E2E Auto Signup 1781583497500" [level=2] [ref=e5236]
+        - paragraph [ref=e5237]: E2E Автор
+        - generic [ref=e5239]:
+          - paragraph [ref=e5240]: Почему предлагаю прочитать
+          - paragraph [ref=e5241]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5243] [cursor=pointer]
+      - article [ref=e5244]:
+        - 'generic "Обложка: E2E Auto Signup 1781497719296" [ref=e5247]':
+          - generic [ref=e5248]: EА
+        - generic [ref=e5249]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5250]:
+            - img [ref=e5251]
+          - generic [ref=e5253]: Новая
+        - heading "E2E Auto Signup 1781497719296" [level=2] [ref=e5256]
+        - paragraph [ref=e5257]: E2E Автор
+        - generic [ref=e5259]:
+          - paragraph [ref=e5260]: Почему предлагаю прочитать
+          - paragraph [ref=e5261]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5263] [cursor=pointer]
+      - article [ref=e5264]:
+        - 'generic "Обложка: E2E Auto Signup 1781462958147" [ref=e5267]':
+          - generic [ref=e5268]: EА
+        - generic [ref=e5269]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5270]:
+            - img [ref=e5271]
+          - generic [ref=e5273]: Новая
+        - heading "E2E Auto Signup 1781462958147" [level=2] [ref=e5276]
+        - paragraph [ref=e5277]: E2E Автор
+        - generic [ref=e5279]:
+          - paragraph [ref=e5280]: Почему предлагаю прочитать
+          - paragraph [ref=e5281]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5283] [cursor=pointer]
+      - article [ref=e5284]:
+        - 'generic "Обложка: E2E Auto Signup 1781460382024" [ref=e5287]':
+          - generic [ref=e5288]: EА
+        - generic [ref=e5289]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5290]:
+            - img [ref=e5291]
+          - generic [ref=e5293]: Новая
+        - heading "E2E Auto Signup 1781460382024" [level=2] [ref=e5296]
+        - paragraph [ref=e5297]: E2E Автор
+        - generic [ref=e5299]:
+          - paragraph [ref=e5300]: Почему предлагаю прочитать
+          - paragraph [ref=e5301]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5303] [cursor=pointer]
+      - article [ref=e5304]:
+        - 'generic "Обложка: E2E Auto Signup 1781410359695" [ref=e5307]':
+          - generic [ref=e5308]: EА
+        - generic [ref=e5309]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5310]:
+            - img [ref=e5311]
+          - generic [ref=e5313]: Новая
+        - heading "E2E Auto Signup 1781410359695" [level=2] [ref=e5316]
+        - paragraph [ref=e5317]: E2E Автор
+        - generic [ref=e5319]:
+          - paragraph [ref=e5320]: Почему предлагаю прочитать
+          - paragraph [ref=e5321]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5323] [cursor=pointer]
+      - article [ref=e5324]:
+        - 'generic "Обложка: E2E Auto Signup 1781322904554" [ref=e5327]':
+          - generic [ref=e5328]: EА
+        - generic [ref=e5329]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5330]:
+            - img [ref=e5331]
+          - generic [ref=e5333]: Новая
+        - heading "E2E Auto Signup 1781322904554" [level=2] [ref=e5336]
+        - paragraph [ref=e5337]: E2E Автор
+        - generic [ref=e5339]:
+          - paragraph [ref=e5340]: Почему предлагаю прочитать
+          - paragraph [ref=e5341]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5343] [cursor=pointer]
+      - article [ref=e5344]:
+        - 'generic "Обложка: E2E Auto Signup 1781258082878" [ref=e5347]':
+          - generic [ref=e5348]: EА
+        - generic [ref=e5349]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5350]:
+            - img [ref=e5351]
+          - generic [ref=e5353]: Новая
+        - heading "E2E Auto Signup 1781258082878" [level=2] [ref=e5356]
+        - paragraph [ref=e5357]: E2E Автор
+        - generic [ref=e5359]:
+          - paragraph [ref=e5360]: Почему предлагаю прочитать
+          - paragraph [ref=e5361]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5363] [cursor=pointer]
+      - article [ref=e5364]:
+        - 'generic "Обложка: E2E Auto Signup 1781256999490" [ref=e5367]':
+          - generic [ref=e5368]: EА
+        - generic [ref=e5369]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5370]:
+            - img [ref=e5371]
+          - generic [ref=e5373]: Новая
+        - heading "E2E Auto Signup 1781256999490" [level=2] [ref=e5376]
+        - paragraph [ref=e5377]: E2E Автор
+        - generic [ref=e5379]:
+          - paragraph [ref=e5380]: Почему предлагаю прочитать
+          - paragraph [ref=e5381]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5383] [cursor=pointer]
+      - article [ref=e5384]:
+        - 'generic "Обложка: E2E Auto Signup 1781255779327" [ref=e5387]':
+          - generic [ref=e5388]: EА
+        - generic [ref=e5389]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5390]:
+            - img [ref=e5391]
+          - generic [ref=e5393]: Новая
+        - heading "E2E Auto Signup 1781255779327" [level=2] [ref=e5396]
+        - paragraph [ref=e5397]: E2E Автор
+        - generic [ref=e5399]:
+          - paragraph [ref=e5400]: Почему предлагаю прочитать
+          - paragraph [ref=e5401]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5403] [cursor=pointer]
+      - article [ref=e5404]:
+        - 'generic "Обложка: E2E Auto Signup 1781254570899" [ref=e5407]':
+          - generic [ref=e5408]: EА
+        - generic [ref=e5409]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5410]:
+            - img [ref=e5411]
+          - generic [ref=e5413]: Новая
+        - heading "E2E Auto Signup 1781254570899" [level=2] [ref=e5416]
+        - paragraph [ref=e5417]: E2E Автор
+        - generic [ref=e5419]:
+          - paragraph [ref=e5420]: Почему предлагаю прочитать
+          - paragraph [ref=e5421]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5423] [cursor=pointer]
+      - article [ref=e5424]:
+        - 'generic "Обложка: E2E Auto Signup 1781253383621" [ref=e5427]':
+          - generic [ref=e5428]: EА
+        - generic [ref=e5429]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5430]:
+            - img [ref=e5431]
+          - generic [ref=e5433]: Новая
+        - heading "E2E Auto Signup 1781253383621" [level=2] [ref=e5436]
+        - paragraph [ref=e5437]: E2E Автор
+        - generic [ref=e5439]:
+          - paragraph [ref=e5440]: Почему предлагаю прочитать
+          - paragraph [ref=e5441]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5443] [cursor=pointer]
+      - article [ref=e5444]:
+        - 'generic "Обложка: E2E Auto Signup 1781252256268" [ref=e5447]':
+          - generic [ref=e5448]: EА
+        - generic [ref=e5449]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5450]:
+            - img [ref=e5451]
+          - generic [ref=e5453]: Новая
+        - heading "E2E Auto Signup 1781252256268" [level=2] [ref=e5456]
+        - paragraph [ref=e5457]: E2E Автор
+        - generic [ref=e5459]:
+          - paragraph [ref=e5460]: Почему предлагаю прочитать
+          - paragraph [ref=e5461]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5463] [cursor=pointer]
+      - article [ref=e5464]:
+        - 'generic "Обложка: E2E Auto Signup 1781249935439" [ref=e5467]':
+          - generic [ref=e5468]: EА
+        - generic [ref=e5469]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5470]:
+            - img [ref=e5471]
+          - generic [ref=e5473]: Новая
+        - heading "E2E Auto Signup 1781249935439" [level=2] [ref=e5476]
+        - paragraph [ref=e5477]: E2E Автор
+        - generic [ref=e5479]:
+          - paragraph [ref=e5480]: Почему предлагаю прочитать
+          - paragraph [ref=e5481]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5483] [cursor=pointer]
+      - article [ref=e5484]:
+        - 'generic "Обложка: E2E Auto Signup 1781248221388" [ref=e5487]':
+          - generic [ref=e5488]: EА
+        - generic [ref=e5489]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5490]:
+            - img [ref=e5491]
+          - generic [ref=e5493]: Новая
+        - heading "E2E Auto Signup 1781248221388" [level=2] [ref=e5496]
+        - paragraph [ref=e5497]: E2E Автор
+        - generic [ref=e5499]:
+          - paragraph [ref=e5500]: Почему предлагаю прочитать
+          - paragraph [ref=e5501]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5503] [cursor=pointer]
+      - article [ref=e5504]:
+        - 'generic "Обложка: E2E Auto Signup 1781245231024" [ref=e5507]':
+          - generic [ref=e5508]: EА
+        - generic [ref=e5509]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5510]:
+            - img [ref=e5511]
+          - generic [ref=e5513]: Новая
+        - heading "E2E Auto Signup 1781245231024" [level=2] [ref=e5516]
+        - paragraph [ref=e5517]: E2E Автор
+        - generic [ref=e5519]:
+          - paragraph [ref=e5520]: Почему предлагаю прочитать
+          - paragraph [ref=e5521]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5523] [cursor=pointer]
+      - article [ref=e5524]:
+        - 'generic "Обложка: E2E Auto Signup 1781237377249" [ref=e5527]':
+          - generic [ref=e5528]: EА
+        - generic [ref=e5529]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5530]:
+            - img [ref=e5531]
+          - generic [ref=e5533]: Новая
+        - heading "E2E Auto Signup 1781237377249" [level=2] [ref=e5536]
+        - paragraph [ref=e5537]: E2E Автор
+        - generic [ref=e5539]:
+          - paragraph [ref=e5540]: Почему предлагаю прочитать
+          - paragraph [ref=e5541]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5543] [cursor=pointer]
+      - article [ref=e5544]:
+        - 'generic "Обложка: E2E Auto Signup 1781150920647" [ref=e5547]':
+          - generic [ref=e5548]: EА
+        - generic [ref=e5549]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5550]:
+            - img [ref=e5551]
+          - generic [ref=e5553]: Новая
+        - heading "E2E Auto Signup 1781150920647" [level=2] [ref=e5556]
+        - paragraph [ref=e5557]: E2E Автор
+        - generic [ref=e5559]:
+          - paragraph [ref=e5560]: Почему предлагаю прочитать
+          - paragraph [ref=e5561]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5563] [cursor=pointer]
+      - article [ref=e5564]:
+        - 'generic "Обложка: E2E Auto Signup 1781063528449" [ref=e5567]':
+          - generic [ref=e5568]: EА
+        - generic [ref=e5569]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5570]:
+            - img [ref=e5571]
+          - generic [ref=e5573]: Новая
+        - heading "E2E Auto Signup 1781063528449" [level=2] [ref=e5576]
+        - paragraph [ref=e5577]: E2E Автор
+        - generic [ref=e5579]:
+          - paragraph [ref=e5580]: Почему предлагаю прочитать
+          - paragraph [ref=e5581]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5583] [cursor=pointer]
+      - article [ref=e5584]:
+        - 'generic "Обложка: E2E Auto Signup 1780976376901" [ref=e5587]':
+          - generic [ref=e5588]: EА
+        - generic [ref=e5589]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5590]:
+            - img [ref=e5591]
+          - generic [ref=e5593]: Новая
+        - heading "E2E Auto Signup 1780976376901" [level=2] [ref=e5596]
+        - paragraph [ref=e5597]: E2E Автор
+        - generic [ref=e5599]:
+          - paragraph [ref=e5600]: Почему предлагаю прочитать
+          - paragraph [ref=e5601]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5603] [cursor=pointer]
+      - article [ref=e5604]:
+        - 'generic "Обложка: E2E Auto Signup 1780907401660" [ref=e5607]':
+          - generic [ref=e5608]: EА
+        - generic [ref=e5609]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5610]:
+            - img [ref=e5611]
+          - generic [ref=e5613]: Новая
+        - heading "E2E Auto Signup 1780907401660" [level=2] [ref=e5616]
+        - paragraph [ref=e5617]: E2E Автор
+        - generic [ref=e5619]:
+          - paragraph [ref=e5620]: Почему предлагаю прочитать
+          - paragraph [ref=e5621]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5623] [cursor=pointer]
+      - article [ref=e5624]:
+        - 'generic "Обложка: E2E Auto Signup 1780905369045" [ref=e5627]':
+          - generic [ref=e5628]: EА
+        - generic [ref=e5629]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5630]:
+            - img [ref=e5631]
+          - generic [ref=e5633]: Новая
+        - heading "E2E Auto Signup 1780905369045" [level=2] [ref=e5636]
+        - paragraph [ref=e5637]: E2E Автор
+        - generic [ref=e5639]:
+          - paragraph [ref=e5640]: Почему предлагаю прочитать
+          - paragraph [ref=e5641]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5643] [cursor=pointer]
+      - article [ref=e5644]:
+        - 'generic "Обложка: E2E Auto Signup 1780904490186" [ref=e5647]':
+          - generic [ref=e5648]: EА
+        - generic [ref=e5649]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5650]:
+            - img [ref=e5651]
+          - generic [ref=e5653]: Новая
+        - heading "E2E Auto Signup 1780904490186" [level=2] [ref=e5656]
+        - paragraph [ref=e5657]: E2E Автор
+        - generic [ref=e5659]:
+          - paragraph [ref=e5660]: Почему предлагаю прочитать
+          - paragraph [ref=e5661]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5663] [cursor=pointer]
+      - article [ref=e5664]:
+        - 'generic "Обложка: E2E Auto Signup 1780903579281" [ref=e5667]':
+          - generic [ref=e5668]: EА
+        - generic [ref=e5669]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5670]:
+            - img [ref=e5671]
+          - generic [ref=e5673]: Новая
+        - heading "E2E Auto Signup 1780903579281" [level=2] [ref=e5676]
+        - paragraph [ref=e5677]: E2E Автор
+        - generic [ref=e5679]:
+          - paragraph [ref=e5680]: Почему предлагаю прочитать
+          - paragraph [ref=e5681]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5683] [cursor=pointer]
+      - article [ref=e5684]:
+        - 'generic "Обложка: E2E Auto Signup 1780891864126" [ref=e5687]':
+          - generic [ref=e5688]: EА
+        - generic [ref=e5689]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5690]:
+            - img [ref=e5691]
+          - generic [ref=e5693]: Новая
+        - heading "E2E Auto Signup 1780891864126" [level=2] [ref=e5696]
+        - paragraph [ref=e5697]: E2E Автор
+        - generic [ref=e5699]:
+          - paragraph [ref=e5700]: Почему предлагаю прочитать
+          - paragraph [ref=e5701]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5703] [cursor=pointer]
+      - article [ref=e5704]:
+        - 'generic "Обложка: E2E Auto Signup 1780805003182" [ref=e5707]':
+          - generic [ref=e5708]: EА
+        - generic [ref=e5709]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5710]:
+            - img [ref=e5711]
+          - generic [ref=e5713]: Новая
+        - heading "E2E Auto Signup 1780805003182" [level=2] [ref=e5716]
+        - paragraph [ref=e5717]: E2E Автор
+        - generic [ref=e5719]:
+          - paragraph [ref=e5720]: Почему предлагаю прочитать
+          - paragraph [ref=e5721]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5723] [cursor=pointer]
+      - article [ref=e5724]:
+        - 'generic "Обложка: E2E Auto Signup 1780766038155" [ref=e5727]':
+          - generic [ref=e5728]: EА
+        - generic [ref=e5729]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5730]:
+            - img [ref=e5731]
+          - generic [ref=e5733]: Новая
+        - heading "E2E Auto Signup 1780766038155" [level=2] [ref=e5736]
+        - paragraph [ref=e5737]: E2E Автор
+        - generic [ref=e5739]:
+          - paragraph [ref=e5740]: Почему предлагаю прочитать
+          - paragraph [ref=e5741]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5743] [cursor=pointer]
+      - article [ref=e5744]:
+        - 'generic "Обложка: E2E Auto Signup 1780760014544" [ref=e5747]':
+          - generic [ref=e5748]: EА
+        - generic [ref=e5749]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5750]:
+            - img [ref=e5751]
+          - generic [ref=e5753]: Новая
+        - heading "E2E Auto Signup 1780760014544" [level=2] [ref=e5756]
+        - paragraph [ref=e5757]: E2E Автор
+        - generic [ref=e5759]:
+          - paragraph [ref=e5760]: Почему предлагаю прочитать
+          - paragraph [ref=e5761]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5763] [cursor=pointer]
+      - article [ref=e5764]:
+        - 'generic "Обложка: E2E Auto Signup 1780758643258" [ref=e5767]':
+          - generic [ref=e5768]: EА
+        - generic [ref=e5769]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5770]:
+            - img [ref=e5771]
+          - generic [ref=e5773]: Новая
+        - heading "E2E Auto Signup 1780758643258" [level=2] [ref=e5776]
+        - paragraph [ref=e5777]: E2E Автор
+        - generic [ref=e5779]:
+          - paragraph [ref=e5780]: Почему предлагаю прочитать
+          - paragraph [ref=e5781]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5783] [cursor=pointer]
+      - article [ref=e5784]:
+        - 'generic "Обложка: E2E Auto Signup 1780716898514" [ref=e5787]':
+          - generic [ref=e5788]: EА
+        - generic [ref=e5789]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5790]:
+            - img [ref=e5791]
+          - generic [ref=e5793]: Новая
+        - heading "E2E Auto Signup 1780716898514" [level=2] [ref=e5796]
+        - paragraph [ref=e5797]: E2E Автор
+        - generic [ref=e5799]:
+          - paragraph [ref=e5800]: Почему предлагаю прочитать
+          - paragraph [ref=e5801]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5803] [cursor=pointer]
+      - article [ref=e5804]:
+        - 'generic "Обложка: E2E Auto Signup 1780652896816" [ref=e5807]':
+          - generic [ref=e5808]: EА
+        - generic [ref=e5809]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5810]:
+            - img [ref=e5811]
+          - generic [ref=e5813]: Новая
+        - heading "E2E Auto Signup 1780652896816" [level=2] [ref=e5816]
+        - paragraph [ref=e5817]: E2E Автор
+        - generic [ref=e5819]:
+          - paragraph [ref=e5820]: Почему предлагаю прочитать
+          - paragraph [ref=e5821]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5823] [cursor=pointer]
+      - article [ref=e5824]:
+        - 'generic "Обложка: E2E Auto Signup 1780631285802" [ref=e5827]':
+          - generic [ref=e5828]: EА
+        - generic [ref=e5829]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5830]:
+            - img [ref=e5831]
+          - generic [ref=e5833]: Новая
+        - heading "E2E Auto Signup 1780631285802" [level=2] [ref=e5836]
+        - paragraph [ref=e5837]: E2E Автор
+        - generic [ref=e5839]:
+          - paragraph [ref=e5840]: Почему предлагаю прочитать
+          - paragraph [ref=e5841]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5843] [cursor=pointer]
+      - article [ref=e5844]:
+        - 'generic "Обложка: E2E Auto Signup 1780546005016" [ref=e5847]':
+          - generic [ref=e5848]: EА
+        - generic [ref=e5849]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5850]:
+            - img [ref=e5851]
+          - generic [ref=e5853]: Новая
+        - heading "E2E Auto Signup 1780546005016" [level=2] [ref=e5856]
+        - paragraph [ref=e5857]: E2E Автор
+        - generic [ref=e5859]:
+          - paragraph [ref=e5860]: Почему предлагаю прочитать
+          - paragraph [ref=e5861]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5863] [cursor=pointer]
+      - article [ref=e5864]:
+        - 'generic "Обложка: E2E Auto Signup 1780459777335" [ref=e5867]':
+          - generic [ref=e5868]: EА
+        - generic [ref=e5869]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5870]:
+            - img [ref=e5871]
+          - generic [ref=e5873]: Новая
+        - heading "E2E Auto Signup 1780459777335" [level=2] [ref=e5876]
+        - paragraph [ref=e5877]: E2E Автор
+        - generic [ref=e5879]:
+          - paragraph [ref=e5880]: Почему предлагаю прочитать
+          - paragraph [ref=e5881]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5883] [cursor=pointer]
+      - article [ref=e5884]:
+        - 'generic "Обложка: E2E Auto Signup 1780372859023" [ref=e5887]':
+          - generic [ref=e5888]: EА
+        - generic [ref=e5889]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5890]:
+            - img [ref=e5891]
+          - generic [ref=e5893]: Новая
+        - heading "E2E Auto Signup 1780372859023" [level=2] [ref=e5896]
+        - paragraph [ref=e5897]: E2E Автор
+        - generic [ref=e5899]:
+          - paragraph [ref=e5900]: Почему предлагаю прочитать
+          - paragraph [ref=e5901]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5903] [cursor=pointer]
+      - article [ref=e5904]:
+        - 'generic "Обложка: E2E Auto Signup 1780286801316" [ref=e5907]':
+          - generic [ref=e5908]: EА
+        - generic [ref=e5909]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5910]:
+            - img [ref=e5911]
+          - generic [ref=e5913]: Новая
+        - heading "E2E Auto Signup 1780286801316" [level=2] [ref=e5916]
+        - paragraph [ref=e5917]: E2E Автор
+        - generic [ref=e5919]:
+          - paragraph [ref=e5920]: Почему предлагаю прочитать
+          - paragraph [ref=e5921]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5923] [cursor=pointer]
+      - article [ref=e5924]:
+        - 'generic "Обложка: E2E Auto Signup 1780199734039" [ref=e5927]':
+          - generic [ref=e5928]: EА
+        - generic [ref=e5929]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5930]:
+            - img [ref=e5931]
+          - generic [ref=e5933]: Новая
+        - heading "E2E Auto Signup 1780199734039" [level=2] [ref=e5936]
+        - paragraph [ref=e5937]: E2E Автор
+        - generic [ref=e5939]:
+          - paragraph [ref=e5940]: Почему предлагаю прочитать
+          - paragraph [ref=e5941]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5943] [cursor=pointer]
+      - article [ref=e5944]:
+        - 'generic "Обложка: E2E Auto Signup 1780160239123" [ref=e5947]':
+          - generic [ref=e5948]: EА
+        - generic [ref=e5949]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5950]:
+            - img [ref=e5951]
+          - generic [ref=e5953]: Новая
+        - heading "E2E Auto Signup 1780160239123" [level=2] [ref=e5956]
+        - paragraph [ref=e5957]: E2E Автор
+        - generic [ref=e5959]:
+          - paragraph [ref=e5960]: Почему предлагаю прочитать
+          - paragraph [ref=e5961]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5963] [cursor=pointer]
+      - article [ref=e5964]:
+        - 'generic "Обложка: E2E Auto Signup 1780135479759" [ref=e5967]':
+          - generic [ref=e5968]: EА
+        - generic [ref=e5969]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5970]:
+            - img [ref=e5971]
+          - generic [ref=e5973]: Новая
+        - heading "E2E Auto Signup 1780135479759" [level=2] [ref=e5976]
+        - paragraph [ref=e5977]: E2E Автор
+        - generic [ref=e5979]:
+          - paragraph [ref=e5980]: Почему предлагаю прочитать
+          - paragraph [ref=e5981]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e5983] [cursor=pointer]
+      - article [ref=e5984]:
+        - 'generic "Обложка: E2E Auto Signup 1780133901432" [ref=e5987]':
+          - generic [ref=e5988]: EА
+        - generic [ref=e5989]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e5990]:
+            - img [ref=e5991]
+          - generic [ref=e5993]: Новая
+        - heading "E2E Auto Signup 1780133901432" [level=2] [ref=e5996]
+        - paragraph [ref=e5997]: E2E Автор
+        - generic [ref=e5999]:
+          - paragraph [ref=e6000]: Почему предлагаю прочитать
+          - paragraph [ref=e6001]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6003] [cursor=pointer]
+      - article [ref=e6004]:
+        - 'generic "Обложка: E2E Auto Signup 1780133108544" [ref=e6007]':
+          - generic [ref=e6008]: EА
+        - generic [ref=e6009]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6010]:
+            - img [ref=e6011]
+          - generic [ref=e6013]: Новая
+        - heading "E2E Auto Signup 1780133108544" [level=2] [ref=e6016]
+        - paragraph [ref=e6017]: E2E Автор
+        - generic [ref=e6019]:
+          - paragraph [ref=e6020]: Почему предлагаю прочитать
+          - paragraph [ref=e6021]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6023] [cursor=pointer]
+      - article [ref=e6024]:
+        - 'generic "Обложка: E2E Auto Signup 1780132982677" [ref=e6027]':
+          - generic [ref=e6028]: EА
+        - generic [ref=e6029]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6030]:
+            - img [ref=e6031]
+          - generic [ref=e6033]: Новая
+        - heading "E2E Auto Signup 1780132982677" [level=2] [ref=e6036]
+        - paragraph [ref=e6037]: E2E Автор
+        - generic [ref=e6039]:
+          - paragraph [ref=e6040]: Почему предлагаю прочитать
+          - paragraph [ref=e6041]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6043] [cursor=pointer]
+      - article [ref=e6044]:
+        - 'generic "Обложка: E2E Auto Signup 1780132808352" [ref=e6047]':
+          - generic [ref=e6048]: EА
+        - generic [ref=e6049]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6050]:
+            - img [ref=e6051]
+          - generic [ref=e6053]: Новая
+        - heading "E2E Auto Signup 1780132808352" [level=2] [ref=e6056]
+        - paragraph [ref=e6057]: E2E Автор
+        - generic [ref=e6059]:
+          - paragraph [ref=e6060]: Почему предлагаю прочитать
+          - paragraph [ref=e6061]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6063] [cursor=pointer]
+      - article [ref=e6064]:
+        - 'generic "Обложка: E2E Auto Signup 1780132707417" [ref=e6067]':
+          - generic [ref=e6068]: EА
+        - generic [ref=e6069]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6070]:
+            - img [ref=e6071]
+          - generic [ref=e6073]: Новая
+        - heading "E2E Auto Signup 1780132707417" [level=2] [ref=e6076]
+        - paragraph [ref=e6077]: E2E Автор
+        - generic [ref=e6079]:
+          - paragraph [ref=e6080]: Почему предлагаю прочитать
+          - paragraph [ref=e6081]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6083] [cursor=pointer]
+      - article [ref=e6084]:
+        - 'generic "Обложка: E2E Auto Signup 1780132690342" [ref=e6087]':
+          - generic [ref=e6088]: EА
+        - generic [ref=e6089]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6090]:
+            - img [ref=e6091]
+          - generic [ref=e6093]: Новая
+        - heading "E2E Auto Signup 1780132690342" [level=2] [ref=e6096]
+        - paragraph [ref=e6097]: E2E Автор
+        - generic [ref=e6099]:
+          - paragraph [ref=e6100]: Почему предлагаю прочитать
+          - paragraph [ref=e6101]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6103] [cursor=pointer]
+      - article [ref=e6104]:
+        - 'generic "Обложка: E2E Auto Signup 1780130308313" [ref=e6107]':
+          - generic [ref=e6108]: EА
+        - generic [ref=e6109]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6110]:
+            - img [ref=e6111]
+          - generic [ref=e6113]: Новая
+        - heading "E2E Auto Signup 1780130308313" [level=2] [ref=e6116]
+        - paragraph [ref=e6117]: E2E Автор
+        - generic [ref=e6119]:
+          - paragraph [ref=e6120]: Почему предлагаю прочитать
+          - paragraph [ref=e6121]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6123] [cursor=pointer]
+      - article [ref=e6124]:
+        - 'generic "Обложка: E2E Auto Signup 1780129825367" [ref=e6127]':
+          - generic [ref=e6128]: EА
+        - generic [ref=e6129]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6130]:
+            - img [ref=e6131]
+          - generic [ref=e6133]: Новая
+        - heading "E2E Auto Signup 1780129825367" [level=2] [ref=e6136]
+        - paragraph [ref=e6137]: E2E Автор
+        - generic [ref=e6139]:
+          - paragraph [ref=e6140]: Почему предлагаю прочитать
+          - paragraph [ref=e6141]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6143] [cursor=pointer]
+      - article [ref=e6144]:
+        - 'generic "Обложка: E2E Auto Signup 1780129391690" [ref=e6147]':
+          - generic [ref=e6148]: EА
+        - generic [ref=e6149]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6150]:
+            - img [ref=e6151]
+          - generic [ref=e6153]: Новая
+        - heading "E2E Auto Signup 1780129391690" [level=2] [ref=e6156]
+        - paragraph [ref=e6157]: E2E Автор
+        - generic [ref=e6159]:
+          - paragraph [ref=e6160]: Почему предлагаю прочитать
+          - paragraph [ref=e6161]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6163] [cursor=pointer]
+      - article [ref=e6164]:
+        - 'generic "Обложка: E2E Auto Signup 1780129275223" [ref=e6167]':
+          - generic [ref=e6168]: EА
+        - generic [ref=e6169]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6170]:
+            - img [ref=e6171]
+          - generic [ref=e6173]: Новая
+        - heading "E2E Auto Signup 1780129275223" [level=2] [ref=e6176]
+        - paragraph [ref=e6177]: E2E Автор
+        - generic [ref=e6179]:
+          - paragraph [ref=e6180]: Почему предлагаю прочитать
+          - paragraph [ref=e6181]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6183] [cursor=pointer]
+      - article [ref=e6184]:
+        - 'generic "Обложка: E2E Auto Signup 1780098472032" [ref=e6187]':
+          - generic [ref=e6188]: EА
+        - generic [ref=e6189]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6190]:
+            - img [ref=e6191]
+          - generic [ref=e6193]: Новая
+        - heading "E2E Auto Signup 1780098472032" [level=2] [ref=e6196]
+        - paragraph [ref=e6197]: E2E Автор
+        - generic [ref=e6199]:
+          - paragraph [ref=e6200]: Почему предлагаю прочитать
+          - paragraph [ref=e6201]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6203] [cursor=pointer]
+      - article [ref=e6204]:
+        - 'generic "Обложка: E2E Auto Signup 1780097518100" [ref=e6207]':
+          - generic [ref=e6208]: EА
+        - generic [ref=e6209]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6210]:
+            - img [ref=e6211]
+          - generic [ref=e6213]: Новая
+        - heading "E2E Auto Signup 1780097518100" [level=2] [ref=e6216]
+        - paragraph [ref=e6217]: E2E Автор
+        - generic [ref=e6219]:
+          - paragraph [ref=e6220]: Почему предлагаю прочитать
+          - paragraph [ref=e6221]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6223] [cursor=pointer]
+      - article [ref=e6224]:
+        - 'generic "Обложка: E2E Auto Signup 1780096759431" [ref=e6227]':
+          - generic [ref=e6228]: EА
+        - generic [ref=e6229]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6230]:
+            - img [ref=e6231]
+          - generic [ref=e6233]: Новая
+        - heading "E2E Auto Signup 1780096759431" [level=2] [ref=e6236]
+        - paragraph [ref=e6237]: E2E Автор
+        - generic [ref=e6239]:
+          - paragraph [ref=e6240]: Почему предлагаю прочитать
+          - paragraph [ref=e6241]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6243] [cursor=pointer]
+      - article [ref=e6244]:
+        - 'generic "Обложка: E2E Auto Signup 1780095329673" [ref=e6247]':
+          - generic [ref=e6248]: EА
+        - generic [ref=e6249]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6250]:
+            - img [ref=e6251]
+          - generic [ref=e6253]: Новая
+        - heading "E2E Auto Signup 1780095329673" [level=2] [ref=e6256]
+        - paragraph [ref=e6257]: E2E Автор
+        - generic [ref=e6259]:
+          - paragraph [ref=e6260]: Почему предлагаю прочитать
+          - paragraph [ref=e6261]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6263] [cursor=pointer]
+      - article [ref=e6264]:
+        - 'generic "Обложка: E2E Auto Signup 1780095304103" [ref=e6267]':
+          - generic [ref=e6268]: EА
+        - generic [ref=e6269]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6270]:
+            - img [ref=e6271]
+          - generic [ref=e6273]: Новая
+        - heading "E2E Auto Signup 1780095304103" [level=2] [ref=e6276]
+        - paragraph [ref=e6277]: E2E Автор
+        - generic [ref=e6279]:
+          - paragraph [ref=e6280]: Почему предлагаю прочитать
+          - paragraph [ref=e6281]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6283] [cursor=pointer]
+      - article [ref=e6284]:
+        - 'generic "Обложка: E2E Auto Signup 1780092010621" [ref=e6287]':
+          - generic [ref=e6288]: EА
+        - generic [ref=e6289]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6290]:
+            - img [ref=e6291]
+          - generic [ref=e6293]: Новая
+        - heading "E2E Auto Signup 1780092010621" [level=2] [ref=e6296]
+        - paragraph [ref=e6297]: E2E Автор
+        - generic [ref=e6299]:
+          - paragraph [ref=e6300]: Почему предлагаю прочитать
+          - paragraph [ref=e6301]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6303] [cursor=pointer]
+      - article [ref=e6304]:
+        - 'generic "Обложка: E2E Auto Signup 1780067131186" [ref=e6307]':
+          - generic [ref=e6308]: EА
+        - generic [ref=e6309]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6310]:
+            - img [ref=e6311]
+          - generic [ref=e6313]: Новая
+        - heading "E2E Auto Signup 1780067131186" [level=2] [ref=e6316]
+        - paragraph [ref=e6317]: E2E Автор
+        - generic [ref=e6319]:
+          - paragraph [ref=e6320]: Почему предлагаю прочитать
+          - paragraph [ref=e6321]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6323] [cursor=pointer]
+      - article [ref=e6324]:
+        - 'generic "Обложка: E2E Auto Signup 1780066671162" [ref=e6327]':
+          - generic [ref=e6328]: EА
+        - generic [ref=e6329]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6330]:
+            - img [ref=e6331]
+          - generic [ref=e6333]: Новая
+        - heading "E2E Auto Signup 1780066671162" [level=2] [ref=e6336]
+        - paragraph [ref=e6337]: E2E Автор
+        - generic [ref=e6339]:
+          - paragraph [ref=e6340]: Почему предлагаю прочитать
+          - paragraph [ref=e6341]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6343] [cursor=pointer]
+      - article [ref=e6344]:
+        - 'generic "Обложка: E2E Auto Signup 1780043502410" [ref=e6347]':
+          - generic [ref=e6348]: EА
+        - generic [ref=e6349]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6350]:
+            - img [ref=e6351]
+          - generic [ref=e6353]: Новая
+        - heading "E2E Auto Signup 1780043502410" [level=2] [ref=e6356]
+        - paragraph [ref=e6357]: E2E Автор
+        - generic [ref=e6359]:
+          - paragraph [ref=e6360]: Почему предлагаю прочитать
+          - paragraph [ref=e6361]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6363] [cursor=pointer]
+      - article [ref=e6364]:
+        - 'generic "Обложка: E2E Auto Signup 1780043192002" [ref=e6367]':
+          - generic [ref=e6368]: EА
+        - generic [ref=e6369]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6370]:
+            - img [ref=e6371]
+          - generic [ref=e6373]: Новая
+        - heading "E2E Auto Signup 1780043192002" [level=2] [ref=e6376]
+        - paragraph [ref=e6377]: E2E Автор
+        - generic [ref=e6379]:
+          - paragraph [ref=e6380]: Почему предлагаю прочитать
+          - paragraph [ref=e6381]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6383] [cursor=pointer]
+      - article [ref=e6384]:
+        - 'generic "Обложка: E2E Auto Signup 1780042969979" [ref=e6387]':
+          - generic [ref=e6388]: EА
+        - generic [ref=e6389]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6390]:
+            - img [ref=e6391]
+          - generic [ref=e6393]: Новая
+        - heading "E2E Auto Signup 1780042969979" [level=2] [ref=e6396]
+        - paragraph [ref=e6397]: E2E Автор
+        - generic [ref=e6399]:
+          - paragraph [ref=e6400]: Почему предлагаю прочитать
+          - paragraph [ref=e6401]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6403] [cursor=pointer]
+      - article [ref=e6404]:
+        - 'generic "Обложка: E2E Auto Signup 1780041384770" [ref=e6407]':
+          - generic [ref=e6408]: EА
+        - generic [ref=e6409]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6410]:
+            - img [ref=e6411]
+          - generic [ref=e6413]: Новая
+        - heading "E2E Auto Signup 1780041384770" [level=2] [ref=e6416]
+        - paragraph [ref=e6417]: E2E Автор
+        - generic [ref=e6419]:
+          - paragraph [ref=e6420]: Почему предлагаю прочитать
+          - paragraph [ref=e6421]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6423] [cursor=pointer]
+      - article [ref=e6424]:
+        - 'generic "Обложка: E2E Auto Signup 1780004622261" [ref=e6427]':
+          - generic [ref=e6428]: EА
+        - generic [ref=e6429]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6430]:
+            - img [ref=e6431]
+          - generic [ref=e6433]: Новая
+        - heading "E2E Auto Signup 1780004622261" [level=2] [ref=e6436]
+        - paragraph [ref=e6437]: E2E Автор
+        - generic [ref=e6439]:
+          - paragraph [ref=e6440]: Почему предлагаю прочитать
+          - paragraph [ref=e6441]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6443] [cursor=pointer]
+      - article [ref=e6444]:
+        - 'generic "Обложка: E2E Auto Signup 1780003954799" [ref=e6447]':
+          - generic [ref=e6448]: EА
+        - generic [ref=e6449]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6450]:
+            - img [ref=e6451]
+          - generic [ref=e6453]: Новая
+        - heading "E2E Auto Signup 1780003954799" [level=2] [ref=e6456]
+        - paragraph [ref=e6457]: E2E Автор
+        - generic [ref=e6459]:
+          - paragraph [ref=e6460]: Почему предлагаю прочитать
+          - paragraph [ref=e6461]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6463] [cursor=pointer]
+      - article [ref=e6464]:
+        - 'generic "Обложка: E2E Auto Signup 1779998807256" [ref=e6467]':
+          - generic [ref=e6468]: EА
+        - generic [ref=e6469]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6470]:
+            - img [ref=e6471]
+          - generic [ref=e6473]: Новая
+        - heading "E2E Auto Signup 1779998807256" [level=2] [ref=e6476]
+        - paragraph [ref=e6477]: E2E Автор
+        - generic [ref=e6479]:
+          - paragraph [ref=e6480]: Почему предлагаю прочитать
+          - paragraph [ref=e6481]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6483] [cursor=pointer]
+      - article [ref=e6484]:
+        - 'generic "Обложка: E2E Auto Signup 1779998350682" [ref=e6487]':
+          - generic [ref=e6488]: EА
+        - generic [ref=e6489]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6490]:
+            - img [ref=e6491]
+          - generic [ref=e6493]: Новая
+        - heading "E2E Auto Signup 1779998350682" [level=2] [ref=e6496]
+        - paragraph [ref=e6497]: E2E Автор
+        - generic [ref=e6499]:
+          - paragraph [ref=e6500]: Почему предлагаю прочитать
+          - paragraph [ref=e6501]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6503] [cursor=pointer]
+      - article [ref=e6504]:
+        - 'generic "Обложка: E2E Auto Signup 1779997661584" [ref=e6507]':
+          - generic [ref=e6508]: EА
+        - generic [ref=e6509]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6510]:
+            - img [ref=e6511]
+          - generic [ref=e6513]: Новая
+        - heading "E2E Auto Signup 1779997661584" [level=2] [ref=e6516]
+        - paragraph [ref=e6517]: E2E Автор
+        - generic [ref=e6519]:
+          - paragraph [ref=e6520]: Почему предлагаю прочитать
+          - paragraph [ref=e6521]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6523] [cursor=pointer]
+      - article [ref=e6524]:
+        - 'generic "Обложка: E2E Auto Signup 1779997569167" [ref=e6527]':
+          - generic [ref=e6528]: EА
+        - generic [ref=e6529]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6530]:
+            - img [ref=e6531]
+          - generic [ref=e6533]: Новая
+        - heading "E2E Auto Signup 1779997569167" [level=2] [ref=e6536]
+        - paragraph [ref=e6537]: E2E Автор
+        - generic [ref=e6539]:
+          - paragraph [ref=e6540]: Почему предлагаю прочитать
+          - paragraph [ref=e6541]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6543] [cursor=pointer]
+      - article [ref=e6544]:
+        - 'generic "Обложка: E2E Auto Signup 1779996390658" [ref=e6547]':
+          - generic [ref=e6548]: EА
+        - generic [ref=e6549]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6550]:
+            - img [ref=e6551]
+          - generic [ref=e6553]: Новая
+        - heading "E2E Auto Signup 1779996390658" [level=2] [ref=e6556]
+        - paragraph [ref=e6557]: E2E Автор
+        - generic [ref=e6559]:
+          - paragraph [ref=e6560]: Почему предлагаю прочитать
+          - paragraph [ref=e6561]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6563] [cursor=pointer]
+      - article [ref=e6564]:
+        - 'generic "Обложка: E2E Auto Signup 1779996306714" [ref=e6567]':
+          - generic [ref=e6568]: EА
+        - generic [ref=e6569]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6570]:
+            - img [ref=e6571]
+          - generic [ref=e6573]: Новая
+        - heading "E2E Auto Signup 1779996306714" [level=2] [ref=e6576]
+        - paragraph [ref=e6577]: E2E Автор
+        - generic [ref=e6579]:
+          - paragraph [ref=e6580]: Почему предлагаю прочитать
+          - paragraph [ref=e6581]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6583] [cursor=pointer]
+      - article [ref=e6584]:
+        - 'generic "Обложка: E2E Auto Signup 1779995759889" [ref=e6587]':
+          - generic [ref=e6588]: EА
+        - generic [ref=e6589]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6590]:
+            - img [ref=e6591]
+          - generic [ref=e6593]: Новая
+        - heading "E2E Auto Signup 1779995759889" [level=2] [ref=e6596]
+        - paragraph [ref=e6597]: E2E Автор
+        - generic [ref=e6599]:
+          - paragraph [ref=e6600]: Почему предлагаю прочитать
+          - paragraph [ref=e6601]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6603] [cursor=pointer]
+      - article [ref=e6604]:
+        - 'generic "Обложка: E2E Auto Signup 1779993538685" [ref=e6607]':
+          - generic [ref=e6608]: EА
+        - generic [ref=e6609]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6610]:
+            - img [ref=e6611]
+          - generic [ref=e6613]: Новая
+        - heading "E2E Auto Signup 1779993538685" [level=2] [ref=e6616]
+        - paragraph [ref=e6617]: E2E Автор
+        - generic [ref=e6619]:
+          - paragraph [ref=e6620]: Почему предлагаю прочитать
+          - paragraph [ref=e6621]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6623] [cursor=pointer]
+      - article [ref=e6624]:
+        - 'generic "Обложка: E2E Auto Signup 1779993423456" [ref=e6627]':
+          - generic [ref=e6628]: EА
+        - generic [ref=e6629]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6630]:
+            - img [ref=e6631]
+          - generic [ref=e6633]: Новая
+        - heading "E2E Auto Signup 1779993423456" [level=2] [ref=e6636]
+        - paragraph [ref=e6637]: E2E Автор
+        - generic [ref=e6639]:
+          - paragraph [ref=e6640]: Почему предлагаю прочитать
+          - paragraph [ref=e6641]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6643] [cursor=pointer]
+      - article [ref=e6644]:
+        - 'generic "Обложка: E2E Auto Signup 1779992460023" [ref=e6647]':
+          - generic [ref=e6648]: EА
+        - generic [ref=e6649]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6650]:
+            - img [ref=e6651]
+          - generic [ref=e6653]: Новая
+        - heading "E2E Auto Signup 1779992460023" [level=2] [ref=e6656]
+        - paragraph [ref=e6657]: E2E Автор
+        - generic [ref=e6659]:
+          - paragraph [ref=e6660]: Почему предлагаю прочитать
+          - paragraph [ref=e6661]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6663] [cursor=pointer]
+      - article [ref=e6664]:
+        - 'generic "Обложка: E2E Auto Signup 1779990451810" [ref=e6667]':
+          - generic [ref=e6668]: EА
+        - generic [ref=e6669]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6670]:
+            - img [ref=e6671]
+          - generic [ref=e6673]: Новая
+        - heading "E2E Auto Signup 1779990451810" [level=2] [ref=e6676]
+        - paragraph [ref=e6677]: E2E Автор
+        - generic [ref=e6679]:
+          - paragraph [ref=e6680]: Почему предлагаю прочитать
+          - paragraph [ref=e6681]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6683] [cursor=pointer]
+      - article [ref=e6684]:
+        - 'generic "Обложка: E2E Auto Signup 1779990387022" [ref=e6687]':
+          - generic [ref=e6688]: EА
+        - generic [ref=e6689]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6690]:
+            - img [ref=e6691]
+          - generic [ref=e6693]: Новая
+        - heading "E2E Auto Signup 1779990387022" [level=2] [ref=e6696]
+        - paragraph [ref=e6697]: E2E Автор
+        - generic [ref=e6699]:
+          - paragraph [ref=e6700]: Почему предлагаю прочитать
+          - paragraph [ref=e6701]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6703] [cursor=pointer]
+      - article [ref=e6704]:
+        - 'generic "Обложка: E2E Auto Signup 1779990374800" [ref=e6707]':
+          - generic [ref=e6708]: EА
+        - generic [ref=e6709]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6710]:
+            - img [ref=e6711]
+          - generic [ref=e6713]: Новая
+        - heading "E2E Auto Signup 1779990374800" [level=2] [ref=e6716]
+        - paragraph [ref=e6717]: E2E Автор
+        - generic [ref=e6719]:
+          - paragraph [ref=e6720]: Почему предлагаю прочитать
+          - paragraph [ref=e6721]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6723] [cursor=pointer]
+      - article [ref=e6724]:
+        - 'generic "Обложка: E2E Auto Signup 1779990306491" [ref=e6727]':
+          - generic [ref=e6728]: EА
+        - generic [ref=e6729]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6730]:
+            - img [ref=e6731]
+          - generic [ref=e6733]: Новая
+        - heading "E2E Auto Signup 1779990306491" [level=2] [ref=e6736]
+        - paragraph [ref=e6737]: E2E Автор
+        - generic [ref=e6739]:
+          - paragraph [ref=e6740]: Почему предлагаю прочитать
+          - paragraph [ref=e6741]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6743] [cursor=pointer]
+      - article [ref=e6744]:
+        - 'generic "Обложка: E2E Auto Signup 1779989887244" [ref=e6747]':
+          - generic [ref=e6748]: EА
+        - generic [ref=e6749]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6750]:
+            - img [ref=e6751]
+          - generic [ref=e6753]: Новая
+        - heading "E2E Auto Signup 1779989887244" [level=2] [ref=e6756]
+        - paragraph [ref=e6757]: E2E Автор
+        - generic [ref=e6759]:
+          - paragraph [ref=e6760]: Почему предлагаю прочитать
+          - paragraph [ref=e6761]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6763] [cursor=pointer]
+      - article [ref=e6764]:
+        - 'generic "Обложка: E2E Auto Signup 1779989819895" [ref=e6767]':
+          - generic [ref=e6768]: EА
+        - generic [ref=e6769]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6770]:
+            - img [ref=e6771]
+          - generic [ref=e6773]: Новая
+        - heading "E2E Auto Signup 1779989819895" [level=2] [ref=e6776]
+        - paragraph [ref=e6777]: E2E Автор
+        - generic [ref=e6779]:
+          - paragraph [ref=e6780]: Почему предлагаю прочитать
+          - paragraph [ref=e6781]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6783] [cursor=pointer]
+      - article [ref=e6784]:
+        - 'generic "Обложка: E2E Auto Signup 1779970584847" [ref=e6787]':
+          - generic [ref=e6788]: EА
+        - generic [ref=e6789]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6790]:
+            - img [ref=e6791]
+          - generic [ref=e6793]: Новая
+        - heading "E2E Auto Signup 1779970584847" [level=2] [ref=e6796]
+        - paragraph [ref=e6797]: E2E Автор
+        - generic [ref=e6799]:
+          - paragraph [ref=e6800]: Почему предлагаю прочитать
+          - paragraph [ref=e6801]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6803] [cursor=pointer]
+      - article [ref=e6804]:
+        - 'generic "Обложка: E2E Auto Signup 1779970016346" [ref=e6807]':
+          - generic [ref=e6808]: EА
+        - generic [ref=e6809]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6810]:
+            - img [ref=e6811]
+          - generic [ref=e6813]: Новая
+        - heading "E2E Auto Signup 1779970016346" [level=2] [ref=e6816]
+        - paragraph [ref=e6817]: E2E Автор
+        - generic [ref=e6819]:
+          - paragraph [ref=e6820]: Почему предлагаю прочитать
+          - paragraph [ref=e6821]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6823] [cursor=pointer]
+      - article [ref=e6824]:
+        - 'generic "Обложка: E2E Auto Signup 1779969471814" [ref=e6827]':
+          - generic [ref=e6828]: EА
+        - generic [ref=e6829]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6830]:
+            - img [ref=e6831]
+          - generic [ref=e6833]: Новая
+        - heading "E2E Auto Signup 1779969471814" [level=2] [ref=e6836]
+        - paragraph [ref=e6837]: E2E Автор
+        - generic [ref=e6839]:
+          - paragraph [ref=e6840]: Почему предлагаю прочитать
+          - paragraph [ref=e6841]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6843] [cursor=pointer]
+      - article [ref=e6844]:
+        - 'generic "Обложка: E2E Auto Signup 1779969037047" [ref=e6847]':
+          - generic [ref=e6848]: EА
+        - generic [ref=e6849]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6850]:
+            - img [ref=e6851]
+          - generic [ref=e6853]: Новая
+        - heading "E2E Auto Signup 1779969037047" [level=2] [ref=e6856]
+        - paragraph [ref=e6857]: E2E Автор
+        - generic [ref=e6859]:
+          - paragraph [ref=e6860]: Почему предлагаю прочитать
+          - paragraph [ref=e6861]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6863] [cursor=pointer]
+      - article [ref=e6864]:
+        - 'generic "Обложка: E2E Auto Signup 1779968990922" [ref=e6867]':
+          - generic [ref=e6868]: EА
+        - generic [ref=e6869]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6870]:
+            - img [ref=e6871]
+          - generic [ref=e6873]: Новая
+        - heading "E2E Auto Signup 1779968990922" [level=2] [ref=e6876]
+        - paragraph [ref=e6877]: E2E Автор
+        - generic [ref=e6879]:
+          - paragraph [ref=e6880]: Почему предлагаю прочитать
+          - paragraph [ref=e6881]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6883] [cursor=pointer]
+      - article [ref=e6884]:
+        - 'generic "Обложка: E2E Auto Signup 1779968100835" [ref=e6887]':
+          - generic [ref=e6888]: EА
+        - generic [ref=e6889]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6890]:
+            - img [ref=e6891]
+          - generic [ref=e6893]: Новая
+        - heading "E2E Auto Signup 1779968100835" [level=2] [ref=e6896]
+        - paragraph [ref=e6897]: E2E Автор
+        - generic [ref=e6899]:
+          - paragraph [ref=e6900]: Почему предлагаю прочитать
+          - paragraph [ref=e6901]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6903] [cursor=pointer]
+      - article [ref=e6904]:
+        - 'generic "Обложка: E2E Auto Signup 1779967846403" [ref=e6907]':
+          - generic [ref=e6908]: EА
+        - generic [ref=e6909]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6910]:
+            - img [ref=e6911]
+          - generic [ref=e6913]: Новая
+        - heading "E2E Auto Signup 1779967846403" [level=2] [ref=e6916]
+        - paragraph [ref=e6917]: E2E Автор
+        - generic [ref=e6919]:
+          - paragraph [ref=e6920]: Почему предлагаю прочитать
+          - paragraph [ref=e6921]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6923] [cursor=pointer]
+      - article [ref=e6924]:
+        - 'generic "Обложка: E2E Auto Signup 1779967253345" [ref=e6927]':
+          - generic [ref=e6928]: EА
+        - generic [ref=e6929]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6930]:
+            - img [ref=e6931]
+          - generic [ref=e6933]: Новая
+        - heading "E2E Auto Signup 1779967253345" [level=2] [ref=e6936]
+        - paragraph [ref=e6937]: E2E Автор
+        - generic [ref=e6939]:
+          - paragraph [ref=e6940]: Почему предлагаю прочитать
+          - paragraph [ref=e6941]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6943] [cursor=pointer]
+      - article [ref=e6944]:
+        - 'generic "Обложка: E2E Auto Signup 1779966815175" [ref=e6947]':
+          - generic [ref=e6948]: EА
+        - generic [ref=e6949]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6950]:
+            - img [ref=e6951]
+          - generic [ref=e6953]: Новая
+        - heading "E2E Auto Signup 1779966815175" [level=2] [ref=e6956]
+        - paragraph [ref=e6957]: E2E Автор
+        - generic [ref=e6959]:
+          - paragraph [ref=e6960]: Почему предлагаю прочитать
+          - paragraph [ref=e6961]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6963] [cursor=pointer]
+      - article [ref=e6964]:
+        - 'generic "Обложка: E2E Auto Signup 1779965173747" [ref=e6967]':
+          - generic [ref=e6968]: EА
+        - generic [ref=e6969]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6970]:
+            - img [ref=e6971]
+          - generic [ref=e6973]: Новая
+        - heading "E2E Auto Signup 1779965173747" [level=2] [ref=e6976]
+        - paragraph [ref=e6977]: E2E Автор
+        - generic [ref=e6979]:
+          - paragraph [ref=e6980]: Почему предлагаю прочитать
+          - paragraph [ref=e6981]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e6983] [cursor=pointer]
+      - article [ref=e6984]:
+        - 'generic "Обложка: E2E Auto Signup 1779964735382" [ref=e6987]':
+          - generic [ref=e6988]: EА
+        - generic [ref=e6989]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e6990]:
+            - img [ref=e6991]
+          - generic [ref=e6993]: Новая
+        - heading "E2E Auto Signup 1779964735382" [level=2] [ref=e6996]
+        - paragraph [ref=e6997]: E2E Автор
+        - generic [ref=e6999]:
+          - paragraph [ref=e7000]: Почему предлагаю прочитать
+          - paragraph [ref=e7001]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7003] [cursor=pointer]
+      - article [ref=e7004]:
+        - 'generic "Обложка: E2E Auto Signup 1779964199094" [ref=e7007]':
+          - generic [ref=e7008]: EА
+        - generic [ref=e7009]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e7010]:
+            - img [ref=e7011]
+          - generic [ref=e7013]: Новая
+        - heading "E2E Auto Signup 1779964199094" [level=2] [ref=e7016]
+        - paragraph [ref=e7017]: E2E Автор
+        - generic [ref=e7019]:
+          - paragraph [ref=e7020]: Почему предлагаю прочитать
+          - paragraph [ref=e7021]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7023] [cursor=pointer]
+      - article [ref=e7024]:
+        - 'generic "Обложка: E2E Auto Signup 1779964107106" [ref=e7027]':
+          - generic [ref=e7028]: EА
+        - generic [ref=e7029]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e7030]:
+            - img [ref=e7031]
+          - generic [ref=e7033]: Новая
+        - heading "E2E Auto Signup 1779964107106" [level=2] [ref=e7036]
+        - paragraph [ref=e7037]: E2E Автор
+        - generic [ref=e7039]:
+          - paragraph [ref=e7040]: Почему предлагаю прочитать
+          - paragraph [ref=e7041]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7043] [cursor=pointer]
+      - article [ref=e7044]:
+        - 'generic "Обложка: E2E Auto Signup 1779964049064" [ref=e7047]':
+          - generic [ref=e7048]: EА
+        - generic [ref=e7049]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e7050]:
+            - img [ref=e7051]
+          - generic [ref=e7053]: Новая
+        - heading "E2E Auto Signup 1779964049064" [level=2] [ref=e7056]
+        - paragraph [ref=e7057]: E2E Автор
+        - generic [ref=e7059]:
+          - paragraph [ref=e7060]: Почему предлагаю прочитать
+          - paragraph [ref=e7061]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7063] [cursor=pointer]
+      - article [ref=e7064]:
+        - 'generic "Обложка: E2E Auto Signup 1779963660414" [ref=e7067]':
+          - generic [ref=e7068]: EА
+        - generic [ref=e7069]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e7070]:
+            - img [ref=e7071]
+          - generic [ref=e7073]: Новая
+        - heading "E2E Auto Signup 1779963660414" [level=2] [ref=e7076]
+        - paragraph [ref=e7077]: E2E Автор
+        - generic [ref=e7079]:
+          - paragraph [ref=e7080]: Почему предлагаю прочитать
+          - paragraph [ref=e7081]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7083] [cursor=pointer]
+      - article [ref=e7084]:
+        - 'generic "Обложка: E2E Auto Signup 1779963481910" [ref=e7087]':
+          - generic [ref=e7088]: EА
+        - generic [ref=e7089]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e7090]:
+            - img [ref=e7091]
+          - generic [ref=e7093]: Новая
+        - heading "E2E Auto Signup 1779963481910" [level=2] [ref=e7096]
+        - paragraph [ref=e7097]: E2E Автор
+        - generic [ref=e7099]:
+          - paragraph [ref=e7100]: Почему предлагаю прочитать
+          - paragraph [ref=e7101]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7103] [cursor=pointer]
+      - article [ref=e7104]:
+        - 'generic "Обложка: E2E Auto Signup 1779948174499" [ref=e7107]':
+          - generic [ref=e7108]: EА
+        - generic [ref=e7109]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e7110]:
+            - img [ref=e7111]
+          - generic [ref=e7113]: Новая
+        - heading "E2E Auto Signup 1779948174499" [level=2] [ref=e7116]
+        - paragraph [ref=e7117]: E2E Автор
+        - generic [ref=e7119]:
+          - paragraph [ref=e7120]: Почему предлагаю прочитать
+          - paragraph [ref=e7121]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7123] [cursor=pointer]
+      - article [ref=e7124]:
+        - 'generic "Обложка: E2E Auto Signup 1779947795463" [ref=e7127]':
+          - generic [ref=e7128]: EА
+        - generic [ref=e7129]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e7130]:
+            - img [ref=e7131]
+          - generic [ref=e7133]: Новая
+        - heading "E2E Auto Signup 1779947795463" [level=2] [ref=e7136]
+        - paragraph [ref=e7137]: E2E Автор
+        - generic [ref=e7139]:
+          - paragraph [ref=e7140]: Почему предлагаю прочитать
+          - paragraph [ref=e7141]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7144] [cursor=pointer]
+      - article [ref=e7145]:
+        - 'generic "Обложка: E2E Auto Signup 1779947244856" [ref=e7148]':
+          - generic [ref=e7149]: EА
+        - generic [ref=e7150]:
+          - button "Эта книга предложена участни:цей клуба" [ref=e7151]:
+            - img [ref=e7152]
+          - generic [ref=e7154]: Новая
+        - heading "E2E Auto Signup 1779947244856" [level=2] [ref=e7157]
+        - paragraph [ref=e7158]: E2E Автор
+        - generic [ref=e7160]:
+          - paragraph [ref=e7161]: Почему предлагаю прочитать
+          - paragraph [ref=e7162]: Проверяем автозапись автора заявки после одобрения
+        - button "Хочу читать" [ref=e7165] [cursor=pointer]
+      - article [ref=e7166]:
+        - generic [ref=e7167]:
+          - 'img "Обложка: Моя любимая страна" [ref=e7169]'
+          - generic [ref=e7170]: Сейчас читаем
+        - generic [ref=e7171]:
+          - generic [ref=e7172]: Путинизм
+          - generic [ref=e7174]:
+            - img [ref=e7175]
+            - text: "3"
+        - generic [ref=e7179]: Сейчас читаем
+        - generic [ref=e7180]:
+          - heading "Моя любимая страна" [level=2] [ref=e7181]
+          - generic [ref=e7182]: "2023"
+        - paragraph [ref=e7183]: Елена Костюченко
+        - generic [ref=e7184]:
+          - generic [ref=e7185]: 229 стр.
+          - link "текст" [ref=e7186] [cursor=pointer]:
+            - /url: https://magaz.global/product/elena-kostyuchenko-moya-lyubimaya-strana
+        - generic [ref=e7188]:
+          - paragraph [ref=e7189]: Почему предлагаю прочитать
+          - paragraph [ref=e7190]: Потому что важно для понимания России
+        - button "Хочу читать" [ref=e7192] [cursor=pointer]
+      - article [ref=e7193]:
+        - generic [ref=e7194]:
+          - 'img "Обложка: Патриот" [ref=e7196]'
+          - generic [ref=e7197]: Сейчас читаем
+        - generic [ref=e7198]:
+          - generic [ref=e7199]: Путинизм
+          - generic [ref=e7201]:
+            - img [ref=e7202]
+            - text: "5"
+        - generic [ref=e7206]: Сейчас читаем
+        - generic [ref=e7207]:
+          - heading "Патриот" [level=2] [ref=e7208]
+          - generic [ref=e7209]: "2024"
+        - paragraph [ref=e7210]: Алексей Навальный
+        - generic [ref=e7211]:
+          - generic [ref=e7212]: 398 стр.
+          - link "текст" [ref=e7213] [cursor=pointer]:
+            - /url: https://www.onebookpublishing.org/products/patriot
+        - generic [ref=e7214]:
+          - paragraph [ref=e7215] [cursor=pointer]: Мемуары российского политика и оппозиционного лидера Алексея Навального, которые он начал писать в 2020 году после отравления «Новичком» и продолжил работу над ними в заключении
+          - button "Читать далее" [ref=e7216] [cursor=pointer]
+        - button "Хочу читать" [ref=e7219] [cursor=pointer]
+      - article [ref=e7220]:
+        - 'img "Обложка: Почему одни страны богатые, а другие бедные: происхождение власти, процветания и нищеты" [ref=e7223]'
+        - button "Эта книга предложена участни:цей клуба" [ref=e7225]:
+          - img [ref=e7226]
+        - generic [ref=e7228]:
+          - generic [ref=e7229]: Государство
+          - generic [ref=e7231]:
+            - img [ref=e7232]
+            - text: "1"
+        - generic [ref=e7236]:
+          - 'heading "Почему одни страны богатые, а другие бедные: происхождение власти, процветания и нищеты" [level=2] [ref=e7237]'
+          - generic [ref=e7238]: "2012"
+        - paragraph [ref=e7239]: Daron Acemoglu, James A. Robinson
+        - generic [ref=e7240]:
+          - generic [ref=e7241]: 510 стр.
+          - link "текст" [ref=e7242] [cursor=pointer]:
+            - /url: https://webveblen.wordpress.com/wp-content/uploads/2018/06/acemoglu2.pdf
+        - generic [ref=e7243]:
+          - paragraph [ref=e7244] [cursor=pointer]: "Авторы предлагают объяснение мирового неравенства, которое выходит за рамки привычных факторов вроде географии или культуры, и показывают, что решающую роль играют политические и экономические институты — правила, определяющие, кто обладает властью и как распределяются ресурсы. Ключевая идея состоит в том, что богатые страны формируют инклюзивные институты, позволяющие широким слоям населения участвовать в экономике и получать выгоду от своей деятельности, тогда как бедные страны остаются в ловушке экстрактивных институтов, где узкая элита контролирует власть и ограничивает развитие. При этом менее очевидный тезис заключается в том, что такая ситуация часто поддерживается осознанно: правящие группы могут препятствовать реформам и экономическому росту, если эти изменения угрожают их позиции, то есть отсталость может быть не случайной, а логичным следствием структуры власти."
+          - button "Читать далее" [ref=e7245] [cursor=pointer]
+        - button "Хочу читать" [ref=e7247] [cursor=pointer]
+      - article [ref=e7248]:
+        - 'img "Обложка: Диктаторы обмана. Новое лицо тирании в XXI веке" [ref=e7251]'
+        - button "Эта книга предложена участни:цей клуба" [ref=e7253]:
+          - img [ref=e7254]
+        - generic [ref=e7256]:
+          - generic [ref=e7257]: Путинизм
+          - generic [ref=e7259]:
+            - img [ref=e7260]
+            - text: "1"
+        - generic [ref=e7264]:
+          - heading "Диктаторы обмана. Новое лицо тирании в XXI веке" [level=2] [ref=e7265]
+          - generic [ref=e7266]: "2022"
+        - paragraph [ref=e7267]: Сергей Гуриев, Daniel Treisman
+        - generic [ref=e7268]:
+          - generic [ref=e7269]: 500 стр.
+          - link "текст" [ref=e7270] [cursor=pointer]:
+            - /url: https://babook.org/drupal/sites/default/files/2023-07/Dictators1.pdf
+        - generic [ref=e7271]:
+          - paragraph [ref=e7272] [cursor=pointer]: "Авторы объясняют, как в XXI веке изменились авторитарные режимы: если раньше диктаторы удерживали власть через страх, насилие и открытые репрессии, то сегодня всё чаще появляются так называемые «диктаторы обмана», которые действуют иначе — через манипуляцию информацией, пропаганду и имитацию демократических институтов. Авторы показывают, что современные автократы стараются выглядеть законными и популярными, допускают ограниченную оппозицию и выборы, но при этом контролируют медиа и формируют нужную картину реальности, что позволяет им удерживать власть без массового насилия и даже с поддержкой части общества. Такие режимы оказываются не слабее, а часто устойчивее старых диктатур, поскольку люди подчиняются им не из страха, а потому что верят в созданную ими версию реальности и не воспринимают систему как откровенно репрессивную."
+          - button "Читать далее" [ref=e7273] [cursor=pointer]
+        - button "Хочу читать" [ref=e7276] [cursor=pointer]
+      - article [ref=e7277]:
+        - 'img "Обложка: Contentious Politics" [ref=e7280]'
+        - button "Эта книга предложена участни:цей клуба" [ref=e7282]:
+          - img [ref=e7283]
+        - generic [ref=e7285]:
+          - generic [ref=e7286]: Государство
+          - generic [ref=e7288]:
+            - img [ref=e7289]
+            - text: "1"
+        - generic [ref=e7293]:
+          - heading "Contentious Politics" [level=2] [ref=e7294]
+          - generic [ref=e7295]: "2015"
+        - paragraph [ref=e7296]: Charles Tilly, Sidney Tarrow
+        - generic [ref=e7297]:
+          - generic [ref=e7298]: 288 стр.
+          - link "текст" [ref=e7299] [cursor=pointer]:
+            - /url: https://books.apple.com/us/book/contentious-politics/id1024488233
+        - generic [ref=e7300]:
+          - paragraph [ref=e7301] [cursor=pointer]: Авторы предлагают рассматривать протесты, социальные движения и революции как единый процесс, в котором группы предъявляют требования друг другу и государству, а политика развивается через взаимные действия и реакции. Книга показывает, что за внешне разными событиями стоят сходные механизмы — мобилизация участников, ответ государства, эскалация или затухание конфликта. Эта динамика во многом определяет, во что в итоге выливается политическое противостояние. Работа стала одной из ключевых в изучении политических конфликтов и задала современный подход, сместив фокус с отдельных причин на механизмы их развития — как такие процессы возникают, разворачиваются и к чему приводят.
+          - button "Читать далее" [ref=e7302] [cursor=pointer]
+        - button "Хочу читать" [ref=e7305] [cursor=pointer]
+      - article [ref=e7306]:
+        - 'img "Обложка: Возвращение государства. Россия в нулевые (2000-2012)" [ref=e7309]'
+        - button "Эта книга предложена участни:цей клуба" [ref=e7311]:
+          - img [ref=e7312]
+        - generic [ref=e7314]:
+          - generic [ref=e7315]: Путинизм
+          - generic [ref=e7317]:
+            - img [ref=e7318]
+            - text: "2"
+        - generic [ref=e7322]:
+          - heading "Возвращение государства. Россия в нулевые (2000-2012)" [level=2] [ref=e7323]
+          - generic [ref=e7324]: "2023"
+        - paragraph [ref=e7325]: Екатерина Шульман
+        - generic [ref=e7326]:
+          - generic [ref=e7327]: 208 стр.
+          - link "текст" [ref=e7328] [cursor=pointer]:
+            - /url: https://flibusta.su/book/168011-vozvraschenie-gosudarstva-rossiya-v-nulevyie-2000-2012/
+        - generic [ref=e7329]:
+          - paragraph [ref=e7330] [cursor=pointer]: "«Возвращение государства» Екатерины Шульман — это исследование политической истории России в период 2000–2012 годов. Книга анализирует не столько события и фигуры, сколько изменение институтов: как перестраивались государственный аппарат, партийная система, суды, региональная политика, медиа и отношения между государством и обществом. Это попытка показать, как постепенно формируется и закрепляется политический режим и почему он начинает воспроизводить сам себя. Аудио: 6 часов"
+          - button "Читать далее" [ref=e7331] [cursor=pointer]
+        - button "Хочу читать" [ref=e7334] [cursor=pointer]
+      - article [ref=e7335]:
+        - 'img "Обложка: Оружие слабых. Повседневные формы крестьянского сопротивления" [ref=e7338]'
+        - button "Эта книга предложена участни:цей клуба" [ref=e7340]:
+          - img [ref=e7341]
+        - generic [ref=e7343]:
+          - generic [ref=e7344]: Народные движения
+          - generic [ref=e7346]:
+            - img [ref=e7347]
+            - text: "1"
+        - generic [ref=e7351]:
+          - heading "Оружие слабых. Повседневные формы крестьянского сопротивления" [level=2] [ref=e7352]
+          - generic [ref=e7353]: "1985"
+        - paragraph [ref=e7354]: James Scott
+        - generic [ref=e7355]:
+          - generic [ref=e7356]: 390 стр.
+          - link "текст" [ref=e7357] [cursor=pointer]:
+            - /url: https://flibusta.su/book/376190-oruzie-slabyh-povsednevnye-formy-krestanskogo-soprotivlenia/
+        - generic [ref=e7358]:
+          - paragraph [ref=e7359] [cursor=pointer]: "«Оружие слабых» Джеймса Скотта — исследование повседневных форм сопротивления среди сельских жителей в Малайзии. Книга основана на полевой работе автора в конце 1970‑х годов в деревне Седака. В ходе экономических изменений конца 1960‑х – 1970‑х годов (включая механизацию и внедрение новых аграрных технологий) усилилось неравенство в деревне: более обеспеченные хозяйства выигрывали, а бедные теряли доступ к земле и доходам. Вместо открытых протестов и восстаний Скотт показывает, как социально уязвимые группы используют скрытые и низко рискованные стратегии — саботаж, затягивание работы, притворное подчинение, мелкое присвоение ресурсов — чтобы противостоять неравенству и власти. Эта книга расширила понятие сопротивления, и этот подход оказался применимым к рабочим, студентам, мигрантам и другим социальным группам — поэтому работа Скотта остаётся фундаментальной для политологии, социологии и антропологии. Аудио: 17 часов"
+          - button "Читать далее" [ref=e7360] [cursor=pointer]
+        - button "Хочу читать" [ref=e7362] [cursor=pointer]
+      - article [ref=e7363]:
+        - 'img "Обложка: Работа: Капитализм. Экономика. Сопротивление." [ref=e7366]'
+        - button "Эта книга предложена участни:цей клуба" [ref=e7368]:
+          - img [ref=e7369]
+        - generic [ref=e7371]:
+          - generic [ref=e7372]: Капитализм
+          - generic [ref=e7374]:
+            - img [ref=e7375]
+            - text: "3"
+        - generic [ref=e7379]:
+          - 'heading "Работа: Капитализм. Экономика. Сопротивление." [level=2] [ref=e7380]'
+          - generic [ref=e7381]: "2021"
+        - paragraph [ref=e7382]: CrimethInc
+        - generic [ref=e7383]:
+          - generic [ref=e7384]: 340 стр.
+          - link "текст" [ref=e7385] [cursor=pointer]:
+            - /url: https://www.rtpbooks.info/product/rabota-crimethinc/
+        - generic [ref=e7386]:
+          - paragraph [ref=e7387] [cursor=pointer]: Почему во времена значительного технического прогресса нам приходится работать больше, чем когда-либо прежде? Почему, чем больше мы работаем, тем беднее становимся по сравнению с начальниками? Почему во времена кризисов люди так яро защищают свои рабочие места, если никто не любит работать? Сможет ли капитализм пережить ещё одно столетие кризисов? В книге «Работа» рассматриваются эти и многие другие вопросы. Чтобы ответить на них, нам пришлось пересмотреть наш прежний взгляд на трудовую деятельность и выработать более тонкое понимание экономики. Мы провели месяцы, изучая непонятную историю и сравнивая опыт эксплуатации в повседневной жизни, постепенно создавая великую единую теорию современного капитализма.
+          - button "Читать далее" [ref=e7388] [cursor=pointer]
+        - button "Хочу читать" [ref=e7391] [cursor=pointer]
+      - article [ref=e7392]:
+        - 'img "Обложка: Консенсус: Принятие решений в свободном обществе" [ref=e7395]'
+        - button "Эта книга предложена участни:цей клуба" [ref=e7397]:
+          - img [ref=e7398]
+        - generic [ref=e7400]:
+          - generic [ref=e7401]: Демократия
+          - generic [ref=e7403]:
+            - img [ref=e7404]
+            - text: "2"
+        - 'heading "Консенсус: Принятие решений в свободном обществе" [level=2] [ref=e7409]'
+        - paragraph [ref=e7410]: Peter Gelderloos
+        - generic [ref=e7411]:
+          - generic [ref=e7412]: 106 стр.
+          - link "текст" [ref=e7413] [cursor=pointer]:
+            - /url: https://we.riseup.net/assets/64520/consensus.pdf
+        - generic [ref=e7414]:
+          - paragraph [ref=e7415] [cursor=pointer]: Это быстрое и лёгкое руководство по принятию коллективных решений описывает процесс прихода к консенсусу логично, шаг за шагом. Ясная форма позволяет этому пособию быть полезным не только в качестве инструкции для начинающих, но и как справочник для тех, кто уже знаком с принятием решений методом консенсуса. Будучи предназначенным в первую очередь для низовых политических и экологических групп, это руководство может быть полезно всякому, кто предпочитает сотрудничество, а не конфликт.
+          - button "Читать далее" [ref=e7416] [cursor=pointer]
+        - button "Хочу читать" [ref=e7419] [cursor=pointer]
+      - article [ref=e7420]:
+        - 'img "Обложка: Авторитарная Россия" [ref=e7423]'
+        - generic [ref=e7424]:
+          - generic [ref=e7425]: Путинизм
+          - generic [ref=e7427]:
+            - img [ref=e7428]
+            - text: "3"
+        - generic [ref=e7432]:
+          - heading "Авторитарная Россия" [level=2] [ref=e7433]
+          - generic [ref=e7434]: "2021"
+        - paragraph [ref=e7435]: Владимир Гельман
+        - generic [ref=e7436]:
+          - generic [ref=e7437]: 337 стр.
+          - link "текст" [ref=e7438] [cursor=pointer]:
+            - /url: http://kyiv-heritage.com/sites/default/files/%D0%93%D0%95%D0%9B%D0%AC%D0%9C%D0%90%D0%9D%20-%20%D0%90%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D0%A0%D0%BE%D1%81%202021%20336%D1%81.pdf
+        - generic [ref=e7439]:
+          - paragraph [ref=e7440] [cursor=pointer]: "В августе 1991 года казалось, что демократия вот-вот наступит. Однако спустя десятилетия стало ясно: страна лишь отдалилась от свободы. Владимир Гельман объясняет, как это произошло. Без детерминизма и демонизации автор пишет о важных вехах политической истории страны: правлении Ельцина, формировании иерархии власти в 2000-х, возрождении оппозиции и застое 2010-х. Кроме того, Владимир Гельман дает определения ключевым терминам и концепциям и сравнивает российский опыт с другими странами. А главное — автор дает развернутый ответ на вопрос «Что ждет Россию в будущем?» Станет ли автократический режим еще более жестким и репрессивным? Или нас ждет «ползучая демократизация»?"
+          - button "Читать далее" [ref=e7441] [cursor=pointer]
+        - button "Хочу читать" [ref=e7444] [cursor=pointer]
+      - article [ref=e7445]:
+        - 'img "Обложка: Жизнь и времена либеральной" [ref=e7448]'
+        - generic [ref=e7449]:
+          - generic [ref=e7450]: Демократия
+          - generic [ref=e7452]:
+            - img [ref=e7453]
+            - text: "1"
+        - generic [ref=e7457]:
+          - heading "Жизнь и времена либеральной" [level=2] [ref=e7458]
+          - generic [ref=e7459]: "1977"
+        - paragraph [ref=e7460]: C. B. Macpherson
+        - generic [ref=e7461]:
+          - generic [ref=e7462]: 173 стр.
+          - link "текст" [ref=e7463] [cursor=pointer]:
+            - /url: https://www.klex.ru/zu1
+        - generic [ref=e7464]:
+          - paragraph [ref=e7465] [cursor=pointer]: Демократию ошибочно смешивать не только с выборами, но и с либерализмом. Макферсон даёт развёрнутый историко-теоретический анализ непростых отношений демократии и либерализма, которые привели к их несчастному браку во второй половине 20 века.
+          - button "Читать далее" [ref=e7466] [cursor=pointer]
+        - button "Хочу читать" [ref=e7469] [cursor=pointer]
+      - article [ref=e7470]:
+        - 'img "Обложка: Принципы представительного правления" [ref=e7473]'
+        - generic [ref=e7474]:
+          - generic [ref=e7475]: Демократия
+          - generic [ref=e7477]:
+            - img [ref=e7478]
+            - text: "2"
+        - generic [ref=e7482]:
+          - heading "Принципы представительного правления" [level=2] [ref=e7483]
+          - generic [ref=e7484]: "1997"
+        - paragraph [ref=e7485]: Bernard Manin
+        - generic [ref=e7486]:
+          - generic [ref=e7487]: 343 стр.
+          - link "текст" [ref=e7488] [cursor=pointer]:
+            - /url: https://eupress.ru/books/index/item/id/8
+        - generic [ref=e7489]:
+          - paragraph [ref=e7490] [cursor=pointer]: "Манен критикует сложившуюся систему власти в современных демократиях, которая сложилась в результате принятия выборности власти как фундаментального принципа ее функционирования, что привело к формированию аристократической формы представительной системы. Принцип выборности заменил собой более эгалитарный – жребий, использовавшийся в классических республиках. Современная демократия как успешная политическая система, таким образом, стала возможна не столько благодаря этому принципу, сколько из-за действия других компонентов системы. От А. Замятина: «С этой книги следует начать всем, кто до сих пор считает, что сущностью демократии являются выборы и представительство»."
+          - button "Читать далее" [ref=e7491] [cursor=pointer]
+          - paragraph [ref=e7492]:
+            - text: "Ещё рекомендации:"
+            - link "Рекомендация Г. Юдина" [ref=e7493] [cursor=pointer]:
+              - /url: https://openuni.io/course/8-course-7-1/lesson/1/material/752/
+        - button "Хочу читать" [ref=e7495] [cursor=pointer]
+      - article [ref=e7496]:
+        - 'img "Обложка: Народная история США" [ref=e7499]'
+        - generic [ref=e7500]:
+          - generic [ref=e7501]: Народные движения
+          - generic [ref=e7503]:
+            - img [ref=e7504]
+            - text: "1"
+        - generic [ref=e7508]:
+          - heading "Народная история США" [level=2] [ref=e7509]
+          - generic [ref=e7510]: "1980"
+        - paragraph [ref=e7511]: Howard Zinn
+        - generic [ref=e7512]:
+          - generic [ref=e7513]: 880 стр.
+          - link "текст" [ref=e7514] [cursor=pointer]:
+            - /url: https://fb2.top/narodnaya-istoriya-ssha-s-1492-goda-do-nashih-dney-330349
+        - paragraph [ref=e7516]: История американского рабочего и профсоюзного движения
+        - button "Хочу читать" [ref=e7519] [cursor=pointer]
+      - article [ref=e7520]:
+        - 'img "Обложка: Великая трансформация" [ref=e7523]'
+        - generic [ref=e7524]:
+          - generic [ref=e7525]: Государство
+          - generic [ref=e7527]:
+            - img [ref=e7528]
+            - text: "1"
+        - generic [ref=e7532]:
+          - heading "Великая трансформация" [level=2] [ref=e7533]
+          - generic [ref=e7534]: "1944"
+        - paragraph [ref=e7535]: Karl Polanyi
+        - generic [ref=e7536]:
+          - generic [ref=e7537]: 312 стр.
+          - link "текст" [ref=e7538] [cursor=pointer]:
+            - /url: http://rustem-nureev.ru/wp-content/uploads/2011/01/277.pdf
+        - generic [ref=e7539]:
+          - paragraph [ref=e7540] [cursor=pointer]: Исследование посвящено политическим и социальным процессам эпохи становления и развития капитализма. Поланьи утверждает, что рыночную экономику и национальное государство следует рассматривать не по отдельности, а как единое явление — общество рынка, или рыночное общество. Его возникновение разрушило традиционный социальный порядок — на протяжении большей части истории человечества экономическая деятельность не отделялась от социальных отношений, автор подчёркивал грандиозность перемен. Новый институциональный уклад породил контртенденции, которые привели к катаклизмам XX века
+          - button "Читать далее" [ref=e7541] [cursor=pointer]
+          - paragraph [ref=e7542]:
+            - text: "Ещё рекомендации:"
+            - link "Отзыв Г. Юдина" [ref=e7543] [cursor=pointer]:
+              - /url: https://www.youtube.com/watch?v=D0pMpy1-Pjw
+        - button "Хочу читать" [ref=e7546] [cursor=pointer]
+      - article [ref=e7547]:
+        - 'img "Обложка: Делать мнение: новая политическая игра" [ref=e7550]'
+        - generic [ref=e7552]: Демократия
+        - generic [ref=e7554]:
+          - 'heading "Делать мнение: новая политическая игра" [level=2] [ref=e7555]'
+          - generic [ref=e7556]: "1990"
+        - paragraph [ref=e7557]: Patrick Champagne
+        - generic [ref=e7558]:
+          - generic [ref=e7559]: 317 стр.
+          - link "текст" [ref=e7560] [cursor=pointer]:
+            - /url: https://scepsis.net/library/id_1093.html
+        - generic [ref=e7561]:
+          - paragraph [ref=e7562] [cursor=pointer]: Специалисты по опросам общественного мнения и телевидение — это не просто два новых игрока в политической игре. Они способствуют созданию системы «политика-медиа-опрос», в которой играют ведущую роль. Вездесущие специалисты по опросам общественного мнения официально претендуют на монополию на научное знание «народной воли» и неофициально предоставляют политическим партиям средства для манипулирования ею. Более того, освещение политики в СМИ, особенно уличных демонстраций, а также сопутствующие им опросы общественного мнения и барометры популярности, способствовали переосмыслению того, что мы сейчас понимаем под выражением «заниматься политикой».
+          - button "Читать далее" [ref=e7563] [cursor=pointer]
+        - button "Хочу читать" [ref=e7565] [cursor=pointer]
+      - article [ref=e7566]:
+        - 'img "Обложка: Долгий двадцатый век" [ref=e7569]'
+        - generic [ref=e7570]:
+          - generic [ref=e7571]: Капитализм
+          - generic [ref=e7573]:
+            - img [ref=e7574]
+            - text: "1"
+        - generic [ref=e7578]:
+          - heading "Долгий двадцатый век" [level=2] [ref=e7579]
+          - generic [ref=e7580]: "2006"
+        - paragraph [ref=e7581]: Giovanni Arrighi
+        - generic [ref=e7582]:
+          - generic [ref=e7583]: 727 стр.
+          - link "текст" [ref=e7584] [cursor=pointer]:
+            - /url: https://crystalbook.ru/wp-content/uploads/2021/05/%D0%90%D1%80%D1%80%D0%B8%D0%B3%D0%B8-%D0%94%D0%B6.-%D0%94%D0%BE%D0%BB%D0%B3%D0%B8%D0%B9-%D0%B4%D0%B2%D0%B0%D0%B4%D1%86%D0%B0%D1%82%D1%8B%D0%B9-%D0%B2%D0%B5%D0%BA.pdf
+        - generic [ref=e7585]:
+          - paragraph [ref=e7586] [cursor=pointer]: Описывает капитализм как череду сменяющих друг друга гегемоний от Генуи и Голландии до Британии и США, каждая из которых в свое время управляла мировой системой. Гегемония это не просто силовое доминирование. Это способность устанавливать правила, которые через идеологические инструменты представляются общими интересами, хотя на деле служат укреплению власти лидера. Сегодня, по его мнению, завершается американский цикл гегемонии, и мир движется в сторону азиатского лидерства, возможно, с доминирующей ролью Китая.
+          - button "Читать далее" [ref=e7587] [cursor=pointer]
+        - button "Хочу читать" [ref=e7590] [cursor=pointer]
+      - article [ref=e7591]:
+        - 'img "Обложка: Миросистемный анализ" [ref=e7594]'
+        - generic [ref=e7595]:
+          - generic [ref=e7596]: Капитализм
+          - generic [ref=e7598]:
+            - img [ref=e7599]
+            - text: "1"
+        - generic [ref=e7603]:
+          - heading "Миросистемный анализ" [level=2] [ref=e7604]
+          - generic [ref=e7605]: "2006"
+        - paragraph [ref=e7606]: Immanuel Wallerstein
+        - generic [ref=e7607]:
+          - generic [ref=e7608]: 248 стр.
+          - link "текст" [ref=e7609] [cursor=pointer]:
+            - /url: https://socioline.ru/files/5/48/vallerstain_i._-_analiz_mirovyh_sistem_i_situaciya_v_sovremennom_mire_-_2001.pdf
+        - generic [ref=e7610]:
+          - paragraph [ref=e7611] [cursor=pointer]: "Автор утверждает, что бедность стран третьего мира - это закономерность рыночной системы, а не ее отклонение. Объясняет, что такой порядок возможен из-за союза национальных государств и корпораций, где первые силой продвигают интересы вторых. Подчеркивает роль социальных наук в политике: они не только изучают реальность, но и формируются в историческом контексте, отражая интересы элит. Это понимание позволяет глубже осмыслить современные общественно-политические институты."
+          - button "Читать далее" [ref=e7612] [cursor=pointer]
+        - button "Хочу читать" [ref=e7615] [cursor=pointer]
+      - article [ref=e7616]:
+        - 'img "Обложка: Капитал и идеология" [ref=e7619]'
+        - generic [ref=e7620]:
+          - generic [ref=e7621]: Капитализм
+          - generic [ref=e7623]:
+            - img [ref=e7624]
+            - text: "2"
+        - generic [ref=e7628]:
+          - heading "Капитал и идеология" [level=2] [ref=e7629]
+          - generic [ref=e7630]: "2019"
+        - paragraph [ref=e7631]: Thomas Piketty
+        - generic [ref=e7632]:
+          - generic [ref=e7633]: 1150 стр.
+          - link "текст" [ref=e7634] [cursor=pointer]:
+            - /url: https://fb2.top/kapital-i-ideologiya-749702
+        - generic [ref=e7635]:
+          - paragraph [ref=e7636] [cursor=pointer]: "Французский экономит Пикетти утверждает, что неравенство в большей степени является политическим и идеологическим феноменом, чем экономическим. Исторический прогресс, по его мнению, достигается через борьбу за равный доступ к благам, а не через оправдание иерархий и частной собственности. Он рассматривает примеры обществ, которые стремились к большему равенству, будь то социалистические проекты XX века или европейские социальные государства. Пикетти подчеркивает: справедливое общество - это не абсолютное равенство, а доступ каждого к как можно большему количеству общественных благ"
+          - button "Читать далее" [ref=e7637] [cursor=pointer]
+        - button "Хочу читать" [ref=e7640] [cursor=pointer]
+      - article [ref=e7641]:
+        - 'img "Обложка: Размышления о представительном правлении" [ref=e7644]'
+        - generic [ref=e7646]: Демократия
+        - generic [ref=e7648]:
+          - heading "Размышления о представительном правлении" [level=2] [ref=e7649]
+          - generic [ref=e7650]: "1861"
+        - paragraph [ref=e7651]: John Stuart Mill
+        - generic [ref=e7652]:
+          - generic [ref=e7653]: 340 стр.
+          - link "текст" [ref=e7654] [cursor=pointer]:
+            - /url: https://readli.net/rassuzhdeniya-o-predstavitelnom-pravlenii/
+        - generic [ref=e7655]:
+          - paragraph [ref=e7656] [cursor=pointer]: Одна из наиболее острых и прозорливых книг ведущего англоязычного мыслителя XIX века. В ней Милль обосновывает необходимость парламентской формы правления со всеобщим представительством от всех классов, что позволит избежать «тирании большинства», диктующей просвещенным меньшинствам свои средние, вернее, посредственные вкусы и представления
+          - button "Читать далее" [ref=e7657] [cursor=pointer]
+          - paragraph [ref=e7658]:
+            - text: "Ещё рекомендации:"
+            - link "Г. Юдин рекомендует" [ref=e7659] [cursor=pointer]:
+              - /url: https://openuni.io/course/8-course-7-1/lesson/1/material/752/
+        - button "Хочу читать" [ref=e7661] [cursor=pointer]
+      - article [ref=e7662]:
+        - 'img "Обложка: Arguing with Zombies: Economics, Politics, and the Fight for a Better Future" [ref=e7665]'
+        - generic [ref=e7667]: Капитализм
+        - generic [ref=e7669]:
+          - 'heading "Arguing with Zombies: Economics, Politics, and the Fight for a Better Future" [level=2] [ref=e7670]'
+          - generic [ref=e7671]: "2020"
+        - paragraph [ref=e7672]: Paul Krugman
+        - generic [ref=e7673]:
+          - generic [ref=e7674]: 464 стр.
+          - link "текст" [ref=e7675] [cursor=pointer]:
+            - /url: https://dokumen.pub/arguing-with-zombies-economics-politics-and-the-fight-for-a-better-future-hardcovernbsped-1324005017-9781324005018.html
+        - generic [ref=e7676]:
+          - paragraph [ref=e7677] [cursor=pointer]: Врагами Кругмана являются «идеи зомби», высказанные в названии его книги, особенно вера в то, что бюджетный дефицит — это всегда плохо, и представление о том, что снижение налогов для богатых может принести пользу кому-либо, кроме плутократов, которые никогда не перестают за них просить
+          - button "Читать далее" [ref=e7678] [cursor=pointer]
+          - paragraph [ref=e7679]:
+            - text: "Ещё рекомендации:"
+            - link "Обзор в Guardian" [ref=e7680] [cursor=pointer]:
+              - /url: https://www.theguardian.com/books/2020/may/03/arguing-with-zombies-review-paul-krugman-trump-republicans
+        - button "Хочу читать" [ref=e7683] [cursor=pointer]
+      - article [ref=e7684]:
+        - 'img "Обложка: Социологическое воображение" [ref=e7687]'
+        - generic [ref=e7688]:
+          - generic [ref=e7689]: Демократия
+          - generic [ref=e7691]:
+            - img [ref=e7692]
+            - text: "1"
+        - generic [ref=e7696]:
+          - heading "Социологическое воображение" [level=2] [ref=e7697]
+          - generic [ref=e7698]: "1959"
+        - paragraph [ref=e7699]: Charles Mills
+        - generic [ref=e7700]:
+          - generic [ref=e7701]: 257 стр.
+          - link "текст" [ref=e7702] [cursor=pointer]:
+            - /url: https://readli.net/sotsiologicheskoe-voobrazhenie/
+        - generic [ref=e7703]:
+          - paragraph [ref=e7704] [cursor=pointer]: "От Г. Юдина: «Социологическое воображение должно быть не только у социологов, но и у любого человека. Оно помогает видеть своё положение в обществе не как индивидуальную проблему, а как часть более широкой социальной структуры. Например, если человек работает изо всех сил, но не может обеспечить себе достойную жизнь, социологическое воображение позволяет осознать, что таких \"слабаков\" миллионы, и это не его личный недостаток, а системная проблема общества» Юдин также отмечает, что понимание того, что мир может быть устроен иначе, является важным элементом образования, особенно для молодых людей. Они должны воспринимать мир не как заранее предопределённый путь, а как пространство для проектирования, где они сами могут задавать вектор изменений"
+          - button "Читать далее" [ref=e7705] [cursor=pointer]
+        - button "Хочу читать" [ref=e7708] [cursor=pointer]
+      - article [ref=e7709]:
+        - 'img "Обложка: Освобождение человека" [ref=e7712]'
+        - generic [ref=e7713]:
+          - generic [ref=e7714]: Левая идея
+          - generic [ref=e7716]:
+            - img [ref=e7717]
+            - text: "1"
+        - generic [ref=e7721]:
+          - heading "Освобождение человека" [level=2] [ref=e7722]
+          - generic [ref=e7723]: "2023"
+        - paragraph [ref=e7724]: Роман Тиса
+        - generic [ref=e7725]:
+          - generic [ref=e7726]: 321 стр.
+          - link "текст" [ref=e7727] [cursor=pointer]:
+            - /url: https://directiolibera.com/osvobozhdenie-cheloveka
+        - generic [ref=e7728]:
+          - paragraph [ref=e7729] [cursor=pointer]: Книга автора, переводчика и редактора марксистского веб-журнала «Вперед» Романа Тисы, в которой он рассуждает о творческом развитии идей Карла Маркса в XX веке, акцентируя внимание на странах «третьего мира»
+          - button "Читать далее" [ref=e7730] [cursor=pointer]
+        - button "Хочу читать" [ref=e7733] [cursor=pointer]
+      - article [ref=e7734]:
+        - 'img "Обложка: Войны в Заливе не было" [ref=e7737]'
+        - generic [ref=e7738]:
+          - generic [ref=e7739]: Демократия
+          - generic [ref=e7741]:
+            - img [ref=e7742]
+            - text: "1"
+        - generic [ref=e7746]:
+          - heading "Войны в Заливе не было" [level=2] [ref=e7747]
+          - generic [ref=e7748]: "1991"
+        - paragraph [ref=e7749]: Jean Baudrillard
+        - generic [ref=e7750]:
+          - generic [ref=e7751]: 82 стр.
+          - link "текст" [ref=e7752] [cursor=pointer]:
+            - /url: https://books.google.rs/books?id=oc1FDQAAQBAJ&pg=PA5&source=gbs_selected_pages&cad=1#v=onepage&q&f=false
+        - generic [ref=e7753]:
+          - paragraph [ref=e7754] [cursor=pointer]: Легендарный текст, прославивший Бодрийяра на весь мир. Война в Персидском заливе осталась в истории не только благодаря участию самой широкой международной коалиции, но и благодаря планетарной телетрансляции в режиме реального времени. Однако Бодрийяр утверждает, что это «не-война», это «не-событие», это то, чего не было. Сама постановка вопроса о, казалось бы, совершенно очевидном факте, о том, что видели все в прямом эфире, поначалу вызвала большой скандал, но теперь заголовок превратился в поговорку, мем, даже своего рода мантру. Эта работа Бодрийяра легла в основу не менее культового, чем «Матрица» голливудского фильма «Хвост виляет собакой».
+          - button "Читать далее" [ref=e7755] [cursor=pointer]
+        - button "Хочу читать" [ref=e7758] [cursor=pointer]
+      - article [ref=e7759]:
+        - 'img "Обложка: Истоки современной политической мысли" [ref=e7762]'
+        - generic [ref=e7763]:
+          - generic [ref=e7764]: Государство
+          - generic [ref=e7766]:
+            - img [ref=e7767]
+            - text: "1"
+        - generic [ref=e7771]:
+          - heading "Истоки современной политической мысли" [level=2] [ref=e7772]
+          - generic [ref=e7773]: "1978"
+        - paragraph [ref=e7774]: Quentin Skinner
+        - generic [ref=e7775]:
+          - generic [ref=e7776]: 973 стр.
+          - link "текст" [ref=e7777] [cursor=pointer]:
+            - /url: https://vse-svobodny.com/product/skinner-k-istoki-sovremennoy-politicheskoy-2-toma/
+        - generic [ref=e7778]:
+          - paragraph [ref=e7779] [cursor=pointer]: "В первом томе своего капитального исторического труда, проясняющего истоки политической мысли Нового времени, Квентин Скиннер излагает методологические принципы своего исследования и объясняет, чем они отличаются от традиционного «текстуалистского» подхода. В первой части тома речь идет об истории республиканского идеала свободы, который начал формироваться в XII — начале XIV века в городах Северной Италии благодаря местной правовой и риторической культуре, а также под влиянием схоластики. Вторая часть посвящена истории политической мысли XV века: Скиннера интересует вопрос о том, насколько она отличается от предшествующей традиции и, в частности, до какой степени Макиавелли наследует и трансформирует гуманистическое понятие добродетели. Распространение гуманистической учености, происходившее в XV — начале XVI века за пределами Италии, составляет содержание третьей части тома. На примере сочинений Эразма Роттердамского, Томаса Мора, английских теоретиков «общего блага» Скиннер показывает, как изменяется традиционное гуманистическое отношение к добродетелям правителя, войне и социальному неравенству. Второй том посвящен исследованию политической мысли Реформации и Контрреформации. Автор прослеживает основные этапы развития лютеранства и кальвинизма, показывая взаимосвязь их идей с томизмом и оккамизмом, а также с гуманистической мыслью и движением концилиаризма. В книге рассказывается история радикальных кальвинистских концепций сопротивления власти, в том числе принадлежавших французским и шотландским революционным теоретикам второй половины XVI в. Подробно рассматривается процесс зарождения теории абсолютной монархии. В заключении выдающийся английский историк и философ излагает концепцию возникновения современного понятия государства."
+          - button "Читать далее" [ref=e7780] [cursor=pointer]
+        - button "Хочу читать" [ref=e7783] [cursor=pointer]
+      - article [ref=e7784]:
+        - 'img "Обложка: The Death of Communal Liberty: A History of Freedom in a Swiss Mountain Canton" [ref=e7787]'
+        - generic [ref=e7788]:
+          - generic [ref=e7789]: Демократия
+          - generic [ref=e7791]:
+            - img [ref=e7792]
+            - text: "2"
+        - generic [ref=e7796]:
+          - 'heading "The Death of Communal Liberty: A History of Freedom in a Swiss Mountain Canton" [level=2] [ref=e7797]'
+          - generic [ref=e7798]: "1974"
+        - paragraph [ref=e7799]: Benjamin R. Barber
+        - generic [ref=e7800]:
+          - generic [ref=e7801]: 314 стр.
+          - link "текст" [ref=e7802] [cursor=pointer]:
+            - /url: https://dokumen.pub/qdownload/the-death-of-communal-liberty-a-history-of-freedom-in-a-swiss-mountain-canton-9781400867172.html
+        - generic [ref=e7803]:
+          - paragraph [ref=e7804] [cursor=pointer]: Сегодня Швейцария сталкивается с глубокой дилеммой-деревенская жизнь-это жизнь, пострадавшая от столкновения между общинным нормывалом и необходимостью национального выживания в промышленном, урбанизированном мире. Бенджамин Барбер прослеживает происхождение и эволюцию коммунальной свободы в группе альпийских деревень, которые составляют современный кантон Граубунден, и воссоздает свою острую тысячелетнюю борьбу за поддержание этой традиции перед лицом враждебной окружающей среды, иерархических феодальных институтов и европейской власти.
+          - button "Читать далее" [ref=e7805] [cursor=pointer]
+        - button "Хочу читать" [ref=e7807] [cursor=pointer]
+      - article [ref=e7808]:
+        - 'img "Обложка: Государство или Цена порядка" [ref=e7811]'
+        - generic [ref=e7812]:
+          - generic [ref=e7813]: Государство
+          - generic [ref=e7815]:
+            - img [ref=e7816]
+            - text: "1"
+        - generic [ref=e7820]:
+          - heading "Государство или Цена порядка" [level=2] [ref=e7821]
+          - generic [ref=e7822]: "2018"
+        - paragraph [ref=e7823]: Вадим Волков
+        - generic [ref=e7824]:
+          - generic [ref=e7825]: 160 стр.
+          - link "текст" [ref=e7826] [cursor=pointer]:
+            - /url: https://eupress.ru/books/index/item/id/348
+        - generic [ref=e7827]:
+          - paragraph [ref=e7828] [cursor=pointer]: Как с нами случилось государство? Какова его генеалогия, какие социальные группы его создавали и видоизменяли? Природа государства раскрывается здесь через процессы становления монополии легитимного насилия, налогообложения и юстиции. Что государство дает взамен, изымая и перераспределяя ресурсы общества?
+          - button "Читать далее" [ref=e7829] [cursor=pointer]
+        - button "Хочу читать" [ref=e7832] [cursor=pointer]
+      - article [ref=e7833]:
+        - 'img "Обложка: Управляя пустотой. Размывание западной демократии" [ref=e7836]'
+        - generic [ref=e7838]: Демократия
+        - generic [ref=e7840]:
+          - heading "Управляя пустотой. Размывание западной демократии" [level=2] [ref=e7841]
+          - generic [ref=e7842]: "2019"
+        - paragraph [ref=e7843]: Peter Mair
+        - generic [ref=e7844]:
+          - generic [ref=e7845]: 216 стр.
+          - link "текст" [ref=e7846] [cursor=pointer]:
+            - /url: https://readli.net/upravlyaya-pustotoy-razmyivanie-zapadnoy-demokratii/
+        - generic [ref=e7847]:
+          - paragraph [ref=e7848] [cursor=pointer]: Во всех сложившихся демократиях Западной Европы происходит падение явки избирателей и сокращение числа членов ведущих партий. В книге ведущего ирландского политического ученого Питера Майра оценивается влияние этих изменений, которые свидетельствуют о том, что избиратели покидают политическую арену. Одновременно с этим политические элиты Европы превращаются в однородный профессиональный класс, тесно связанный с государственными институтами, которые предлагают относительную стабильность в мире таких непостоянных избирателей.
+          - button "Читать далее" [ref=e7849] [cursor=pointer]
+        - button "Хочу читать" [ref=e7852] [cursor=pointer]
+      - article [ref=e7853]:
+        - 'img "Обложка: Краткая история равенства" [ref=e7856]'
+        - generic [ref=e7858]: Капитализм
+        - generic [ref=e7860]:
+          - heading "Краткая история равенства" [level=2] [ref=e7861]
+          - generic [ref=e7862]: "2021"
+        - paragraph [ref=e7863]: Thomas Piketty
+        - generic [ref=e7864]:
+          - generic [ref=e7865]: 394 стр.
+          - link "текст" [ref=e7866] [cursor=pointer]:
+            - /url: https://books.yandex.ru/books/i1qwdSc2
+        - generic [ref=e7867]:
+          - paragraph [ref=e7868] [cursor=pointer]: "Ведущий мировой экономист и эксперт в вопросах неравенства представляет краткую и удивительно оптимистичную историю человеческого стремления к равенству, несмотря на кризисы и бедствия. Легко поддаться пессимизму, каждый день слыша о неравенстве. Однако в своей новой книге Тома Пикетти напоминает человечеству, что великий размах истории дает нам основания для оптимизма. Пикетти элегантно и лаконично анализирует великие идеи, которые определили современный мир и разукрасили его оттенками «плохо» и «хорошо»: рост капитализма, революции, империализм, рабство, войны и построение государства всеобщего благосостояния. История равенства — это история насилия и социальной борьбы, перемежающаяся регрессами и катастрофами. Но, несмотря на все это, как показывает Пикетти, человеческие общества неуклонно двигались к более справедливому распределению доходов и активов, сокращению расового и гендерного неравенства и более широкому доступу к здравоохранению, образованию и гражданским правам. Эта книга — одновременно и прекрасное введение в новаторские идеи, развитые в монументальной книге Тома Пикетти «Капитал в XXI веке», и невероятно ценное самостоятельное исследование."
+          - button "Читать далее" [ref=e7869] [cursor=pointer]
+        - button "Хочу читать" [ref=e7872] [cursor=pointer]
+      - article [ref=e7873]:
+        - 'img "Обложка: Революция как момент истины" [ref=e7876]'
+        - generic [ref=e7877]:
+          - generic [ref=e7878]: Народные движения
+          - generic [ref=e7880]:
+            - img [ref=e7881]
+            - text: "3"
+        - generic [ref=e7885]:
+          - heading "Революция как момент истины" [level=2] [ref=e7886]
+          - generic [ref=e7887]: "1997"
+        - paragraph [ref=e7888]: Теодор Шанин
+        - generic [ref=e7889]:
+          - generic [ref=e7890]: 555 стр.
+          - link "текст" [ref=e7891] [cursor=pointer]:
+            - /url: https://rabkrin.org/shanin-teodor-revolyutsiya-kak-moment-istinyi-kniga/
+        - generic [ref=e7892]:
+          - paragraph [ref=e7893] [cursor=pointer]: "Революция 1905-1907 гг. стала для России моментом истины. Развиваясь в направлении, неожиданном и для ее сторонников, и для ее противников, эта революция драматически обнажила новые связки социальных характеристик и способствовала поиску неортодоксальных решений, как политических, так и теоретических. Введение от Шанина: «Первая попытка России понять саму себя с точки зрения современной социальной теории приняла форму спора между славянофилами и западниками. Россия представлялась им или абсолютно уникальным явлением, или же отсталой частью Европы, находящейся ступенькой ниже других европейских стран на единой эволюционной лестнице. Россия не была ни тем, ни другим»"
+          - button "Читать далее" [ref=e7894] [cursor=pointer]
+          - paragraph [ref=e7895]:
+            - text: "Ещё рекомендации:"
+            - link "Отзыв Г. Юдина" [ref=e7896] [cursor=pointer]:
+              - /url: https://www.youtube.com/watch?v=Elb91KmxuCw
+        - button "Хочу читать" [ref=e7898] [cursor=pointer]
+      - article [ref=e7899]:
+        - 'img "Обложка: Принуждение, капитал и европейские государства" [ref=e7902]'
+        - generic [ref=e7903]:
+          - generic [ref=e7904]: Государство
+          - generic [ref=e7906]:
+            - img [ref=e7907]
+            - text: "2"
+        - generic [ref=e7911]:
+          - heading "Принуждение, капитал и европейские государства" [level=2] [ref=e7912]
+          - generic [ref=e7913]: "1992"
+        - paragraph [ref=e7914]: Charles Tilly
+        - generic [ref=e7915]:
+          - generic [ref=e7916]: 360 стр.
+          - link "текст" [ref=e7917] [cursor=pointer]:
+            - /url: http://kyiv-heritage-guide.com/sites/default/files/%D0%A2%D0%98%D0%9B%D0%9B%D0%98%20-%20%D0%9F%D1%80%D0%B8%D0%BD%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%202009%20328c.pdf
+        - generic [ref=e7918]:
+          - paragraph [ref=e7919] [cursor=pointer]: Цель данного исследования, по словам автора, при помощи подробного анализа истории Европы дать возможность понять истоки, характер и границы современной мировой системы. Принуждение и капитал являются основой для формирования государств. Начальная дата исследования определяется временем, когда после 990 г. европейские правители в отношении с подвластным населением все больше отходили от захвата необходимых для ведения войны средств в пользу их приобретения. Тем самым создавалась основа для соглашений между насилием и капиталом, обеспечивших участникам права и привилегии, а также форму современных государств.
+          - button "Читать далее" [ref=e7920] [cursor=pointer]
+        - button "Хочу читать" [ref=e7923] [cursor=pointer]
+      - article [ref=e7924]:
+        - 'img "Обложка: Общественное мнение не существует" [ref=e7927]'
+        - generic [ref=e7928]:
+          - generic [ref=e7929]: Демократия
+          - generic [ref=e7931]:
+            - img [ref=e7932]
+            - text: "1"
+        - generic [ref=e7936]:
+          - heading "Общественное мнение не существует" [level=2] [ref=e7937]
+          - generic [ref=e7938]: "1972"
+        - paragraph [ref=e7939]: Pierre Bourdieu
+        - link "текст" [ref=e7941] [cursor=pointer]:
+          - /url: http://bourdieu.name/content/obshhestvennoe-mnenie-ne-sushhestvuet
+        - generic [ref=e7942]:
+          - paragraph [ref=e7943] [cursor=pointer]: "Статья утверждает, что опросы — это инструмент конструирования, а не отражения реальности. Он ставит под сомнение три постулата: что мнение есть у всех, что все мнения равнозначны и что существует единый консенсус. На деле опросы навязывают вопросы и игнорируют силовые отношения"
+          - button "Читать далее" [ref=e7944] [cursor=pointer]
+        - button "Хочу читать" [ref=e7947] [cursor=pointer]
+      - article [ref=e7948]:
+        - 'img "Обложка: Предпринимательское государство" [ref=e7951]'
+        - generic [ref=e7952]:
+          - generic [ref=e7953]: Капитализм
+          - generic [ref=e7955]:
+            - img [ref=e7956]
+            - text: "2"
+        - generic [ref=e7960]:
+          - heading "Предпринимательское государство" [level=2] [ref=e7961]
+          - generic [ref=e7962]: "2023"
+        - paragraph [ref=e7963]: Marijana Macukato
+        - generic [ref=e7964]:
+          - generic [ref=e7965]: 360 стр.
+          - link "текст" [ref=e7966] [cursor=pointer]:
+            - /url: https://id.hse.ru/books/795933140.html
+        - generic [ref=e7967]:
+          - paragraph [ref=e7968] [cursor=pointer]: Показывает, что миф об атлантах, единолично создавших инновационную экономику в своих гаражах, не соответствует той роли, которую на самом деле играло государство в части технологических разработок и рискованных вложений. Даёт новый взгляд на проблемы развития зелёной экономики и показывает, что в господствующей экономической парадигме человечество не сможет создать прорывные инновационные решения для спасения окружающей среды и климата
+          - button "Читать далее" [ref=e7969] [cursor=pointer]
+          - paragraph [ref=e7970]:
+            - text: "Ещё рекомендации:"
+            - link "Отзыв А. Замятина" [ref=e7971] [cursor=pointer]:
+              - /url: https://t.me/zamyatinsk/194
+        - button "Хочу читать" [ref=e7973] [cursor=pointer]
+      - article [ref=e7974]:
+        - 'img "Обложка: Политика в эпоху жесткой экономии" [ref=e7977]'
+        - generic [ref=e7978]:
+          - generic [ref=e7979]: Капитализм
+          - generic [ref=e7981]:
+            - img [ref=e7982]
+            - text: "2"
+        - generic [ref=e7986]:
+          - heading "Политика в эпоху жесткой экономии" [level=2] [ref=e7987]
+          - generic [ref=e7988]: "2015"
+        - paragraph [ref=e7989]: Wolfgang Streeck, Armin Schäfer
+        - generic [ref=e7990]:
+          - generic [ref=e7991]: 392 стр.
+          - link "текст" [ref=e7992] [cursor=pointer]:
+            - /url: https://rabkrin.org/politika-v-epohu-zhestkoy-ekonomii-2015-kniga/
+        - generic [ref=e7993]:
+          - paragraph [ref=e7994] [cursor=pointer]: Многие зрелые демократии приближаются к ситуации фискального кризиса. На протяжении трех десятилетий странам ОЭСР приходится иметь дело с дефицитом бюджета и наращивать долг. В результате все меньшая доля доходов государства может идти на дискреционные расходы и социальные инвестиции, и независимо от того, какая партия находится у власти, ее руки оказываются связаны решениями, принятыми предыдущими правительствами. Текущий финансовый и бюджетный кризис усугубляется долгосрочным сокращением дискреционных расходов; проекты политических изменений больше не вызывают доверия. Многие граждане осознают это и отворачиваются от партийной политики, предпочитая не ходить на выборы
+          - button "Читать далее" [ref=e7995] [cursor=pointer]
+        - button "Хочу читать" [ref=e7998] [cursor=pointer]
+      - article [ref=e7999]:
+        - 'img "Обложка: Недостойное правление" [ref=e8002]'
+        - generic [ref=e8003]:
+          - generic [ref=e8004]: Путинизм
+          - generic [ref=e8006]:
+            - img [ref=e8007]
+            - text: "1"
+        - generic [ref=e8011]:
+          - heading "Недостойное правление" [level=2] [ref=e8012]
+          - generic [ref=e8013]: "2019"
+        - paragraph [ref=e8014]: Владимир Гельман
+        - generic [ref=e8015]:
+          - generic [ref=e8016]: 225 стр.
+          - link "текст" [ref=e8017] [cursor=pointer]:
+            - /url: http://kyiv-heritage.com/sites/default/files/%D0%93%D0%95%D0%9B%D0%AC%D0%9C%D0%90%D0%9D%20-%20%D0%9D%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%BE%D0%B9%D0%BD%D0%BE%D0%B5%20%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%202019%20254c.pdf
+        - generic [ref=e8018]:
+          - paragraph [ref=e8019] [cursor=pointer]: "Описание с сайта ВЦИОМа: «Недостойное правление» — это русский вариант английского bad governance, чьими характеристиками являются извлечение ренты и коррупция как принципы государственного управления, низкое качество госрегулирования и фундаментальное нарушение/извращение принципов верховенства права. Однако в России «недостойное правление» является не дефектом, считает Гельман, а средством удержания политической власти и экономического господства в руках правящих групп, то есть функциональным механизмом управления страной. Этот механизм не достался Российской Федерации в наследство от СССР и/или Российской империи, а сформировался как результат рациональной стратегии правящих групп, направленной на максимизацию власти и господства в политике, богатства и ренты в экономике и на сохранение такого положения дел на возможно более длительную перспективу. Гельман связывает создание такого политического режима в нашей стране со слабостью российского гражданского общества, которое почти не проявляло своего неприятия «недостойного правления» в форме коллективных действий, способных стать сильным вызовом для правящих групп. Именно пассивность граждан позволила чиновникам и олигархам выстроить режим, который не удалось создать в большинстве других стран сопоставимого с нами (а значит, довольно высокого) уровня развития"
+          - button "Читать далее" [ref=e8020] [cursor=pointer]
+        - button "Хочу читать" [ref=e8023] [cursor=pointer]
+      - article [ref=e8024]:
+        - 'img "Обложка: Свобода до либерализма" [ref=e8027]'
+        - generic [ref=e8029]: Демократия
+        - generic [ref=e8031]:
+          - heading "Свобода до либерализма" [level=2] [ref=e8032]
+          - generic [ref=e8033]: "1998"
+        - paragraph [ref=e8034]: Quentin Skinner
+        - generic [ref=e8035]:
+          - generic [ref=e8036]: 113 стр.
+          - link "текст" [ref=e8037] [cursor=pointer]:
+            - /url: https://www.eupress.ru/books/index/item/id/9
+        - generic [ref=e8038]:
+          - paragraph [ref=e8039] [cursor=pointer]: "В первой части автор стремится извлечь из небытия и реабилитировать неоримскую теорию свободных граждан и свободных государств, как она была развита в Англии эпохи раннего Нового времени. Анализ переходит в убедительную апологию природы, целей и задач интеллектуальной истории и истории идей Как говорит профессор Скиннер: «Интеллектуальный историк способен помочь нам понять, в какой мере ценности, воплощенные в современном образе жизни и способе мыслить эти ценности, отражают серию выборов, сделанных между различными возможными мирами в различные исторические эпохи». Предлагаемый читателю очерк — одно из самых существенных современных высказываний о важности, актуальности и возможной радости от такого рода исторического исследования"
+          - button "Читать далее" [ref=e8040] [cursor=pointer]
+        - button "Хочу читать" [ref=e8043] [cursor=pointer]
+      - article [ref=e8044]:
+        - 'img "Обложка: Долг: первые 5000 лет истории" [ref=e8047]'
+        - generic [ref=e8048]:
+          - generic [ref=e8049]: Капитализм
+          - generic [ref=e8051]:
+            - img [ref=e8052]
+            - text: "1"
+        - generic [ref=e8056]:
+          - 'heading "Долг: первые 5000 лет истории" [level=2] [ref=e8057]'
+          - generic [ref=e8058]: "2011"
+        - paragraph [ref=e8059]: David Graeber
+        - generic [ref=e8060]:
+          - generic [ref=e8061]: 534 стр.
+          - link "текст" [ref=e8062] [cursor=pointer]:
+            - /url: https://monoskop.org/images/c/cd/Greber_Devid_Dolg_pervyye_5000_let_istorii_2015.pdf
+        - generic [ref=e8063]:
+          - paragraph [ref=e8064] [cursor=pointer]: Масштабное и революционное исследование истории товарно-денежных отношений с древнейших времен до наших дней, предпринятое американским антропологом, профессором Лондонской школы экономики и одним из «антилидеров» движения “Occupy Wall street”, придумавшим слоган «Нас - 99%». Гребер, опираясь на антропологические методы, выдвигает тезис, что в основе того, что мы традиционно называем экономикой, лежит долг, который на разных этапах развития общества может принимать формы денег, бартера, залогов, кредитов, акций и так далее. Один из императивов книги — вырвать экономику из рук «профессиональных экономистов», доказавших свою несостоятельность во время последнего мирового кризиса, и поместить ее в более широкий контекст истории культуры, политологии, социологии и иных гуманитарных дисциплин. Для широкого круга читателей.
+          - button "Читать далее" [ref=e8065] [cursor=pointer]
+        - button "Хочу читать" [ref=e8068] [cursor=pointer]
+      - article [ref=e8069]:
+        - 'img "Обложка: Купленное время. Отсроченный кризис демократического капитализма" [ref=e8072]'
+        - generic [ref=e8073]:
+          - generic [ref=e8074]: Капитализм
+          - generic [ref=e8076]:
+            - img [ref=e8077]
+            - text: "1"
+        - generic [ref=e8081]:
+          - heading "Купленное время. Отсроченный кризис демократического капитализма" [level=2] [ref=e8082]
+          - generic [ref=e8083]: "2019"
+        - paragraph [ref=e8084]: Wolfgang Streeck
+        - generic [ref=e8085]:
+          - generic [ref=e8086]: 280 стр.
+          - link "текст" [ref=e8087] [cursor=pointer]:
+            - /url: https://www.labirint.ru/books/683515/
+        - generic [ref=e8088]:
+          - paragraph [ref=e8089] [cursor=pointer]: Автор анализирует истоки последних финансового, налогового и экономического кризисов, рассматривая их как часть длительной неолиберальной трансформации послевоенного капитализма, начавшейся в 1970-х годах
+          - button "Читать далее" [ref=e8090] [cursor=pointer]
+        - button "Хочу читать" [ref=e8092] [cursor=pointer]
+      - article [ref=e8093]:
+        - 'img "Обложка: Будущая революция" [ref=e8096]'
+        - generic [ref=e8097]:
+          - generic [ref=e8098]: Левая идея
+          - generic [ref=e8100]:
+            - img [ref=e8101]
+            - text: "2"
+        - generic [ref=e8105]:
+          - heading "Будущая революция" [level=2] [ref=e8106]
+          - generic [ref=e8107]: "2023"
+        - paragraph [ref=e8108]: Murray Bookchin
+        - generic [ref=e8109]:
+          - generic [ref=e8110]: 248 стр.
+          - link "текст" [ref=e8111] [cursor=pointer]:
+            - /url: https://www.rtpbooks.info/product/budushhaja-revoljucija-narodnye-assamblei-i-perspektiva-prjamoj-demokratii-mjurrej-bukchin/
+        - generic [ref=e8112]:
+          - paragraph [ref=e8113] [cursor=pointer]: "Девять коротких очерков, в которых автор рассуждает об актуальных проблемах современного революционного движения, критикует неудачи прошлых движений за социальные перемены и крупными мазками намечает контуры свободного общества будущего. Букчин показывает ошибочность прогнозов Маркса и считает классовый подход слишком узким для понимания современности и мобилизации широких масс. Большую мобилизующую силу он видит в проблемах разрушения окружающей среды, качества жилого пространства и участия в жизни общины. Букчин последовательно выстраивает критику государства и парламентской демократии, предлагая взамен конфедералистскую альтернативу, основанную на сети принимающих решения народных ассамблей, которые делегируют отзываемых депутатов для решения проблем на разных уровнях. Коммуналистский проект Букчина задает принципы будущего общества: муниципальная экономика взамен капиталистической, социальная экология и самое широкое использование прямой демократии посредством народных собраний, объединенных в конфедерации."
+          - button "Читать далее" [ref=e8114] [cursor=pointer]
+        - button "Хочу читать" [ref=e8117] [cursor=pointer]
+      - article [ref=e8118]:
+        - 'img "Обложка: Доктрина шока" [ref=e8121]'
+        - generic [ref=e8122]:
+          - generic [ref=e8123]: Капитализм
+          - generic [ref=e8125]:
+            - img [ref=e8126]
+            - text: "2"
+        - generic [ref=e8130]:
+          - heading "Доктрина шока" [level=2] [ref=e8131]
+          - generic [ref=e8132]: "2009"
+        - paragraph [ref=e8133]: Naomi Klein
+        - generic [ref=e8134]:
+          - generic [ref=e8135]: 656 стр.
+          - link "текст" [ref=e8136] [cursor=pointer]:
+            - /url: https://royallib.com/read/klyayn_naomi/doktrina_shoka_stanovlenie_kapitalizma_katastrof.html#0
+        - generic [ref=e8137]:
+          - paragraph [ref=e8138] [cursor=pointer]: История о том, как американская "свободная рыночная экномика" покоряет мир. Авторка считает, что экономисты Чикагской школы причастны к тому, что кризисные ситуации в разных странах мира оказались использованы для построения антидемократичских корпоратвных экономик. Наоми Кляйн называет это явление "доктриной шока". Она описывает, как полтики, экономисты и коммерсанты используют замешательство во вермя потрясений, чтобы проводить экономические реформы. Такие реформы известны как "шоковая терапия" - отсюда и название книги
+          - button "Читать далее" [ref=e8139] [cursor=pointer]
+        - button "Хочу читать" [ref=e8142] [cursor=pointer]
+      - article [ref=e8143]:
+        - 'img "Обложка: Краткая история неолиберализма" [ref=e8146]'
+        - generic [ref=e8147]:
+          - generic [ref=e8148]: Капитализм
+          - generic [ref=e8150]:
+            - img [ref=e8151]
+            - text: "3"
+        - generic [ref=e8155]:
+          - heading "Краткая история неолиберализма" [level=2] [ref=e8156]
+          - generic [ref=e8157]: "2007"
+        - paragraph [ref=e8158]: David Harvey
+        - generic [ref=e8159]:
+          - generic [ref=e8160]: 288 стр.
+          - link "текст" [ref=e8161] [cursor=pointer]:
+            - /url: https://royallib.com/read/harvi_devid/kratkaya_istoriya_neoliberalizma.html#0
+        - generic [ref=e8162]:
+          - paragraph [ref=e8163] [cursor=pointer]: Основа для тех, кто не очень понимает, что такое неолиберализм, но хочет разобраться. Автор рассказывает, как направление зарождалось и распространялось по всему миру. Харви не только критикует опасные последствия неолибрельаного порядка, но и описывает альтернативы
+          - button "Читать далее" [ref=e8164] [cursor=pointer]
+        - button "Хочу читать" [ref=e8167] [cursor=pointer]
+      - article [ref=e8168]:
+        - 'img "Обложка: The semisovereign people" [ref=e8171]'
+        - generic [ref=e8173]: Демократия
+        - generic [ref=e8175]:
+          - heading "The semisovereign people" [level=2] [ref=e8176]
+          - generic [ref=e8177]: "1960"
+        - paragraph [ref=e8178]: Schattschneider
+        - generic [ref=e8179]:
+          - generic [ref=e8180]: 180 стр.
+          - link "текст" [ref=e8181] [cursor=pointer]:
+            - /url: https://archive.org/details/semisovereignpeo00scha/mode/2up
+        - generic [ref=e8182]:
+          - paragraph [ref=e8183] [cursor=pointer]: Предполагается, что политики вынуждены балансировать между интересами общества и проводить компромиссную политику. Но это так не происходит. Если посмотреть на соц опросы о контроле над рождаемостью, бюджете, смертной казни, разводах, трудовых отношениях, налогах на сверхдоходы, свободе слова, рассовых отношения и так далее, то мы увидим, что общественное мнение по этим вопросам никак не влияет на политический курс, который реализуется в реальности. На самом деле группы с низкими доходами не представлены в этой конкуренции, в плюрализме мнений.
+          - button "Читать далее" [ref=e8184] [cursor=pointer]
+          - paragraph [ref=e8185]:
+            - text: "Ещё рекомендации:"
+            - link "Саммари от политолога" [ref=e8186] [cursor=pointer]:
+              - /url: https://adambrown.info/p/notes/schattschneider_the_semisovereign_people
+        - button "Хочу читать" [ref=e8188] [cursor=pointer]
+      - article [ref=e8189]:
+        - 'img "Обложка: Демократия, или Демон и Гегемон" [ref=e8192]'
+        - generic [ref=e8193]:
+          - generic [ref=e8194]: Демократия
+          - generic [ref=e8196]:
+            - img [ref=e8197]
+            - text: "2"
+        - generic [ref=e8201]:
+          - heading "Демократия, или Демон и Гегемон" [level=2] [ref=e8202]
+          - generic [ref=e8203]: "2016"
+        - paragraph [ref=e8204]: Артемий Магун
+        - generic [ref=e8205]:
+          - generic [ref=e8206]: 152 стр.
+          - link "текст" [ref=e8207] [cursor=pointer]:
+            - /url: https://eupress.ru/books/index/item/id/409
+        - generic [ref=e8208]:
+          - paragraph [ref=e8209] [cursor=pointer]: Самая обширная русскоязычная работа по политической теории демократии, по которой вы можете начать ориентироваться в сюжетах внутри этого огромного понятия
+          - button "Читать далее" [ref=e8210] [cursor=pointer]
+        - button "Хочу читать" [ref=e8213] [cursor=pointer]
+      - article [ref=e8214]:
+        - 'img "Обложка: Заря всего" [ref=e8217]'
+        - generic [ref=e8218]:
+          - generic [ref=e8219]: Государство
+          - generic [ref=e8221]:
+            - img [ref=e8222]
+            - text: "3"
+        - generic [ref=e8226]:
+          - heading "Заря всего" [level=2] [ref=e8227]
+          - generic [ref=e8228]: "2024"
+        - paragraph [ref=e8229]: David Wengrow, David Graeber
+        - generic [ref=e8230]:
+          - generic [ref=e8231]: 560 стр.
+          - link "текст" [ref=e8232] [cursor=pointer]:
+            - /url: "https://books.yandex.ru/books/VMifNlUI "
+        - generic [ref=e8233]:
+          - paragraph [ref=e8234] [cursor=pointer]: Авторы бросают вызов доминирующим представлениям о развитии общества как о движении от эгалитарных групп охотников-собирателей — через аграрную революцию и урбанизацию — к созданию иерархических государств. По их мнению, этот традиционный нарратив лишь воспроизводит мифы, укоренившиеся в исторической науке. Основываясь на данных археологии, антропологии и смежных дисциплин, полученных за последние десятилетия, Гребер и Уэнгроу предлагают посмотреть на социальную историю извне западного канона. «Заря всего» возникла как своего рода игра, неформальная дискуссия антрополога и археолога об истории человечества, и превратилась в захватывающее интеллектуальное путешествие
+          - button "Читать далее" [ref=e8235] [cursor=pointer]
+          - paragraph [ref=e8236]:
+            - text: "Ещё рекомендации:"
+            - link "Отзыв А. Замятина" [ref=e8237] [cursor=pointer]:
+              - /url: https://t.me/zamyatinsk/88
+        - button "Хочу читать" [ref=e8240] [cursor=pointer]
+      - article [ref=e8241]:
+        - 'img "Обложка: Революционный темперамент. Париж в 1748–1789 годах" [ref=e8244]'
+        - generic [ref=e8245]:
+          - generic [ref=e8246]: Народные движения
+          - generic [ref=e8248]:
+            - img [ref=e8249]
+            - text: "1"
+        - generic [ref=e8253]:
+          - heading "Революционный темперамент. Париж в 1748–1789 годах" [level=2] [ref=e8254]
+          - generic [ref=e8255]: "2026"
+        - paragraph [ref=e8256]: Robert Darnton
+        - generic [ref=e8257]:
+          - generic [ref=e8258]: 242 стр.
+          - link "текст" [ref=e8259] [cursor=pointer]:
+            - /url: https://books.yandex.ru/books/OPaDWzEK
+        - generic [ref=e8260]:
+          - paragraph [ref=e8261] [cursor=pointer]: "Как Париж пришел к 1789 году? Что на самом деле думали и чувствовали парижане в десятилетия, предшествовавшие Великой французской революции? Выдающийся историк Р. Дарнтон в своей новой книге предлагает оригинальный ответ: он исследует не столько политико-экономические причины революции, сколько созревание особого «революционного темперамента» — коллективного умонастроения, которое сделало возможным взрыв 1789 года. Дарнтон погружает читателя в гущу парижской жизни 1748–1789 годов, прослеживая формирование нового общественного сознания через уникальную «мультимедийную систему» Старого порядка: как новости о войне, налогах, королевских любовницах и полетах на воздушном шаре превращались в песни, памфлеты, слухи и сплетни, распространяясь от салонов и кофеен до рынков и мастерских. Анализируя циркуляцию этих информационных потоков, автор реконструирует социальный опыт горожан и объясняет, как еще за сорок лет до взятия Бастилии в их сознании закрепилась готовность к радикальным переменам."
+          - button "Читать далее" [ref=e8262] [cursor=pointer]
+          - paragraph [ref=e8263]:
+            - text: "Ещё рекомендации:"
+            - link "Рекомендация А. Замятина" [ref=e8264] [cursor=pointer]:
+              - /url: https://t.me/zamyatinsk/535
+        - button "Хочу читать" [ref=e8266] [cursor=pointer]
+  - contentinfo [ref=e8267]:
+    - button "Написать автору проекта" [ref=e8269] [cursor=pointer]
+  - dialog "Личный кабинет" [ref=e8271]:
+    - generic [ref=e8272]:
+      - generic [ref=e8273]:
+        - generic [ref=e8274]: Личный кабинет
+        - generic [ref=e8275]: E2E Telegram User
+      - button "Закрыть" [ref=e8276] [cursor=pointer]: ×
+    - generic [ref=e8277]:
+      - button "Мои книги" [ref=e8278] [cursor=pointer]
+      - button "Предложил:а" [ref=e8279] [cursor=pointer]
+      - button "Подборки" [ref=e8280] [cursor=pointer]
+      - button "Профиль" [active] [ref=e8281] [cursor=pointer]
+    - generic [ref=e8283]:
+      - generic [ref=e8284]:
+        - generic [ref=e8285]: Контактные данные
+        - generic [ref=e8286]:
+          - generic [ref=e8287]:
+            - generic [ref=e8288]: Имя
+            - textbox "Имя" [ref=e8289]: E2E Telegram User
+          - generic [ref=e8290]:
+            - generic [ref=e8291]: Telegram
+            - textbox "Telegram" [ref=e8292]:
+              - /placeholder: "@username"
+              - text: "@e2e_tg_test"
+            - generic [ref=e8293]: Организатор свяжется с вами для записи в группу
+          - button "Сохранить" [disabled] [ref=e8294]
+      - generic [ref=e8295]:
+        - generic [ref=e8296]: Языки чтения
+        - paragraph [ref=e8297]: Выберите языки чтения
+        - generic [ref=e8298]:
+          - button "На русском" [ref=e8299] [cursor=pointer]
+          - button "In English" [ref=e8300] [cursor=pointer]
+          - button "+ ещё" [ref=e8301] [cursor=pointer]
+      - generic [ref=e8302]:
+        - generic [ref=e8303]: Способы входа
+        - paragraph [ref=e8304]: Привязанные способы ведут в этот же профиль и помогают не создать дубль.
+        - generic [ref=e8305]:
+          - generic [ref=e8306]:
+            - generic [ref=e8307]: T
+            - generic [ref=e8308]:
+              - generic [ref=e8310]: Telegram
+              - generic [ref=e8311]: не привязан
+            - generic [ref=e8312]: не привязан
+          - generic [ref=e8313]:
+            - generic [ref=e8314]: G
+            - generic [ref=e8315]:
+              - generic [ref=e8317]: Google
+              - generic [ref=e8318]: не привязан
+            - button "Привязать" [ref=e8319] [cursor=pointer]
+          - generic [ref=e8320]:
+            - generic [ref=e8321]: "@"
+            - generic [ref=e8322]:
+              - generic [ref=e8324]: Почта
+              - generic [ref=e8325]: не привязан
+            - button "Привязать" [ref=e8326] [cursor=pointer]
+      - button "Выйти" [ref=e8328] [cursor=pointer]
+      - button "Удалить аккаунт" [ref=e8330] [cursor=pointer]
+  - alert [ref=e8331]
+```
