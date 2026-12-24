@@ -54,6 +54,11 @@ export const getCachedOpenMatchingSessionId = homeCached('open-matching-session'
   return row?.id ?? null
 })
 
+export const getCachedMatchingStripEnabled = homeCached(
+  'matching-strip-enabled',
+  () => getSiteSetting('matching_strip_enabled'),
+)
+
 export const getCachedHomeCollectionsEnabled = homeCached(
   'collections-home-block-enabled',
   () => getSiteSetting('collections_home_block_enabled'),

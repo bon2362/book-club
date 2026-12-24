@@ -6,12 +6,14 @@ import { isMissingCollectionsSchemaError } from '@/lib/collections/errors'
 type DbLike = typeof db
 
 export interface SiteSettingValues {
+  matching_strip_enabled: boolean
   collections_home_block_enabled: boolean
 }
 
 export type SiteSettingKey = keyof SiteSettingValues
 
 export const SITE_SETTING_DEFAULTS: SiteSettingValues = {
+  matching_strip_enabled: true,
   collections_home_block_enabled: false,
 }
 

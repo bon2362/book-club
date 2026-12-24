@@ -89,3 +89,30 @@ test('гость и вошедший участник при закрытой с
   await waitForHydration(page)
   await expect(page.locator('.nd-matching-strip')).toHaveCount(0)
 })
+
+test('администратор выключает и возвращает плашку без закрытия матчинга', { tag: '@matching-golden' }, async ({
+  page, createMatchingSession, prepareMatchingStrip, loginAsAdmin, dbExec,
+}) => {
+  await prepareMatchingStrip()
+  await createMatchingSession()
+  await loginWithContacts(loginAsAdmin, dbExec)
+  const toggle = page.getByRole('checkbox', { name: 'Показывать плашку «Идёт матчинг» на главной' })
+  const strip = page.locator('.nd-matching-strip')
+
+  for (const enabled of [false, true]) {
+    await page.goto('/admin?tab=matching')
+    await expect(toggle).toBeEnabled()
+    await expect(toggle).toBeChecked({ checked: !enabled })
+    await toggle.click()
+    await expect(toggle).toBeChecked({ checked: enabled })
+    await page.reload()
+    await expect(toggle).toBeEnabled()
+    await expect(toggle).toBeChecked({ checked: enabled })
+
+    await page.goto('/')
+    await page.reload()
+    await waitForHydration(page)
+    if (enabled) await expect(strip).toBeVisible()
+    else await expect(strip).toHaveCount(0)
+  }
+})

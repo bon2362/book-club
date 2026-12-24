@@ -76,7 +76,8 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
   const contactEmail = getUserContactEmail(session?.user)
 
   const [aboutVisible, setAboutVisible] = useState(initialAboutVisible)
-  const [matchingStripVisible, setMatchingStripVisible] = useState(matchingStripSessionId !== null)
+  const [dismissedStripId, setDismissedStripId] = useState<string | null>(null)
+  const matchingStripVisible = matchingStripSessionId !== null && matchingStripSessionId !== dismissedStripId
   const aboutRef = useRef<AboutBlockHandle>(null)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>(initialViewMode)
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -100,7 +101,7 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
   }
 
   function handleCloseMatchingStrip() {
-    setMatchingStripVisible(false)
+    setDismissedStripId(matchingStripSessionId)
     if (matchingStripSessionId) setPrefCookie('matching_strip_dismissed', matchingStripSessionId)
   }
 
