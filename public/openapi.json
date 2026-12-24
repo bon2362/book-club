@@ -69,6 +69,11 @@
       }
     },
     "schemas": {
+      "MatchingStripSetting": {
+        "type": "object",
+        "required": ["enabled"],
+        "properties": { "enabled": { "type": "boolean", "default": true } }
+      },
       "Error": {
         "type": "object",
         "properties": {
@@ -2545,6 +2550,28 @@
           "400": { "description": "Invalid admin action or expectedStateVersion", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
           "403": { "description": "Forbidden", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
           "409": { "description": "Stale state or lifecycle conflict", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+        }
+      }
+    },
+    "/api/admin/matching/strip": {
+      "get": {
+        "tags": ["Admin"],
+        "summary": "Показ плашки матчинга на главной",
+        "security": [{ "sessionCookie": [] }],
+        "responses": {
+          "200": { "description": "Текущая настройка", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MatchingStripSetting" } } } },
+          "403": { "description": "Только для администратора" }
+        }
+      },
+      "patch": {
+        "tags": ["Admin"],
+        "summary": "Изменить показ плашки матчинга для всех сезонов",
+        "security": [{ "sessionCookie": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MatchingStripSetting" } } } },
+        "responses": {
+          "200": { "description": "Сохранённая настройка", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/MatchingStripSetting" } } } },
+          "400": { "description": "Требуется логическое значение enabled" },
+          "403": { "description": "Только для администратора" }
         }
       }
     },

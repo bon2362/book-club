@@ -30,8 +30,8 @@ describe('home-public-data', () => {
 
   it('каждая часть главной кэшируется отдельной записью с меткой главной и страховочным сроком', () => {
     const calls = registrations
-    expect(calls).toHaveLength(6)
-    expect(new Set(calls.map(([, keyParts]) => keyParts.join('/'))).size).toBe(6)
+    expect(calls).toHaveLength(7)
+    expect(new Set(calls.map(([, keyParts]) => keyParts.join('/'))).size).toBe(7)
     for (const [, keyParts, options] of calls) {
       expect(keyParts[0]).toBe('home-public')
       expect(options.tags).toEqual([HOME_PUBLIC_TAG])

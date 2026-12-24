@@ -7,6 +7,7 @@ import AdminMatchingSummary from './AdminMatchingSummary'
 import AdminMatchingBookDemand from './AdminMatchingBookDemand'
 import AdminMatchingParticipantsTab from './AdminMatchingParticipantsTab'
 import AdminMatchingLogTab from './AdminMatchingLogTab'
+import AdminMatchingStripSetting from './AdminMatchingStripSetting'
 import AdminMatchingInstructions from './AdminMatchingInstructions'
 import {
   MATCHING_SUB_TABS,
@@ -281,6 +282,8 @@ export default function AdminMatchingSession() {
           <AdminMatchingSummary summary={coordination?.summary ?? null} />
         </>
       )}
+
+      <AdminMatchingStripSetting />
 
       {newSessionOpen && (
         <AdminMatchingNewSessionForm

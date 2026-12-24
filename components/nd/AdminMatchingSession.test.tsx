@@ -140,6 +140,7 @@ function mockFetch(handlers: Record<string, unknown>) {
 
 function openSessionHandlers(overrides: Record<string, unknown> = {}) {
   return {
+    '/api/admin/matching/strip': { enabled: true },
     '/api/matching/sessions': { data: [SESSION_OPEN, SESSION_CLOSED] },
     '/api/admin/matching/sessions/sess-open/coordination': { summary: SUMMARY, books: [BOOK] },
     '/api/admin/matching/sessions/sess-open/participants': { data: PARTICIPANTS, online: ['ref-abc'] },

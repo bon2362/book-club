@@ -13,6 +13,7 @@ import { resolveMatchingStripSessionId } from '@/lib/matching/strip-visibility'
 import {
   getCachedHomeBooks,
   getCachedHomeCollectionsEnabled,
+  getCachedMatchingStripEnabled,
   getCachedOpenMatchingSessionId,
   getCachedPublishedCollections,
   getCachedPublishedIntro,
@@ -28,12 +29,13 @@ export default async function Home() {
   const cookieStore = await cookies()
   const session = await auth()
   const userId = session?.user?.id
-  const [books, signupUser, tagDescMap, intro, openSessionId, homeBlockEnabled] = await Promise.all([
+  const [books, signupUser, tagDescMap, intro, openSessionId, stripEnabled, homeBlockEnabled] = await Promise.all([
     getCachedHomeBooks(),
     userId ? getSignupForUser(userId).catch(() => null) : Promise.resolve(null),
     getCachedTagDescriptions().catch(() => ({})),
     getCachedPublishedIntro().catch(() => ({ header: null, sections: [] })),
     getCachedOpenMatchingSessionId().catch(() => null),
+    userId ? getCachedMatchingStripEnabled().catch(() => false) : false,
     getCachedHomeCollectionsEnabled().catch(() => false),
   ])
 
@@ -76,7 +78,7 @@ export default async function Home() {
   const initialShowRead = cookieStore.get('show_read')?.value === 'true'
   const matchingStripSessionId = resolveMatchingStripSessionId({
     viewerUserId: session?.user?.id,
-    openSessionId,
+    openSessionId: stripEnabled ? openSessionId : null,
     dismissedSessionId: cookieStore.get('matching_strip_dismissed')?.value ?? null,
   })
 

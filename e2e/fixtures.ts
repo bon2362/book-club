@@ -312,6 +312,7 @@ interface E2EHelpers {
   createTestCollection: (input: TestCollectionInput) => Promise<TestCollection>
   trackCollection: (id: string) => void
   /** Выставляет collections_home_block_enabled и возвращает прежнее значение в teardown. */
+  prepareMatchingStrip: () => Promise<void>
   setHomeCollectionsBlock: (enabled: boolean) => Promise<void>
 
   /**
@@ -357,6 +358,23 @@ async function parkPageBeforeSessionSwitch(page: Page): Promise<void> {
 }
 
 export const test = base.extend<E2EHelpers>({
+  prepareMatchingStrip: async ({ dbExec }, use) => {
+    await use(async () => {
+      const key = 'matching_strip_enabled'
+      const [original] = await dbExec('select value, updated_at from site_settings where id = $1', [key])
+      dbExec.registerCleanup(
+        "delete from audit_log where entity_type = 'site_settings' and entity_id = $1 and occurred_at >= $2",
+        [key, new Date()],
+      )
+      if (original) {
+        dbExec.registerCleanup('update site_settings set value = $2::jsonb, updated_at = $3 where id = $1',
+          [key, JSON.stringify(original.value), original.updated_at])
+      } else {
+        dbExec.registerCleanup('delete from site_settings where id = $1', [key])
+      }
+      await dbExec('delete from site_settings where id = $1', [key])
+    })
+  },
   setHomeCollectionsBlock: async ({ dbExec }, use) => {
     const rows = await dbExec("select value from site_settings where id = 'collections_home_block_enabled'") as Array<{ value: unknown }>
     const original = rows[0]?.value
