@@ -100,7 +100,7 @@ export function createFakeTx(options: FakeTxOptions = {}) {
 const TABLES = [
   'users', 'books', 'bookPriorities', 'signupBooks', 'matchingSessions', 'matchingSessionParticipants',
   'matchingBookIntents', 'matchingSessionBookStates', 'matchingCircles', 'matchingBookAssignments',
-  'matchingEvents', 'matchingNotices',
+  'matchingEvents', 'matchingNotices', 'userIdentities',
 ]
 
 /** Подмена `@/lib/db/schema`: таблица знает своё имя, колонка — строка `таблица.колонка`. */

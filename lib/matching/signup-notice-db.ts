@@ -1,0 +1,184 @@
+import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
+import type { db } from '@/lib/db'
+import {
+  books,
+  matchingBookAssignments,
+  matchingBookIntents,
+  matchingEvents,
+  matchingSessionBookStates,
+  matchingSessionParticipants,
+  signupBooks,
+  userIdentities,
+  users,
+} from '@/lib/db/schema'
+import { withAuditContext } from '@/lib/audit/with-audit-context'
+import { sendTelegramPrivateMessage } from '@/lib/telegram-bot'
+import { buildMatchingEventRows } from './matching-events'
+import { openedBookIds, signupOpenRecipients, type BookHolders } from './signup-opening'
+
+type DbClient = typeof db
+
+const EVENT_TYPE = 'signup_open_notified'
+// Адрес постоянный: Telegram не принимает в кнопках ссылки на localhost.
+const MATCHING_PAGE_URL = 'https://www.slowreading.club/matching'
+
+export interface BookHoldersState {
+  holders: BookHolders
+  hardUserIds: BookHolders
+  assignedUserIds: BookHolders
+  formedBookIds: ReadonlySet<string>
+}
+
+/** Книга, на которую открылась запись, и те, кому об этом сообщить. */
+export interface SignupOpening {
+  bookId: string
+  userIds: string[]
+}
+
+function groupByBook(rows: Array<{ bookId: string; userId: string }>): Map<string, Set<string>> {
+  const result = new Map<string, Set<string>>()
+  for (const { bookId, userId } of rows) {
+    const userIds = result.get(bookId) ?? new Set<string>()
+    userIds.add(userId)
+    result.set(bookId, userIds)
+  }
+  return result
+}
+
+/**
+ * Участники каждой книги сессии. Считаются так же, как на странице подбора
+ * (`book-public-state.ts`): книга в списке, запись или назначение. Те, кого
+ * отправили читать, в подборе не участвуют.
+ */
+export async function loadBookHolders(tx: DbClient, sessionId: string): Promise<BookHoldersState> {
+  const activeParticipant = (userId: typeof signupBooks.userId | typeof matchingBookIntents.userId | typeof matchingBookAssignments.userId) => and(
+    eq(matchingSessionParticipants.sessionId, sessionId),
+    eq(matchingSessionParticipants.userId, userId),
+    isNull(matchingSessionParticipants.completedAt),
+  )
+  const [interests, intents, assignments, formed] = await Promise.all([
+    tx.select({ bookId: signupBooks.bookId, userId: signupBooks.userId })
+      .from(signupBooks)
+      .innerJoin(matchingSessionParticipants, activeParticipant(signupBooks.userId))
+      .where(isNull(signupBooks.personalStatus)),
+    tx.select({ bookId: matchingBookIntents.bookId, userId: matchingBookIntents.userId, kind: matchingBookIntents.kind })
+      .from(matchingBookIntents)
+      .innerJoin(matchingSessionParticipants, activeParticipant(matchingBookIntents.userId))
+      .where(eq(matchingBookIntents.sessionId, sessionId)),
+    tx.select({ bookId: matchingBookAssignments.bookId, userId: matchingBookAssignments.userId })
+      .from(matchingBookAssignments)
+      .innerJoin(matchingSessionParticipants, activeParticipant(matchingBookAssignments.userId))
+      .where(eq(matchingBookAssignments.sessionId, sessionId)),
+    tx.select({ bookId: matchingSessionBookStates.bookId })
+      .from(matchingSessionBookStates)
+      .where(eq(matchingSessionBookStates.sessionId, sessionId)),
+  ])
+  return {
+    holders: groupByBook([...interests, ...intents, ...assignments]),
+    hardUserIds: groupByBook(intents.filter((intent) => intent.kind === 'hard')),
+    assignedUserIds: groupByBook(assignments),
+    formedBookIds: new Set(formed.map((row) => row.bookId)),
+  }
+}
+
+export function findSignupOpenings(
+  before: BookHoldersState,
+  after: BookHoldersState,
+  subjectUserId: string | null,
+): SignupOpening[] {
+  const nobody: ReadonlySet<string> = new Set()
+  return openedBookIds(before.holders, after.holders, after.formedBookIds).map((bookId) => ({
+    bookId,
+    userIds: signupOpenRecipients({
+      holders: after.holders.get(bookId) ?? nobody,
+      subjectUserId,
+      hardUserIds: after.hardUserIds.get(bookId) ?? nobody,
+      assignedUserIds: after.assignedUserIds.get(bookId) ?? nobody,
+    }),
+  }))
+}
+
+/**
+ * Личные сообщения бота о том, что на книгу открылась запись.
+ *
+ * Отметка в `matching_events` сохраняется до отправки, поэтому о каждой книге
+ * человек узнаёт не больше одного раза за сессию. Если Telegram откажет,
+ * повторной попытки не будет.
+ *
+ * Best-effort: сбой не должен влиять на уже сохранённое изменение списка.
+ */
+export async function notifySignupOpened(input: {
+  sessionId: string
+  stateVersion: number
+  openings: SignupOpening[]
+}): Promise<void> {
+  if (input.openings.every((opening) => opening.userIds.length === 0)) return
+  try {
+    const messages = await claimMessages(input)
+    await Promise.allSettled(messages.map((message) => sendTelegramPrivateMessage({
+      chatId: message.chatId,
+      text: `На книгу "${message.bookTitle}" теперь можно записаться: она есть в списках минимум у трёх участников.`,
+      replyMarkup: { inline_keyboard: [[{ text: 'Перейти к записи', url: MATCHING_PAGE_URL }]] },
+    })))
+  } catch (error) {
+    console.error('[signup-notice] notifySignupOpened failed', { errorName: (error as Error)?.name })
+  }
+}
+
+async function claimMessages(input: {
+  sessionId: string
+  stateVersion: number
+  openings: SignupOpening[]
+}): Promise<Array<{ chatId: string; bookTitle: string }>> {
+  const bookIds = input.openings.map((opening) => opening.bookId)
+  const userIds = Array.from(new Set(input.openings.flatMap((opening) => opening.userIds)))
+
+  return withAuditContext({ actorUserId: null, source: 'system' }, async (tx) => {
+    // Блокировка сессии не даёт двум одновременным изменениям сообщить об одной книге дважды.
+    await tx.execute(sql`SELECT id FROM matching_sessions WHERE id = ${input.sessionId} FOR UPDATE`)
+    const [identityRows, bookRows, notifiedRows] = await Promise.all([
+      // Telegram может быть привязан не один: в Map остаётся последний использованный.
+      tx.select({ userId: userIdentities.userId, chatId: userIdentities.providerAccountId, name: users.name })
+        .from(userIdentities)
+        .innerJoin(users, eq(users.id, userIdentities.userId))
+        .where(and(eq(userIdentities.provider, 'telegram'), inArray(userIdentities.userId, userIds)))
+        .orderBy(asc(userIdentities.lastSeenAt)),
+      tx.select({ id: books.id, title: books.title }).from(books).where(inArray(books.id, bookIds)),
+      tx.select({ bookId: matchingEvents.bookId, userId: matchingEvents.subjectUserId })
+        .from(matchingEvents)
+        .where(and(
+          eq(matchingEvents.sessionId, input.sessionId),
+          eq(matchingEvents.eventType, EVENT_TYPE),
+          inArray(matchingEvents.bookId, bookIds),
+          inArray(matchingEvents.subjectUserId, userIds),
+        )),
+    ])
+    const recipients = new Map(identityRows.map((row) => [row.userId, row]))
+    const titles = new Map(bookRows.map((row) => [row.id, row.title]))
+    const notified = new Set(notifiedRows.map((row) => `${row.userId}:${row.bookId}`))
+
+    const messages = input.openings.flatMap(({ bookId, userIds: openingUserIds }) => (
+      openingUserIds.flatMap((userId) => {
+        const recipient = recipients.get(userId)
+        const bookTitle = titles.get(bookId)
+        if (!recipient || !bookTitle || notified.has(`${userId}:${bookId}`)) return []
+        return [{ userId, bookId, bookTitle, chatId: recipient.chatId }]
+      })
+    ))
+    if (messages.length === 0) return []
+
+    await tx.insert(matchingEvents).values(buildMatchingEventRows({
+      sessionId: input.sessionId,
+      actor: { userId: null, label: null, source: 'system' },
+      namesByUserId: new Map(identityRows.map((row) => [row.userId, row.name?.trim() || 'Без имени'])),
+      bookTitlesById: titles,
+      events: messages.map(({ userId, bookId }) => ({
+        eventType: EVENT_TYPE,
+        stateVersion: input.stateVersion,
+        subjectUserId: userId,
+        bookId,
+      })),
+    }))
+    return messages
+  })
+}

@@ -284,3 +284,11 @@ describe('formatMatchingEvent — detail', () => {
     expect(typeof formatMatchingEvent(e)).toBe('string')
   })
 })
+
+describe('сообщение бота об открытой записи', () => {
+  it('в журнале видно, что это за событие и о какой книге', () => {
+    const notified = event('signup_open_notified', { metadata: { bookTitle: 'Капитал' } })
+    expect(matchingEventTypeLabel(notified.eventType)).toBe('Сообщение об открытой записи')
+    expect(formatMatchingEvent(notified)).toBe('Капитал')
+  })
+})

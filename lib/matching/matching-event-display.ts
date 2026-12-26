@@ -53,6 +53,7 @@ export function matchingEventTypeLabel(eventType: string): string {
     case 'admin_assignment_placed': return 'Назначение размещено'
     case 'admin_circle_created': return 'Круг создан админом'
     case 'admin_circle_deleted': return 'Круг удалён админом'
+    case 'signup_open_notified': return 'Сообщение об открытой записи'
     case 'session_closed': return 'Сессия закрыта'
     case 'session_open': return 'Сессия открыта снова'
     default: return eventType

@@ -4,6 +4,7 @@ import {
   editTelegramTopicMessage,
   parseTelegramCalendarCallbackData,
   renderTelegramTopicMessage,
+  sendTelegramPrivateMessage,
   sendTelegramTopicMessage,
   telegramCalendarCallbackData,
 } from './telegram-bot'
@@ -108,5 +109,34 @@ describe('renderTelegramTopicMessage', () => {
   it('не содержит персональной отметки — клавиатура общая для темы', () => {
     const { replyMarkup } = renderTelegramTopicMessage(announcement, 'slow_rising_bot')
     expect(JSON.stringify(replyMarkup)).not.toMatch(/✓|✔|ваш|вы /i)
+  })
+})
+
+describe('личное сообщение', () => {
+  const button = { inline_keyboard: [[{ text: 'Открыть', url: 'https://example.test/' }]] }
+
+  it('отправляет текст с кнопками и сообщает об успехе', async () => {
+    ;(global.fetch as jest.Mock).mockReturnValue(telegramResponse({ ok: true, result: { message_id: 5 } }))
+    await expect(sendTelegramPrivateMessage({ chatId: '4242', text: 'Привет', replyMarkup: button })).resolves.toBe(true)
+    expect((global.fetch as jest.Mock).mock.calls[0][0]).toBe(`https://api.telegram.org/bot${TOKEN}/sendMessage`)
+    expect(lastBody()).toEqual({ chat_id: '4242', text: 'Привет', reply_markup: button })
+  })
+
+  it('возвращает false, если человек заблокировал бота, и не пишет токен в лог', async () => {
+    ;(global.fetch as jest.Mock).mockReturnValue(telegramResponse({ ok: false, description: 'Forbidden: bot was blocked by the user' }, 403))
+    await expect(sendTelegramPrivateMessage({ chatId: '4242', text: 'Привет' })).resolves.toBe(false)
+    expect(JSON.stringify((console.error as jest.Mock).mock.calls)).not.toContain(TOKEN)
+  })
+
+  it('перестаёт ждать Telegram через 5 секунд', async () => {
+    const controller = new AbortController()
+    const timeout = jest.spyOn(AbortSignal, 'timeout').mockReturnValue(controller.signal)
+    ;(global.fetch as jest.Mock).mockImplementation((_url: string, init: RequestInit) => new Promise((_resolve, reject) => {
+      init.signal?.addEventListener('abort', () => reject(new Error('aborted')))
+    }))
+    const sending = sendTelegramPrivateMessage({ chatId: '4242', text: 'Привет' })
+    controller.abort()
+    await expect(sending).resolves.toBe(false)
+    expect(timeout).toHaveBeenCalledWith(5000)
   })
 })
