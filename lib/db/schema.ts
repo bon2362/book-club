@@ -450,6 +450,12 @@ export const telegramCalendarTopics = pgTable('telegram_calendar_topics', {
   scheduleIdx: index('telegram_calendar_topics_schedule_idx').on(t.scheduleId),
 }))
 
+/** Кто отключил личные сообщения бота об открытой записи: есть строка — не писать. */
+export const telegramNoticeOptouts = pgTable('telegram_notice_optouts', {
+  userId: text('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
+  createdAt: timestamp('created_at', { mode: 'date', withTimezone: true }).notNull().defaultNow(),
+})
+
 export const matchingNotices = pgTable('matching_notices', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   sessionId: text('session_id').notNull().references(() => matchingSessions.id, { onDelete: 'cascade' }),

@@ -49,12 +49,15 @@ jest.mock('@/lib/calendar/telegram-topic-calendar', () => {
   }
 })
 
+jest.mock('@/lib/telegram-notice-optout', () => ({ handleNoticeCallback: jest.fn(async () => false) }))
+
 jest.mock('@/lib/audit/with-audit-context', () => ({
   withAuditContext: (_ctx: unknown, fn: (tx: unknown) => unknown) => fn({}),
 }))
 
 jest.mock('@/lib/db', () => ({ db: {} }))
 
+import { handleNoticeCallback } from '@/lib/telegram-notice-optout'
 import { resolveOrCreateUserFromIdentity, linkVerifiedIdentityToUser, IdentityConflictError } from '@/lib/user-identities'
 import { bindTelegramLoginNonce, consumeTelegramPreauthToken } from '@/lib/telegram-auth'
 import { answerTelegramCallback, sendTelegramMessage, sendTelegramTopicMessage, telegramCalendarCallbackData } from '@/lib/telegram-bot'
@@ -224,6 +227,16 @@ describe('POST /api/telegram/webhook — календарь в теме', () => 
     expect(toggleTelegramTopicSlot).toHaveBeenCalledWith({ actor: member, bindingId: 'binding-1', chatId: '-100500', messageThreadId: 7, startsAt })
     expect(answerTelegramCallback).toHaveBeenCalledWith('cb-1', 'Отмечено')
     expect(publishTelegramTopicAnnouncement).toHaveBeenCalledWith(binding, member)
+  })
+
+  it('кнопка отключения сообщений не попадает в календарь', async () => {
+    ;(handleNoticeCallback as jest.Mock).mockResolvedValueOnce(true)
+    const update = callback({ data: 'signup-notices:off' })
+    const res = await POST(makeRequest(update))
+    expect(res.status).toBe(200)
+    expect(handleNoticeCallback).toHaveBeenCalledWith(update.callback_query)
+    expect(toggleTelegramTopicSlot).not.toHaveBeenCalled()
+    expect(answerTelegramCallback).not.toHaveBeenCalled()
   })
 
   it('повторное нажатие: toast «Снято»', async () => {
