@@ -448,6 +448,9 @@
 .nd-mb-intro { margin-bottom: 1rem; }
 .nd-mb-intro h2 { margin: 0; font: 700 1.28rem/1.2 var(--nd-serif); }
 .nd-mb-intro p { max-width: 64ch; margin: 0.3rem 0 0; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; }
+.nd-mb-intro-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.7rem 1.5rem; }
+.nd-mb-intro-text { min-width: 0; }
+.nd-mb-intro-row .nd-mb-add { margin-top: 0.45rem; }
 .nd-mb-intro-disclosure { max-width: 64ch; margin-top: 0.3rem; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; }
 .nd-mb-intro-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
 /* Подчёркивание рисуем текстовой декорацией, а не border-bottom: на мобильном
@@ -556,7 +559,12 @@
 .nd-mb-btn.is-hard:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
 .nd-mb-btn.is-conditional { border-color: var(--hair); background: transparent; color: var(--text-secondary); }
 .nd-mb-btn.is-conditional.is-active { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+.nd-mb-btn.is-outline { border-color: var(--hair-strong); background: var(--bg-input); color: var(--accent-hover); }
+.nd-mb-btn.is-outline:hover { background: var(--accent-soft); }
 .nd-mb-btn.is-ghost { border-color: transparent; background: transparent; color: var(--text-muted); }
+/* Ссылка, оформленная как кнопка: ведёт в каталог. */
+.nd-mb-add { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap; }
+.nd-mb-add:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .nd-mb-btn:disabled { cursor: wait; opacity: 0.5; }
 .nd-mb-split { position: relative; display: inline-flex; flex-direction: column; }
 .nd-mb-split-bar { display: inline-flex; border-radius: var(--radius-control); overflow: hidden; }
@@ -575,6 +583,8 @@
 .nd-mb-unplaced, .nd-mb-message { border-left: 3px solid var(--status-warn); padding-left: 0.65rem; color: var(--text-secondary); font-size: 0.78rem; }
 .nd-mb-message { margin-bottom: 0.8rem; border-left-color: var(--accent); color: var(--accent); }
 .nd-mb-empty { padding: 2rem 1rem; color: var(--text-muted); text-align: center; }
+.nd-mb-empty p { margin: 0; }
+.nd-mb-empty .nd-mb-add { min-height: 44px; margin-top: 1rem; }
 .nd-mb-admin { margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid var(--hair-soft); }
 .nd-mb-admin-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; padding: 0.55rem 1.3rem; border-bottom: 1px solid var(--hair); background: var(--surface-soft); color: var(--text-secondary); font-size: 0.75rem; }
 .nd-mb-admin-toolbar button,
@@ -610,6 +620,8 @@
 @media (max-width: 540px) {
   .nd-mb-view { padding: 0.35rem 0 2.5rem; }
   .nd-mb-intro-summary .p-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .nd-mb-intro-row { flex-direction: column; align-items: stretch; }
+  .nd-mb-intro-row .nd-mb-add { min-height: 44px; margin-top: 0; }
   .nd-mb-list { gap: 0.85rem; }
   .nd-mb-tail-toggle { padding: 0.75rem 0.8rem; }
   .nd-mb-card { padding: 0.9rem 0.95rem; }
