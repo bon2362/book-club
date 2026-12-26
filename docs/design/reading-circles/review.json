@@ -1,0 +1,86 @@
+[
+  {
+    "location": "Р1",
+    "trigger_condition": "Книга пока у одного или двух",
+    "guard_snippet": "interest >= 3",
+    "potential_consequence": "Раннее согласие устаревает без компании"
+  },
+  {
+    "location": "Р1",
+    "trigger_condition": "После старта или новой рассылки человек первым подтверждает",
+    "guard_snippet": "now - last >= 168",
+    "potential_consequence": "Сразу приходит повтор"
+  },
+  {
+    "location": "Р2",
+    "trigger_condition": "Семь суток истекли ровно в момент нажатия",
+    "guard_snippet": "now < until",
+    "potential_consequence": "Просроченное согласие создаёт круг"
+  },
+  {
+    "location": "Р2",
+    "trigger_condition": "Участник отвечает из старого уведомления",
+    "guard_snippet": "currentOffer === messageOffer",
+    "potential_consequence": "Отказ отменяет новое решение"
+  },
+  {
+    "location": "Р3",
+    "trigger_condition": "Четвёртый пришёл при открытом доборе",
+    "guard_snippet": "open ? inviteNewOnly() : broadcast()",
+    "potential_consequence": "Дубли приглашений и параллельный набор"
+  },
+  {
+    "location": "Р3",
+    "trigger_condition": "Двое претендуют на пятое место",
+    "guard_snippet": "members.length < 5 && open",
+    "potential_consequence": "Шестой занимает несуществующее место"
+  },
+  {
+    "location": "Р4",
+    "trigger_condition": "Сразу несколько восстановлений дают третьего",
+    "guard_snippet": "restoreBatchThenForm()",
+    "potential_consequence": "Первая тройка отменяет сознательный выбор"
+  },
+  {
+    "location": "Р4",
+    "trigger_condition": "За время паузы появился готовый круг",
+    "guard_snippet": "restoreOnlyIfCollecting()",
+    "potential_consequence": "Автоматическое вступление без выбора"
+  },
+  {
+    "location": "Р5",
+    "trigger_condition": "Один вышел из открытой тройки",
+    "guard_snippet": "if (size < 3) stopWithoutBroadcast()",
+    "potential_consequence": "Рассылка ищет замену против воли группы"
+  },
+  {
+    "location": "Р5",
+    "trigger_condition": "После распада пары нужна новая группа",
+    "guard_snippet": "keepOldMembershipSeparate()",
+    "potential_consequence": "Невозможно отличить замену от нового сбора"
+  },
+  {
+    "location": "Р5",
+    "trigger_condition": "Участник прочитал и позже вышел",
+    "guard_snippet": "keepReadStatus()",
+    "potential_consequence": "Прочитанное снова попадает в раздел «Хочу читать»"
+  },
+  {
+    "location": "Р6",
+    "trigger_condition": "Замена уже в другом круге той же книги",
+    "guard_snippet": "oneMembershipPerBook()",
+    "potential_consequence": "Два места у одного человека"
+  },
+  {
+    "location": "Р6",
+    "trigger_condition": "Ссылка добавлена повторно или после выхода",
+    "guard_snippet": "changed && currentMember",
+    "potential_consequence": "Повтор или раскрытие ссылки"
+  },
+  {
+    "location": "Р7",
+    "trigger_condition": "Книга убрана из списка при двух активных ответах других",
+    "guard_snippet": "retainOthersUntilExpiry()",
+    "potential_consequence": "Потеря чужих ответов"
+  }
+]
