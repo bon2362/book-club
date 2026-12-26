@@ -185,6 +185,23 @@ describe('notifySignupOpened', () => {
     expect(sendMock.mock.calls.map(([message]) => message.chatId)).toEqual(['101', '102'])
   })
 
+  it('если Telegram не подтвердил отправку, добавляет об этом запись в журнал', async () => {
+    const tx = useTx(people)
+    sendMock.mockResolvedValueOnce(false).mockResolvedValueOnce(true)
+    await notify([{ bookId: 'b1', userIds: ['anna', 'boris'] }, { bookId: 'b2', userIds: ['anna'] }])
+
+    expect(tx.writes).toHaveLength(2)
+    expect(tx.writes[1].values).toEqual(['b1', 'b2'].map(bookId => expect.objectContaining({
+      eventType: 'signup_open_unconfirmed', subjectUserId: 'anna', bookId, source: 'system', stateVersion: 7,
+    })))
+  })
+
+  it('если всё отправлено, лишних записей в журнале нет', async () => {
+    const tx = useTx(people)
+    await notify([{ bookId: 'b1', userIds: ['anna', 'boris'] }])
+    expect(tx.writes).toHaveLength(1)
+  })
+
   it('не бросает ошибку, если база недоступна', async () => {
     withAuditMock.mockRejectedValue(new Error('db down'))
     await expect(notify([{ bookId: 'b1', userIds: ['anna'] }])).resolves.toBeUndefined()

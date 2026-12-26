@@ -60,14 +60,19 @@ test('a reader who turned messages off is skipped, the other one is still told',
   expect(await notified(admin.request, session.id)).toEqual([`${participantB.userId}:${book.id}`])
 })
 
-test('merging accounts keeps messages turned off', async ({ matchingApiFixture, dbExec }, testInfo) => {
-  const { admin } = matchingApiFixture
+test('merging accounts keeps messages turned off and remembers what was already told', async ({ matchingApiFixture, dbExec }, testInfo) => {
+  const { admin, session, books } = matchingApiFixture
   const seed = testInfo.testId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10)
   const [sourceId, targetId] = [`__e2e_optout_source_${seed}__`, `__e2e_optout_target_${seed}__`]
   dbExec.registerCleanup('delete from "user" where id = any($1::text[])', [[sourceId, targetId]])
   dbExec.registerCleanup('delete from user_merge_events where source_user_id = $1', [sourceId])
   await dbExec('insert into "user" (id, name) values ($1, $1), ($2, $2)', [sourceId, targetId])
   await dbExec('insert into telegram_notice_optouts (user_id) values ($1)', [sourceId])
+  await dbExec(
+    `insert into matching_events (id, session_id, event_type, subject_user_id, source, book_id, state_version)
+     values ($1, $2, 'signup_open_notified', $3, 'system', $4, 1)`,
+    [`__e2e_told_${seed}__`, session.id, sourceId, books[0].id],
+  )
 
   const merged = await admin.request.post('/api/admin/users/merge', {
     data: { sourceUserId: sourceId, targetUserId: targetId, reason: 'E2E optout' },
@@ -75,4 +80,5 @@ test('merging accounts keeps messages turned off', async ({ matchingApiFixture, 
   expect(merged.ok(), await merged.text()).toBe(true)
   const rows = await dbExec('select user_id from telegram_notice_optouts where user_id = any($1::text[])', [[sourceId, targetId]])
   expect(rows).toEqual([{ user_id: targetId }])
+  expect(await notified(admin.request, session.id)).toEqual([`${targetId}:${books[0].id}`])
 })

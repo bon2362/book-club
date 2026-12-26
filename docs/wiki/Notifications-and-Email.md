@@ -83,5 +83,5 @@ Authorization: Bearer CRON_SECRET
 | Magic link не приходит | `RESEND_API_KEY`, домен Resend, spam, email provider. |
 | Digest не отправляется | GitHub Actions `Notification Digest`, `CRON_SECRET`, `notification_queue`. |
 | Очередь растет | `/api/admin/digest-status`, Resend errors, debounce window. |
-| Бот не пишет об открытой записи | Применена ли миграция `0069`, привязан ли у человека Telegram, не отключил ли он сообщения (`telegram_notice_optouts`). |
+| Бот не пишет об открытой записи | Применена ли миграция `0069`, привязан ли у человека Telegram, не отключил ли он сообщения (`telegram_notice_optouts`). Если в журнале матчинга есть «Telegram не подтвердил отправку», человек мог заблокировать бота или ни разу не нажать «Старт». |
 | Письма приходят не от того адреса | Resend domain settings и `FROM` в auth/email templates. |

@@ -1,6 +1,9 @@
 import { MIN_CIRCLE_SIZE } from './book-partition'
 import type { MatchingAction } from './session-transition'
 
+/** Событие журнала «человеку сообщили, что на книгу открылась запись». */
+export const SIGNUP_NOTICE_EVENT = 'signup_open_notified'
+
 /** Кто претендует на книгу: `bookId` → идентификаторы участников подбора. */
 export type BookHolders = ReadonlyMap<string, ReadonlySet<string>>
 

@@ -290,5 +290,6 @@ describe('сообщение бота об открытой записи', () =>
     const notified = event('signup_open_notified', { metadata: { bookTitle: 'Капитал' } })
     expect(matchingEventTypeLabel(notified.eventType)).toBe('Сообщение об открытой записи')
     expect(formatMatchingEvent(notified)).toBe('Капитал')
+    expect(matchingEventTypeLabel('signup_open_unconfirmed')).toBe('Telegram не подтвердил отправку')
   })
 })

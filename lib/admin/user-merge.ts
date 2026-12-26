@@ -5,6 +5,7 @@ import {
   feedback,
   matchingBookAssignments,
   matchingBookIntents,
+  matchingEvents,
   matchingSessionParticipants,
   matchingSessions,
   notificationQueue,
@@ -18,6 +19,7 @@ import {
 } from '@/lib/db/schema'
 import type { db as defaultDb } from '@/lib/db'
 import type { PersonalBookStatus } from '@/lib/signup-books'
+import { SIGNUP_NOTICE_EVENT } from '@/lib/matching/signup-opening'
 
 type Tx = typeof defaultDb
 
@@ -391,6 +393,9 @@ export async function mergeUsers(tx: Tx, input: MergeUsersInput) {
   if (optouts.length > 0) {
     await tx.insert(telegramNoticeOptouts).values({ userId: targetUserId }).onConflictDoNothing()
   }
+  // Иначе бот мог бы второй раз сообщить человеку о той же книге.
+  await tx.update(matchingEvents).set({ subjectUserId: targetUserId })
+    .where(and(eq(matchingEvents.subjectUserId, sourceUserId), eq(matchingEvents.eventType, SIGNUP_NOTICE_EVENT)))
   await tx.update(matchingSessions).set({ createdBy: targetUserId }).where(eq(matchingSessions.createdBy, sourceUserId))
   const [sourceParticipants, targetParticipants] = await Promise.all([
     tx.select().from(matchingSessionParticipants).where(eq(matchingSessionParticipants.userId, sourceUserId)),

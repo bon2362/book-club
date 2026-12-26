@@ -17,11 +17,12 @@ import { withAuditContext } from '@/lib/audit/with-audit-context'
 import { sendTelegramPrivateMessage } from '@/lib/telegram-bot'
 import { signupNoticeKeyboard } from '@/lib/telegram-notice-keyboard'
 import { buildMatchingEventRows } from './matching-events'
-import { openedBookIds, signupOpenRecipients, type BookHolders } from './signup-opening'
+import { openedBookIds, SIGNUP_NOTICE_EVENT, signupOpenRecipients, type BookHolders } from './signup-opening'
 
 type DbClient = typeof db
 
-const EVENT_TYPE = 'signup_open_notified'
+const UNCONFIRMED_EVENT = 'signup_open_unconfirmed'
+const SYSTEM_ACTOR = { userId: null, label: null, source: 'system' }
 
 export interface BookHoldersState {
   holders: BookHolders
@@ -34,6 +35,14 @@ export interface BookHoldersState {
 export interface SignupOpening {
   bookId: string
   userIds: string[]
+}
+
+interface SignupNotice {
+  userId: string
+  userName: string
+  chatId: string
+  bookId: string
+  bookTitle: string
 }
 
 function groupByBook(rows: Array<{ bookId: string; userId: string }>): Map<string, Set<string>> {
@@ -103,8 +112,8 @@ export function findSignupOpenings(
  * Личные сообщения бота о том, что на книгу открылась запись.
  *
  * Отметка в `matching_events` сохраняется до отправки, поэтому о каждой книге
- * человек узнаёт не больше одного раза за сессию. Если Telegram откажет,
- * повторной попытки не будет.
+ * человек узнаёт не больше одного раза за сессию. Если Telegram не подтвердит
+ * отправку, повторной попытки не будет, но в журнале появится запись об этом.
  *
  * Best-effort: сбой не должен влиять на уже сохранённое изменение списка.
  */
@@ -115,15 +124,23 @@ export async function notifySignupOpened(input: {
 }): Promise<void> {
   if (input.openings.every((opening) => opening.userIds.length === 0)) return
   try {
-    const titlesByChat = new Map<string, string[]>()
-    for (const { chatId, bookTitle } of await claimNotices(input)) {
-      titlesByChat.set(chatId, [...(titlesByChat.get(chatId) ?? []), bookTitle])
+    const noticesByChat = new Map<string, SignupNotice[]>()
+    for (const notice of await claimNotices(input)) {
+      noticesByChat.set(notice.chatId, [...(noticesByChat.get(notice.chatId) ?? []), notice])
     }
-    await Promise.allSettled(Array.from(titlesByChat, ([chatId, bookTitles]) => sendTelegramPrivateMessage({
-      chatId,
-      text: noticeText(bookTitles),
-      replyMarkup: signupNoticeKeyboard(false),
-    })))
+    const unconfirmed = (await Promise.all(Array.from(noticesByChat, async ([chatId, notices]) => {
+      const sent = await sendTelegramPrivateMessage({
+        chatId,
+        text: noticeText(notices.map((notice) => notice.bookTitle)),
+        replyMarkup: signupNoticeKeyboard(false),
+      }).catch(() => false)
+      return sent ? [] : notices
+    }))).flat()
+    if (unconfirmed.length > 0) {
+      await withAuditContext({ actorUserId: null, source: 'system' }, async (tx) => {
+        await tx.insert(matchingEvents).values(noticeEventRows(input, UNCONFIRMED_EVENT, unconfirmed))
+      })
+    }
   } catch (error) {
     if (isMissingRelationError(error)) {
       // Без таблицы отказов не узнать, кто просил не писать, поэтому молчим всем.
@@ -147,12 +164,31 @@ function noticeText(bookTitles: string[]): string {
   ].join('\n')
 }
 
+function noticeEventRows(
+  input: { sessionId: string; stateVersion: number },
+  eventType: string,
+  notices: SignupNotice[],
+) {
+  return buildMatchingEventRows({
+    sessionId: input.sessionId,
+    actor: SYSTEM_ACTOR,
+    namesByUserId: new Map(notices.map((notice) => [notice.userId, notice.userName])),
+    bookTitlesById: new Map(notices.map((notice) => [notice.bookId, notice.bookTitle])),
+    events: notices.map(({ userId, bookId }) => ({
+      eventType,
+      stateVersion: input.stateVersion,
+      subjectUserId: userId,
+      bookId,
+    })),
+  })
+}
+
 /** Кому и о каких книгах сообщить. Отметки об этом уже сохранены, по одной на книгу. */
 async function claimNotices(input: {
   sessionId: string
   stateVersion: number
   openings: SignupOpening[]
-}): Promise<Array<{ chatId: string; bookTitle: string }>> {
+}): Promise<SignupNotice[]> {
   const bookIds = input.openings.map((opening) => opening.bookId)
   const userIds = Array.from(new Set(input.openings.flatMap((opening) => opening.userIds)))
 
@@ -174,7 +210,7 @@ async function claimNotices(input: {
         .from(matchingEvents)
         .where(and(
           eq(matchingEvents.sessionId, input.sessionId),
-          eq(matchingEvents.eventType, EVENT_TYPE),
+          eq(matchingEvents.eventType, SIGNUP_NOTICE_EVENT),
           inArray(matchingEvents.bookId, bookIds),
           inArray(matchingEvents.subjectUserId, userIds),
         )),
@@ -189,23 +225,12 @@ async function claimNotices(input: {
         const recipient = recipients.get(userId)
         const bookTitle = titles.get(bookId)
         if (!recipient || !bookTitle || optedOut.has(userId) || notified.has(`${userId}:${bookId}`)) return []
-        return [{ userId, bookId, bookTitle, chatId: recipient.chatId }]
+        return [{ userId, userName: recipient.name?.trim() || 'Без имени', chatId: recipient.chatId, bookId, bookTitle }]
       })
     ))
     if (notices.length === 0) return []
 
-    await tx.insert(matchingEvents).values(buildMatchingEventRows({
-      sessionId: input.sessionId,
-      actor: { userId: null, label: null, source: 'system' },
-      namesByUserId: new Map(identityRows.map((row) => [row.userId, row.name?.trim() || 'Без имени'])),
-      bookTitlesById: titles,
-      events: notices.map(({ userId, bookId }) => ({
-        eventType: EVENT_TYPE,
-        stateVersion: input.stateVersion,
-        subjectUserId: userId,
-        bookId,
-      })),
-    }))
+    await tx.insert(matchingEvents).values(noticeEventRows(input, SIGNUP_NOTICE_EVENT, notices))
     return notices
   })
 }
