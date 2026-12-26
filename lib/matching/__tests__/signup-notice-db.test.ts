@@ -92,14 +92,25 @@ describe('notifySignupOpened', () => {
     })
   })
 
-  it('о двух книгах присылает два отдельных сообщения', async () => {
-    useTx(people)
+  it('о книгах, открытых одним действием, присылает каждому одно сообщение со списком его книг', async () => {
+    const tx = useTx(people)
+    await notify([{ bookId: 'b1', userIds: ['anna', 'boris'] }, { bookId: 'b2', userIds: ['anna'] }])
+
+    expect(sendMock.mock.calls.map(([message]) => [message.chatId, message.text])).toEqual([
+      ['101', 'Теперь можно записаться на книги из вашего списка:\n• «Капитал»\n• «Долг»\n\nКаждая есть в списках минимум у трёх участников.'],
+      ['102', 'На книгу «Капитал» теперь можно записаться: она есть в списках минимум у трёх участников.'],
+    ])
+    // Отметка остаётся на каждую книгу: повтор считается по книгам, а не по сообщениям.
+    expect((tx.writes[0].values as Array<{ subjectUserId: string; bookId: string }>).map(row => [row.subjectUserId, row.bookId]))
+      .toEqual([['anna', 'b1'], ['boris', 'b1'], ['anna', 'b2']])
+  })
+
+  it('в списке нет книг, о которых человек уже знает', async () => {
+    useTx({ ...people, matchingEvents: [[{ bookId: 'b1', userId: 'anna' }]] })
     await notify([{ bookId: 'b1', userIds: ['anna'] }, { bookId: 'b2', userIds: ['anna'] }])
 
-    expect(sendMock.mock.calls.map(([message]) => message.chatId)).toEqual(['101', '101'])
     expect(sendMock.mock.calls.map(([message]) => message.text)).toEqual([
-      expect.stringContaining('«Капитал»'),
-      expect.stringContaining('«Долг»'),
+      'На книгу «Долг» теперь можно записаться: она есть в списках минимум у трёх участников.',
     ])
   })
 

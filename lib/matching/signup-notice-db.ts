@@ -115,10 +115,13 @@ export async function notifySignupOpened(input: {
 }): Promise<void> {
   if (input.openings.every((opening) => opening.userIds.length === 0)) return
   try {
-    const messages = await claimMessages(input)
-    await Promise.allSettled(messages.map((message) => sendTelegramPrivateMessage({
-      chatId: message.chatId,
-      text: `На книгу «${message.bookTitle}» теперь можно записаться: она есть в списках минимум у трёх участников.`,
+    const titlesByChat = new Map<string, string[]>()
+    for (const { chatId, bookTitle } of await claimNotices(input)) {
+      titlesByChat.set(chatId, [...(titlesByChat.get(chatId) ?? []), bookTitle])
+    }
+    await Promise.allSettled(Array.from(titlesByChat, ([chatId, bookTitles]) => sendTelegramPrivateMessage({
+      chatId,
+      text: noticeText(bookTitles),
       replyMarkup: signupNoticeKeyboard(false),
     })))
   } catch (error) {
@@ -131,7 +134,21 @@ export async function notifySignupOpened(input: {
   }
 }
 
-async function claimMessages(input: {
+/** Одно действие может открыть сразу много книг: например, участник вступил с готовым списком. */
+function noticeText(bookTitles: string[]): string {
+  if (bookTitles.length === 1) {
+    return `На книгу «${bookTitles[0]}» теперь можно записаться: она есть в списках минимум у трёх участников.`
+  }
+  return [
+    'Теперь можно записаться на книги из вашего списка:',
+    ...bookTitles.map((title) => `• «${title}»`),
+    '',
+    'Каждая есть в списках минимум у трёх участников.',
+  ].join('\n')
+}
+
+/** Кому и о каких книгах сообщить. Отметки об этом уже сохранены, по одной на книгу. */
+async function claimNotices(input: {
   sessionId: string
   stateVersion: number
   openings: SignupOpening[]
@@ -167,7 +184,7 @@ async function claimMessages(input: {
     const titles = new Map(bookRows.map((row) => [row.id, row.title]))
     const notified = new Set(notifiedRows.map((row) => `${row.userId}:${row.bookId}`))
 
-    const messages = input.openings.flatMap(({ bookId, userIds: openingUserIds }) => (
+    const notices = input.openings.flatMap(({ bookId, userIds: openingUserIds }) => (
       openingUserIds.flatMap((userId) => {
         const recipient = recipients.get(userId)
         const bookTitle = titles.get(bookId)
@@ -175,20 +192,20 @@ async function claimMessages(input: {
         return [{ userId, bookId, bookTitle, chatId: recipient.chatId }]
       })
     ))
-    if (messages.length === 0) return []
+    if (notices.length === 0) return []
 
     await tx.insert(matchingEvents).values(buildMatchingEventRows({
       sessionId: input.sessionId,
       actor: { userId: null, label: null, source: 'system' },
       namesByUserId: new Map(identityRows.map((row) => [row.userId, row.name?.trim() || 'Без имени'])),
       bookTitlesById: titles,
-      events: messages.map(({ userId, bookId }) => ({
+      events: notices.map(({ userId, bookId }) => ({
         eventType: EVENT_TYPE,
         stateVersion: input.stateVersion,
         subjectUserId: userId,
         bookId,
       })),
     }))
-    return messages
+    return notices
   })
 }
