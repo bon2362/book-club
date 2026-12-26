@@ -84,8 +84,11 @@ describe('notifySignupOpened', () => {
     expect(sendMock.mock.calls.map(([message]) => message.chatId)).toEqual(['101', '102'])
     expect(sendMock.mock.calls[0][0]).toEqual({
       chatId: '101',
-      text: 'На книгу "Капитал" теперь можно записаться: она есть в списках минимум у трёх участников.',
-      replyMarkup: { inline_keyboard: [[{ text: 'Перейти к записи', url: 'https://www.slowreading.club/matching' }]] },
+      text: 'На книгу «Капитал» теперь можно записаться: она есть в списках минимум у трёх участников.',
+      replyMarkup: { inline_keyboard: [
+        [{ text: 'Перейти к записи', url: 'https://www.slowreading.club/matching' }],
+        [{ text: 'Больше не присылать', callback_data: 'signup-notices:off' }],
+      ] },
     })
   })
 
@@ -95,8 +98,8 @@ describe('notifySignupOpened', () => {
 
     expect(sendMock.mock.calls.map(([message]) => message.chatId)).toEqual(['101', '101'])
     expect(sendMock.mock.calls.map(([message]) => message.text)).toEqual([
-      expect.stringContaining('"Капитал"'),
-      expect.stringContaining('"Долг"'),
+      expect.stringContaining('«Капитал»'),
+      expect.stringContaining('«Долг»'),
     ])
   })
 
@@ -135,6 +138,22 @@ describe('notifySignupOpened', () => {
 
     expect(sendMock).not.toHaveBeenCalled()
     expect(tx.writes).toEqual([])
+  })
+
+  it('не пишет тому, кто отключил сообщения, и ничего о нём не записывает', async () => {
+    const tx = useTx({ ...people, telegramNoticeOptouts: [[{ userId: 'anna' }]] })
+    await notify([{ bookId: 'b1', userIds: ['anna'] }])
+
+    expect(sendMock).not.toHaveBeenCalled()
+    expect(tx.writes).toEqual([])
+  })
+
+  it('молчит и подсказывает про миграцию, пока таблицы отказов нет', async () => {
+    withAuditMock.mockRejectedValue(Object.assign(new Error('relation "telegram_notice_optouts" does not exist'), { code: '42P01' }))
+    await expect(notify([{ bookId: 'b1', userIds: ['anna'] }])).resolves.toBeUndefined()
+
+    expect(sendMock).not.toHaveBeenCalled()
+    expect(JSON.stringify((console.error as jest.Mock).mock.calls)).toContain('0069_telegram_notice_optouts')
   })
 
   it('при двух привязанных Telegram пишет один раз, в последний использованный', async () => {

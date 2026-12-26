@@ -8,19 +8,20 @@ import {
   matchingSessionBookStates,
   matchingSessionParticipants,
   signupBooks,
+  telegramNoticeOptouts,
   userIdentities,
   users,
 } from '@/lib/db/schema'
+import { isMissingRelationError } from '@/lib/db/errors'
 import { withAuditContext } from '@/lib/audit/with-audit-context'
 import { sendTelegramPrivateMessage } from '@/lib/telegram-bot'
+import { signupNoticeKeyboard } from '@/lib/telegram-notice-keyboard'
 import { buildMatchingEventRows } from './matching-events'
 import { openedBookIds, signupOpenRecipients, type BookHolders } from './signup-opening'
 
 type DbClient = typeof db
 
 const EVENT_TYPE = 'signup_open_notified'
-// Адрес постоянный: Telegram не принимает в кнопках ссылки на localhost.
-const MATCHING_PAGE_URL = 'https://www.slowreading.club/matching'
 
 export interface BookHoldersState {
   holders: BookHolders
@@ -117,10 +118,15 @@ export async function notifySignupOpened(input: {
     const messages = await claimMessages(input)
     await Promise.allSettled(messages.map((message) => sendTelegramPrivateMessage({
       chatId: message.chatId,
-      text: `На книгу "${message.bookTitle}" теперь можно записаться: она есть в списках минимум у трёх участников.`,
-      replyMarkup: { inline_keyboard: [[{ text: 'Перейти к записи', url: MATCHING_PAGE_URL }]] },
+      text: `На книгу «${message.bookTitle}» теперь можно записаться: она есть в списках минимум у трёх участников.`,
+      replyMarkup: signupNoticeKeyboard(false),
     })))
   } catch (error) {
+    if (isMissingRelationError(error)) {
+      // Без таблицы отказов не узнать, кто просил не писать, поэтому молчим всем.
+      console.error('[signup-notice] apply drizzle/0069_telegram_notice_optouts.sql to enable messages')
+      return
+    }
     console.error('[signup-notice] notifySignupOpened failed', { errorName: (error as Error)?.name })
   }
 }
@@ -136,7 +142,10 @@ async function claimMessages(input: {
   return withAuditContext({ actorUserId: null, source: 'system' }, async (tx) => {
     // Блокировка сессии не даёт двум одновременным изменениям сообщить об одной книге дважды.
     await tx.execute(sql`SELECT id FROM matching_sessions WHERE id = ${input.sessionId} FOR UPDATE`)
-    const [identityRows, bookRows, notifiedRows] = await Promise.all([
+    const [optoutRows, identityRows, bookRows, notifiedRows] = await Promise.all([
+      tx.select({ userId: telegramNoticeOptouts.userId })
+        .from(telegramNoticeOptouts)
+        .where(inArray(telegramNoticeOptouts.userId, userIds)),
       // Telegram может быть привязан не один: в Map остаётся последний использованный.
       tx.select({ userId: userIdentities.userId, chatId: userIdentities.providerAccountId, name: users.name })
         .from(userIdentities)
@@ -153,6 +162,7 @@ async function claimMessages(input: {
           inArray(matchingEvents.subjectUserId, userIds),
         )),
     ])
+    const optedOut = new Set(optoutRows.map((row) => row.userId))
     const recipients = new Map(identityRows.map((row) => [row.userId, row]))
     const titles = new Map(bookRows.map((row) => [row.id, row.title]))
     const notified = new Set(notifiedRows.map((row) => `${row.userId}:${row.bookId}`))
@@ -161,7 +171,7 @@ async function claimMessages(input: {
       openingUserIds.flatMap((userId) => {
         const recipient = recipients.get(userId)
         const bookTitle = titles.get(bookId)
-        if (!recipient || !bookTitle || notified.has(`${userId}:${bookId}`)) return []
+        if (!recipient || !bookTitle || optedOut.has(userId) || notified.has(`${userId}:${bookId}`)) return []
         return [{ userId, bookId, bookTitle, chatId: recipient.chatId }]
       })
     ))

@@ -41,3 +41,38 @@ test('the third reader opens sign-up: the other two are told once, even if the b
   expect(added.ok(), await added.text()).toBe(true)
   expect(await notified(admin.request, session.id)).toEqual(told)
 })
+
+test('a reader who turned messages off is skipped, the other one is still told', async ({ matchingApiFixture, dbExec }) => {
+  test.setTimeout(120_000)
+  const { session, books, participantA, participantB, admin, addParticipant } = matchingApiFixture
+  const [book] = books
+  const stamp = Date.now()
+  for (const [userId, telegramId] of [[participantA.userId, `9994${stamp}`], [participantB.userId, `9995${stamp}`]]) {
+    await dbExec(
+      `insert into user_identities (id, user_id, provider, provider_account_id) values ($1, $2, 'telegram', $3)`,
+      [`__e2e_tg_notice_${telegramId}__`, userId, telegramId],
+    )
+    dbExec.registerCleanup(`delete from user_identities where provider = 'telegram' and provider_account_id = $1`, [telegramId])
+  }
+  await dbExec('insert into telegram_notice_optouts (user_id) values ($1)', [participantA.userId])
+
+  await addParticipant('Вера Optout E2E', [book])
+  expect(await notified(admin.request, session.id)).toEqual([`${participantB.userId}:${book.id}`])
+})
+
+test('merging accounts keeps messages turned off', async ({ matchingApiFixture, dbExec }, testInfo) => {
+  const { admin } = matchingApiFixture
+  const seed = testInfo.testId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 10)
+  const [sourceId, targetId] = [`__e2e_optout_source_${seed}__`, `__e2e_optout_target_${seed}__`]
+  dbExec.registerCleanup('delete from "user" where id = any($1::text[])', [[sourceId, targetId]])
+  dbExec.registerCleanup('delete from user_merge_events where source_user_id = $1', [sourceId])
+  await dbExec('insert into "user" (id, name) values ($1, $1), ($2, $2)', [sourceId, targetId])
+  await dbExec('insert into telegram_notice_optouts (user_id) values ($1)', [sourceId])
+
+  const merged = await admin.request.post('/api/admin/users/merge', {
+    data: { sourceUserId: sourceId, targetUserId: targetId, reason: 'E2E optout' },
+  })
+  expect(merged.ok(), await merged.text()).toBe(true)
+  const rows = await dbExec('select user_id from telegram_notice_optouts where user_id = any($1::text[])', [[sourceId, targetId]])
+  expect(rows).toEqual([{ user_id: targetId }])
+})

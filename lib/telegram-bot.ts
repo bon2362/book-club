@@ -115,6 +115,19 @@ export async function editTelegramTopicMessage(input: {
   return 'failed'
 }
 
+/** Меняет кнопки под сообщением бота, не трогая текст. */
+export async function editTelegramReplyMarkup(input: {
+  chatId: string
+  messageId: number
+  replyMarkup: TelegramReplyMarkup
+}): Promise<void> {
+  await callBotApi('editMessageReplyMarkup', {
+    chat_id: input.chatId,
+    message_id: input.messageId,
+    reply_markup: input.replyMarkup,
+  })
+}
+
 /** Личное всплывающее уведомление нажавшему кнопку. */
 export async function answerTelegramCallback(callbackQueryId: string, text: string, options: { showAlert?: boolean } = {}): Promise<void> {
   await callBotApi('answerCallbackQuery', {

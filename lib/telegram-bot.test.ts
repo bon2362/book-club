@@ -1,6 +1,7 @@
 /** @jest-environment node */
 import {
   answerTelegramCallback,
+  editTelegramReplyMarkup,
   editTelegramTopicMessage,
   parseTelegramCalendarCallbackData,
   renderTelegramTopicMessage,
@@ -138,5 +139,15 @@ describe('личное сообщение', () => {
     controller.abort()
     await expect(sending).resolves.toBe(false)
     expect(timeout).toHaveBeenCalledWith(5000)
+  })
+})
+
+describe('кнопки под сообщением', () => {
+  it('меняет только кнопки, не трогая текст', async () => {
+    const button = { inline_keyboard: [[{ text: 'Снова', callback_data: 'x:on' }]] }
+    ;(global.fetch as jest.Mock).mockReturnValue(telegramResponse({ ok: true, result: {} }))
+    await editTelegramReplyMarkup({ chatId: '4242', messageId: 9, replyMarkup: button })
+    expect((global.fetch as jest.Mock).mock.calls[0][0]).toBe(`https://api.telegram.org/bot${TOKEN}/editMessageReplyMarkup`)
+    expect(lastBody()).toEqual({ chat_id: '4242', message_id: 9, reply_markup: button })
   })
 })

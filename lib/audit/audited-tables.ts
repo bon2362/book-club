@@ -40,6 +40,7 @@ export const AUDITED_TABLES = [
   'circle_schedules',
   'circle_meetings',
   'telegram_calendar_topics',
+  'telegram_notice_optouts',
   'book_collections',
   'book_collection_items',
   'site_settings',

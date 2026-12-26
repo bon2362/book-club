@@ -157,6 +157,7 @@ erDiagram
 | `notification_queue` | Очередь email-уведомлений. | Позволяет отправлять digest, а не письмо на каждое действие. |
 | `intro_sections` | Редактируемые блоки intro на главной. | Позволяет менять объяснение сайта из админки. |
 | `telegram_preauth_tokens` | Короткоживущие токены Telegram-входа. | Нужны для безопасного Telegram redirect flow. |
+| `telegram_notice_optouts` | Кто отключил сообщения бота об открытой записи. | Позволяет не писать тем, кто об этом попросил. |
 | `matching_sessions` | Matching-сессии: `open | closed`, размеры групп и `state_version`. | Координирует транзакционные книжные изменения. |
 | `matching_session_participants` | Участники, непрозрачный public ref, presence и источник self/admin. | Управляет доступом к книжной доске. |
 | `matching_book_intents` / `matching_book_assignments` | Записи и итоговые назначения участников. | Хранит решения книжного режима. |
@@ -189,6 +190,7 @@ erDiagram
 - `book_submissions`
 - `book_summary_helpful_reactions`
 - `telegram_preauth_tokens`
+- `telegram_notice_optouts`
 
 Фидбек остается, но `feedback.user_id` становится пустым. Это сохраняет историю сообщений без привязки к удаленному пользователю.
 
