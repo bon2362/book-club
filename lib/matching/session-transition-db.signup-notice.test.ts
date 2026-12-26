@@ -26,8 +26,11 @@ const openings = [{ bookId: 'b1', userIds: ['anna', 'boris'] }]
 const addBook = { type: 'change_book', userId: 'vera', bookId: 'b1', operation: 'add' } as const
 let order: string[]
 
-function run(action: Parameters<typeof runMatchingTransition>[0]['action'] = addBook) {
-  return runMatchingTransition({ sessionId: 's1', actor: { userId: 'vera', label: 'Вера', source: 'matching' }, action })
+const vera = { userId: 'vera', label: 'Вера', source: 'matching' }
+const admin = { userId: 'admin', label: 'Админ', source: 'admin' }
+
+function run(action: Parameters<typeof runMatchingTransition>[0]['action'] = addBook, actor = vera) {
+  return runMatchingTransition({ sessionId: 's1', actor, action })
 }
 
 function sessionStatus(status: string) {
@@ -58,9 +61,9 @@ describe('runMatchingTransition: сообщение об открытой зап
     expect(notifyMock).toHaveBeenCalledWith({ sessionId: 's1', stateVersion: 5, openings })
   })
 
-  it('не считает одного участника причиной, когда администратор возвращает весь круг', async () => {
-    await run({ type: 'admin_return_circle', circleId: 'c1' })
-    expect(findMock).toHaveBeenCalledWith('holders-1', 'holders-2', null)
+  it('когда участника добавил администратор, пропускает администратора, а не участника', async () => {
+    await run({ type: 'admin_add', userId: 'vera' }, admin)
+    expect(findMock).toHaveBeenCalledWith('holders-1', 'holders-2', 'admin')
   })
 
   it('молчит, если транзакция откатилась', async () => {

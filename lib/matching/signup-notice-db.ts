@@ -85,14 +85,14 @@ export async function loadBookHolders(tx: DbClient, sessionId: string): Promise<
 export function findSignupOpenings(
   before: BookHoldersState,
   after: BookHoldersState,
-  subjectUserId: string | null,
+  actorUserId: string | null,
 ): SignupOpening[] {
   const nobody: ReadonlySet<string> = new Set()
   return openedBookIds(before.holders, after.holders, after.formedBookIds).map((bookId) => ({
     bookId,
     userIds: signupOpenRecipients({
       holders: after.holders.get(bookId) ?? nobody,
-      subjectUserId,
+      actorUserId,
       hardUserIds: after.hardUserIds.get(bookId) ?? nobody,
       assignedUserIds: after.assignedUserIds.get(bookId) ?? nobody,
     }),

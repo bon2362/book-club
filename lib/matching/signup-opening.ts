@@ -42,12 +42,12 @@ export function openedBookIds(
 /** Кому сообщить: всем, кто может записаться, кроме того, чьё действие открыло запись. */
 export function signupOpenRecipients(input: {
   holders: ReadonlySet<string>
-  subjectUserId: string | null
+  actorUserId: string | null
   hardUserIds: ReadonlySet<string>
   assignedUserIds: ReadonlySet<string>
 }): string[] {
   return Array.from(input.holders).filter((userId) => (
-    userId !== input.subjectUserId &&
+    userId !== input.actorUserId &&
     !input.hardUserIds.has(userId) &&
     !input.assignedUserIds.has(userId)
   ))

@@ -531,7 +531,7 @@ export async function runMatchingTransition(input: {
         signupOpenings = findSignupOpenings(
           holdersBefore,
           await loadBookHolders(tx, input.sessionId),
-          'userId' in input.action ? input.action.userId : null,
+          input.actor.userId,
         )
       }
       return transition

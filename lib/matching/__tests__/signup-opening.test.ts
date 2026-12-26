@@ -59,7 +59,7 @@ describe('openedBookIds', () => {
 describe('signupOpenRecipients', () => {
   const base = {
     holders: new Set(['anna', 'boris', 'vera']),
-    subjectUserId: 'vera',
+    actorUserId: 'vera',
     hardUserIds: new Set<string>(),
     assignedUserIds: new Set<string>(),
   }
@@ -68,8 +68,8 @@ describe('signupOpenRecipients', () => {
     expect(signupOpenRecipients(base)).toEqual(['anna', 'boris'])
   })
 
-  it('пишет всем, если изменение не связано с одним участником', () => {
-    expect(signupOpenRecipients({ ...base, subjectUserId: null })).toEqual(['anna', 'boris', 'vera'])
+  it('пишет всем, если изменение внёс не участник', () => {
+    expect(signupOpenRecipients({ ...base, actorUserId: null })).toEqual(['anna', 'boris', 'vera'])
   })
 
   it('пропускает тех, кто уже окончательно записан на эту книгу', () => {
