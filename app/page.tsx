@@ -86,7 +86,7 @@ export default async function Home() {
     <>
       {session?.user?.id && <SiteVisitTracker />}
       <Suspense fallback={null}><AuthErrorBanner /></Suspense>
-      <BooksPage books={booksWithStatus} currentUser={currentUser} tagDescriptions={tagDescMap} introHeader={{ title: introHeader.title, body: introHeader.body }} introSections={introSections} initialAboutVisible={initialAboutVisible} initialViewMode={initialViewMode} initialShowRead={initialShowRead} matchingStripSessionId={matchingStripSessionId} homeCollections={homeCollections} />
+      <BooksPage books={booksWithStatus} currentUser={currentUser} viewerUserId={userId ?? null} tagDescriptions={tagDescMap} introHeader={{ title: introHeader.title, body: introHeader.body }} introSections={introSections} initialAboutVisible={initialAboutVisible} initialViewMode={initialViewMode} initialShowRead={initialShowRead} matchingStripSessionId={matchingStripSessionId} homeCollections={homeCollections} />
     </>
   )
 }

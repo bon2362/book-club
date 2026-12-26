@@ -29,10 +29,13 @@ import type { CollectionListItem } from '@/lib/collections/types'
 import { consumeCreateIntent, saveCreateIntent } from '@/lib/collections/intents'
 import HomeCollectionsBlock from './HomeCollectionsBlock'
 import { createSelectionSaveQueue } from '@/lib/selection-save-queue'
+import { reloadPage } from '@/lib/reload-page'
 
 interface Props {
   books: BookWithCover[]
   currentUser: UserSignup | null
+  /** Для кого сервер загрузил страницу; null — для гостя. */
+  viewerUserId?: string | null
   tagDescriptions: Record<string, string>
   introHeader: AboutBlockHeader
   introSections: AboutBlockSection[]
@@ -68,10 +71,14 @@ async function saveProfile(name: string, contacts: string) {
   if (!res.ok) throw new Error(`Profile save failed: ${res.status}`)
 }
 
-export default function BooksPage({ books, currentUser, tagDescriptions, introHeader, introSections, initialAboutVisible, initialViewMode, initialShowRead, matchingStripSessionId = null, homeCollections = null }: Props) {
+export default function BooksPage({ books, currentUser, viewerUserId, tagDescriptions, introHeader, introSections, initialAboutVisible, initialViewMode, initialShowRead, matchingStripSessionId = null, homeCollections = null }: Props) {
   const { data: session } = useSession()
   const { isHidden } = useScrollHide()
-  const isLoggedIn = !!session?.user?.id
+  const sessionUserId = session?.user?.id
+  // Вкладка могла загрузиться до входа, а о сессии узнать позже. Своих книг и
+  // профиля у неё нет, и сохранение заменило бы список пользователя пустым.
+  const isStaleTab = !!sessionUserId && viewerUserId !== undefined && viewerUserId !== sessionUserId
+  const isLoggedIn = !!sessionUserId && !isStaleTab
   const isAdmin = !!session?.user?.isAdmin
   const contactEmail = getUserContactEmail(session?.user)
 
@@ -94,6 +101,10 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  useEffect(() => {
+    if (isStaleTab) reloadPage()
+  }, [isStaleTab])
 
   function handleCloseAbout() {
     setPrefCookie('about_dismissed', 'true')
