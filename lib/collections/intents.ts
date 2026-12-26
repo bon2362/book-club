@@ -2,6 +2,9 @@ const SIGNUP_KEY = 'collectionSignupIntent'
 const CREATE_KEY = 'collectionCreateIntent'
 const TTL_MS = 30 * 60_000
 
+/** Книга выбрана в общем каталоге, а не в подборке. Со slug подборки не совпадёт. */
+export const CATALOG_REF = '/'
+
 function storage(): Storage | null {
   try {
     return typeof window === 'undefined' ? null : window.localStorage

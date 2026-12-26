@@ -132,3 +132,29 @@ test('приоритеты сохраняются и после reload чита�
     )
   ).toEqual([book3.id, book1.id])
 })
+
+test('книга, выбранная до входа, попадает в список после входа', async ({ page, createTestBook }) => {
+  const kept = await createTestBook({ title: `E2E Kept Book ${test.info().testId}` })
+  const chosen = await createTestBook({ title: `E2E Chosen Book ${test.info().testId}` })
+  const saved = await page.request.post('/api/signup', {
+    data: { name: TEST_NAME, contacts: TEST_CONTACT, selectedBookIds: [kept.id] },
+  })
+  expect(saved.ok(), await saved.text()).toBe(true)
+
+  await page.context().clearCookies()
+  await page.goto('/')
+  await waitForHydration(page)
+  const card = page.locator('article').filter({ hasText: chosen.title })
+  await card.getByRole('button', { name: /хочу читать/i }).click()
+  await expect(page.getByRole('dialog', { name: /войти в круг/i })).toBeVisible()
+
+  // Вход через Telegram заканчивается так же: сессия появилась — страница перезагрузилась.
+  await page.request.post('/api/test/session', { data: { email: TEST_EMAIL, name: TEST_NAME } })
+  await page.reload()
+
+  await expect(card.getByRole('button', { name: /в вашем списке/i })).toBeVisible()
+  await expect.poll(async () => {
+    const userState = await (await page.request.get(`/api/test/user?email=${encodeURIComponent(TEST_EMAIL)}`)).json()
+    return [...userState.signupBookIds].sort()
+  }).toEqual([kept.id, chosen.id].sort())
+})

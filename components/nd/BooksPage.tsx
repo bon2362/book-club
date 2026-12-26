@@ -26,7 +26,7 @@ import { getUserContactEmail } from '@/lib/user-email'
 import { useAutoDismiss } from './useAutoDismiss'
 import { normalizeRememberedAuthProvider, writeRememberedAuthProvider } from './auth-provider-memory'
 import type { CollectionListItem } from '@/lib/collections/types'
-import { consumeCreateIntent, saveCreateIntent } from '@/lib/collections/intents'
+import { CATALOG_REF, consumeCreateIntent, consumeSignupIntent, saveCreateIntent, saveSignupIntent } from '@/lib/collections/intents'
 import HomeCollectionsBlock from './HomeCollectionsBlock'
 import { createSelectionSaveQueue } from '@/lib/selection-save-queue'
 
@@ -328,6 +328,8 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
 
   function handleToggle(book: BookWithCover) {
     if (!isLoggedIn) {
+      // Вход перезагружает страницу, поэтому одного состояния мало.
+      saveSignupIntent({ collectionRef: CATALOG_REF, bookId: book.id })
       setPendingBook(book)
       track('auth_modal_opened', { trigger: 'book_signup' })
       setAuthModalEntryPoint('book_signup')
@@ -367,6 +369,20 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
       console.error(error)
     })
   }
+
+  const handleToggleRef = useRef(handleToggle)
+  handleToggleRef.current = handleToggle
+
+  // Гость нажимал «Хочу читать» до входа — после входа добавляем книгу один раз.
+  // Пока профиль неизвестен, выбор не трогаем: новый пользователь ещё заполняет форму,
+  // а старая вкладка, отрисованная для гостя, иначе забрала бы книгу и не добавила её.
+  const hasProfile = effectiveUser !== null
+  useEffect(() => {
+    if (!isLoggedIn || !hasProfile) return
+    const bookId = consumeSignupIntent(CATALOG_REF)
+    const book = books.find(b => b.id === bookId)
+    if (book && !selectedBooksRef.current.includes(book.id)) handleToggleRef.current(book)
+  }, [isLoggedIn, hasProfile, books])
 
   async function handleSaveContacts(name: string, contacts: string) {
     if (currentUser && !pendingBook) {
