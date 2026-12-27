@@ -8,7 +8,33 @@ test.beforeEach(async () => {
 })
 
 test.describe('Auth modal remembered provider hint', () => {
-  test('google provider badge stays anchored to the button and opens secondary methods automatically', async ({ page }) => {
+  test('на телефоне регистрация через Telegram выше ссылки для прежних участников', async ({ page, dbExec }) => {
+    await page.setViewportSize({ width: 375, height: 600 })
+    await page.goto('/')
+    await waitForHydration(page)
+    await page.getByRole('button', { name: /^войти$/i }).first().click()
+    const dialog = page.getByRole('dialog', { name: /войти в круг/i })
+    const telegram = dialog.getByRole('button', { name: /войти через telegram/i })
+    const toggle = dialog.getByRole('button', { name: /раньше входили по почте/i })
+    await expect(dialog.getByText('Регистрация только через Telegram')).toBeVisible()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(dialog.getByRole('textbox')).toHaveCount(0)
+    const primary = await telegram.boundingBox()
+    const link = await toggle.boundingBox()
+    expect(primary!.y + primary!.height).toBeLessThan(link!.y)
+    expect(link!.y + link!.height).toBeLessThanOrEqual(600)
+    await toggle.click()
+    const email = `e2e-${crypto.randomUUID()}@test.invalid`
+    dbExec.registerCleanup('delete from "verificationToken" where identifier=$1', [email])
+    await dialog.getByRole('textbox').fill(email)
+    await dialog.getByRole('button', { name: /получить ссылку на почту/i }).click()
+    await expect(dialog.getByRole('status')).toContainText('привязан к аккаунту', { timeout: 15000 })
+    expect(await dbExec('select identifier from "verificationToken" where identifier=$1', [email])).toHaveLength(0)
+    await dialog.getByRole('button', { name: 'Скрыть' }).click()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  test('google provider badge stays anchored to the button after expanding returning user options', async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('slowreading.lastAuthProvider', 'google')
     })
@@ -23,6 +49,10 @@ test.describe('Auth modal remembered provider hint', () => {
     const emailInput = dialog.getByPlaceholder(/ваш@email.com/i)
     const rememberedBadge = dialog.getByText('Последний вход', { exact: true })
 
+    const toggle = dialog.getByRole('button', { name: /раньше входили по почте/i })
+    await expect(googleButton).toBeHidden()
+    await expect(emailInput).toBeHidden()
+    await toggle.click()
     await expect(googleButton).toBeVisible()
     await expect(emailInput).toBeVisible()
     await expect(dialog.getByText(/В прошлый раз вы входили через Google/)).toBeVisible()

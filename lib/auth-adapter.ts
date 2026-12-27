@@ -1,5 +1,5 @@
 import type { Adapter, AdapterAccount, AdapterUser } from '@auth/core/adapters'
-import { and, eq, or } from 'drizzle-orm'
+import { and, eq } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { userIdentities, users, verificationTokens } from '@/lib/db/schema'
 import { normalizeIdentityProvider } from '@/lib/user-identities'
@@ -27,63 +27,37 @@ async function getUserById(userId: string): Promise<AdapterUser | null> {
   return rows[0] ? toAdapterUser(rows[0]) : null
 }
 
-async function getUserIdByEmail(email: string): Promise<string | null> {
-  const normalizedEmail = normalizeEmail(email)
-  if (!normalizedEmail) return null
-
-  const contactRows = await db
-    .select({ id: users.id })
-    .from(users)
-    .where(eq(users.contactEmail, normalizedEmail))
-    .limit(1)
-  if (contactRows[0]?.id) return contactRows[0].id
-
-  const identityRows = await db
+export async function loginOwner(provider: string, providerAccountId: string): Promise<string | null> {
+  const [identity] = await db
     .select({ userId: userIdentities.userId })
     .from(userIdentities)
-    .where(or(
-      eq(userIdentities.email, normalizedEmail),
-      and(eq(userIdentities.provider, 'email'), eq(userIdentities.providerAccountId, normalizedEmail))
+    .where(and(
+      eq(userIdentities.provider, provider),
+      eq(userIdentities.providerAccountId, providerAccountId)
     ))
     .limit(1)
-  return identityRows[0]?.userId ?? null
+  return identity?.userId ?? null
 }
 
 export function IdentityAwareDrizzleAdapter(): Adapter {
   return {
-    async createUser(data) {
-      const email = normalizeEmail(data.email)
-      const id = data.id ?? crypto.randomUUID()
-      const [created] = await db
-        .insert(users)
-        .values({
-          id,
-          name: data.name ?? email,
-          contactEmail: email,
-          emailVerified: data.emailVerified ?? null,
-          image: data.image ?? null,
-        })
-        .returning()
-      return toAdapterUser(created)
+    // NextAuth требует этот метод. Даже если привязку удалили в процессе входа,
+    // адаптер не должен создавать замену старому профилю.
+    async createUser() {
+      throw new Error('Registration requires Telegram')
     },
     getUser: getUserById,
     async getUserByEmail(email) {
-      const userId = await getUserIdByEmail(email)
-      return userId ? getUserById(userId) : null
+      const address = normalizeEmail(email)
+      if (!address) return null
+      const id = await loginOwner('email', address)
+      const user = id ? await getUserById(id) : null
+      // NextAuth повторяет поиск по user.email при обработке ссылки.
+      return user ? { ...user, email: address } : null
     },
     async getUserByAccount(account: Pick<AdapterAccount, 'provider' | 'providerAccountId'>) {
-      const identityRows = await db
-        .select({ userId: userIdentities.userId })
-        .from(userIdentities)
-        .where(and(
-          eq(userIdentities.provider, account.provider),
-          eq(userIdentities.providerAccountId, account.providerAccountId)
-        ))
-        .limit(1)
-      const identityUser = identityRows[0]?.userId ? await getUserById(identityRows[0].userId) : null
-      if (identityUser) return identityUser
-
-      return null
+      const id = await loginOwner(account.provider, account.providerAccountId)
+      return id ? getUserById(id) : null
     },
     async updateUser(data) {
       const { id, email, name, image, emailVerified } = data
@@ -101,28 +75,9 @@ export function IdentityAwareDrizzleAdapter(): Adapter {
       if (!updated) throw new Error('No user found.')
       return toAdapterUser(updated)
     },
-    async linkAccount(account) {
-      const provider = normalizeIdentityProvider(account.provider)
-      const now = new Date()
-      const metadata = JSON.stringify({ source: 'auth-adapter-link-account', type: account.type })
-      await db
-        .insert(userIdentities)
-        .values({
-          userId: account.userId,
-          provider,
-          providerAccountId: account.providerAccountId,
-          lastSeenAt: now,
-          metadata,
-        })
-        .onConflictDoUpdate({
-          target: [userIdentities.provider, userIdentities.providerAccountId],
-          set: {
-            userId: account.userId,
-            lastSeenAt: now,
-            metadata,
-          },
-        })
-      return account
+    async linkAccount() {
+      // Привязка доступна только через подтверждение в профиле.
+      throw new Error('Link accounts from the profile')
     },
     async getAccount(providerAccountId, provider) {
       const normalizedProvider = normalizeIdentityProvider(provider)

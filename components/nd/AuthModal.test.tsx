@@ -23,7 +23,7 @@ function renderModal(props: Partial<React.ComponentProps<typeof AuthModal>> = {}
 }
 
 function openOtherMethods() {
-  fireEvent.click(screen.getByRole('button', { name: /войти другим способом/i }))
+  fireEvent.click(screen.getByRole('button', { name: /раньше входили по почте/i }))
 }
 
 function expectReminder(providerLabel: string) {
@@ -47,25 +47,29 @@ describe('AuthModal — remembered provider hint', () => {
     expectReminder('Telegram')
     expect(screen.getByText('Последний вход')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /войти через google/i })).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /войти другим способом/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /раньше входили по почте/i })).toBeInTheDocument()
   })
 
-  it('opens secondary methods automatically for remembered google and shows the badge on the Google button', () => {
+  it('keeps secondary methods collapsed for remembered google and shows the badge on the Google button', () => {
     window.localStorage.setItem(AUTH_PROVIDER_MEMORY_KEY, 'google')
 
     renderModal()
 
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    openOtherMethods()
     expect(screen.getByRole('button', { name: /скрыть/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /войти через google/i })).toBeInTheDocument()
     expectReminder('Google')
     expect(screen.getByText('Последний вход')).toBeInTheDocument()
   })
 
-  it('opens secondary methods automatically for remembered email and shows the badge on the email form', () => {
+  it('keeps secondary methods collapsed for remembered email and shows the badge on the email form', () => {
     window.localStorage.setItem(AUTH_PROVIDER_MEMORY_KEY, 'email')
 
     renderModal()
 
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    openOtherMethods()
     expect(screen.getByRole('button', { name: /скрыть/i })).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/ваш@email.com/i)).toBeInTheDocument()
     expectReminder('почту')

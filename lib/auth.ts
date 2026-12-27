@@ -1,15 +1,16 @@
 import NextAuth from 'next-auth'
 import Google from 'next-auth/providers/google'
 import Resend from 'next-auth/providers/resend'
-import Credentials from 'next-auth/providers/credentials'
 import { db } from '@/lib/db'
 import { userIdentities, users } from '@/lib/db/schema'
-import { eq, or } from 'drizzle-orm'
+import { and, eq, or } from 'drizzle-orm'
 import { Resend as ResendClient } from 'resend'
-import { IdentityAwareDrizzleAdapter } from '@/lib/auth-adapter'
-import { authorizeGoogleOneTap } from '@/lib/auth.google-one-tap'
+import { IdentityAwareDrizzleAdapter, loginOwner } from '@/lib/auth-adapter'
 import { bestEffortRecordUserActivity } from '@/lib/user-activity'
-import { IdentityConflictError, linkIdentityToUser, loadLoginPersonProperties, resolveOrCreateUserFromIdentity } from '@/lib/user-identities'
+import { withAuditContext } from '@/lib/audit/with-audit-context'
+import { captureServerEvent } from '@/lib/posthog-server'
+import { isTestEndpointAllowed } from '@/lib/test-mode'
+import { loadLoginPersonProperties } from '@/lib/user-identities'
 import { applyLoginPersonProperties, trackAuthFailed, trackAuthSucceeded } from '@/lib/auth-analytics'
 
 const FROM = 'Долгое наступление <noreply@slowreading.club>'
@@ -29,29 +30,11 @@ async function bootstrapAdminFromEnv(userId: string, email?: string | null) {
   return true
 }
 
-/** Окно, внутри которого аккаунт считается созданным этим же входом. */
-const NEW_ACCOUNT_WINDOW_MS = 2 * 60 * 1000
-
-/**
- * Вход через Google или ссылку из письма идёт мимо `resolveOrCreateUserFromIdentity`:
- * пользователя создаёт или находит адаптер NextAuth, а identity мы лишь до-связываем.
- * Поэтому такой вход не отправлял ни `auth_succeeded`, ни свойства персоны — в PostHog
- * эти способы выглядели как «ими никто не входит», а человек оставался безымянным.
- *
- * Вызывать только из `events.signIn`, а не из колбэка `signIn`. Колбэк срабатывает ДО того,
- * как адаптер создаст нового пользователя: у новичка там временный id, которого ещё нет
- * в базе, — загрузка профиля падала, и регистрации через Google и почту не попадали в
- * PostHog вовсе (с мая ни одного `auth_succeeded` от этих способов). `events.signIn`
- * приходит после создания аккаунта, с настоящим id и признаком `isNewUser` от NextAuth.
- *
- * Best-effort: аналитика не должна ломать вход.
- */
-async function reportAdapterSignIn(userId: string, provider: string, isNewUserHint: boolean | undefined): Promise<void> {
+// Через адаптер входят только существующие пользователи.
+async function reportAdapterSignIn(userId: string, provider: string): Promise<void> {
   try {
     const person = await loadLoginPersonProperties(userId)
-    const isNewUser = isNewUserHint
-      ?? (!!person.createdAt && Date.now() - person.createdAt.getTime() < NEW_ACCOUNT_WINDOW_MS)
-    await trackAuthSucceeded(userId, provider, isNewUser, 'adapter')
+    await trackAuthSucceeded(userId, provider, false, 'adapter')
     await applyLoginPersonProperties(userId, person)
   } catch (error) {
     console.error('Failed to report adapter sign-in to analytics', error)
@@ -62,15 +45,6 @@ function normalizeAuthProvider(provider: string) {
   if (provider === 'telegram-preauth') return 'telegram'
   if (provider === 'google-one-tap') return 'google'
   return provider === 'resend' ? 'email' : provider
-}
-
-function handleIdentitySyncError(error: unknown, userId?: string | null, provider?: string): void {
-  if (error instanceof IdentityConflictError) {
-    // Вход не состоится: identity занята другим аккаунтом (типичный симптом дубля).
-    void trackAuthFailed(userId, provider ?? 'unknown', 'identity_conflict')
-    throw error
-  }
-  console.error('Failed to sync user identity during sign-in', error)
 }
 
 async function sendMagicLinkEmail(email: string, url: string) {
@@ -115,13 +89,14 @@ async function sendMagicLinkEmail(email: string, url: string) {
 
   const text = `Долгое наступление — читательские круги\n\nВойти: ${url}\n\nСсылка действует 24 часа. Если вы не запрашивали этот email — просто проигнорируйте его.`
 
-  await client.emails.send({
+  const { error } = await client.emails.send({
     from: FROM,
     to: email,
     subject: 'Ссылка для входа в читательские круги',
     html,
     text,
   })
+  if (error) throw new Error('Could not send sign-in email')
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -135,85 +110,58 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       apiKey: process.env.RESEND_API_KEY!,
       from: FROM,
       sendVerificationRequest: async ({ identifier, url }) => {
+        if (isTestEndpointAllowed()) return
+        const owner = await loginOwner('email', identifier)
+        if (!owner) return
         await sendMagicLinkEmail(identifier, url)
-      },
-    }),
-    Credentials({
-      id: 'google-one-tap',
-      credentials: {},
-      async authorize(credentials) {
-        const { credential } = credentials as { credential: string }
-        return authorizeGoogleOneTap(credential)
+        await captureServerEvent(owner, 'auth_email_link_sent', {})
       },
     }),
   ],
   session: { strategy: 'jwt' },
   events: {
-    // Аналитика входа через адаптер (Google, ссылка из письма) — здесь, а не в колбэке
-    // signIn: только сюда приходит уже созданный пользователь. См. reportAdapterSignIn.
-    // Telegram и Google One Tap входят через Credentials и отчитываются сами,
-    // в resolveOrCreateUserFromIdentity.
-    async signIn({ user, account, isNewUser }) {
+    async signIn({ user, account }) {
       const provider = account?.provider ? normalizeAuthProvider(account.provider) : 'email'
       if (account?.provider !== 'google' && provider !== 'email') return
-      if (!user.id) return
-      await reportAdapterSignIn(user.id, provider, isNewUser)
+      const userId = user.id
+      if (!userId) return
+      const now = new Date()
+      await bestEffortRecordUserActivity(userId, 'sign_in', {
+        occurredAt: now,
+        source: 'auth',
+        sourceId: provider,
+        metadata: { provider },
+      })
+      // Повторный вход не должен создавать привязку или менять контакты.
+      if (account?.providerAccountId) {
+        try {
+          await withAuditContext({ source: 'auth', actorUserId: userId }, async tx => {
+            await tx.update(userIdentities).set({ lastSeenAt: now }).where(and(
+              eq(userIdentities.userId, userId),
+              eq(userIdentities.provider, provider),
+              eq(userIdentities.providerAccountId, account.providerAccountId)
+            ))
+          })
+        } catch (error) {
+          console.error('Failed to record last sign-in', error)
+        }
+      }
+      await reportAdapterSignIn(userId, provider)
     },
   },
   callbacks: {
     async signIn({ user, account, email }) {
-      if (email?.verificationRequest) return true
-      const userId = user.id
-      if (userId || user.email) {
-        // account is null for email magic link; email identity is synced explicitly below.
-        const provider = account?.provider ? normalizeAuthProvider(account.provider) : 'email'
-        const now = new Date()
-        if (userId) {
-          await bestEffortRecordUserActivity(userId, 'sign_in', {
-            occurredAt: now,
-            source: 'auth',
-            sourceId: provider,
-            metadata: { provider },
-          })
-        }
-        if (account?.provider === 'google' && account.providerAccountId && userId) {
-          try {
-            await linkIdentityToUser(userId, 'google', account.providerAccountId, {
-              email: user.email,
-              emailVerified: true,
-              name: user.name,
-              image: user.image,
-              now,
-              metadata: { source: 'auth-sign-in' },
-            })
-          } catch (error) {
-            handleIdentitySyncError(error, userId, provider)
-          }
-        } else if (provider === 'email' && user.email) {
-          try {
-            if (userId) {
-              await linkIdentityToUser(userId, 'email', user.email, {
-                email: user.email,
-                emailVerified: true,
-                name: user.name,
-                image: user.image,
-                now,
-                metadata: { source: 'auth-sign-in' },
-              })
-            } else {
-              await resolveOrCreateUserFromIdentity('email', user.email, {
-                email: user.email,
-                emailVerified: true,
-                name: user.name,
-                image: user.image,
-                now,
-                metadata: { source: 'auth-sign-in' },
-              })
-            }
-          } catch (error) {
-            handleIdentitySyncError(error, userId, provider)
-          }
-        }
+      const provider = account?.provider ? normalizeAuthProvider(account.provider) : 'email'
+      if (provider !== 'email' && provider !== 'google') return false
+      const key = provider === 'email' ? user.email?.trim().toLowerCase() : account?.providerAccountId
+      // NextAuth выдаёт временный id даже незнакомому человеку. Проверяем
+      // владельца привязки до отправки письма и повторно при переходе по ссылке.
+      const owner = key ? await loginOwner(provider, key) : null
+      if (!owner || !key || owner !== user.id) {
+        // Такой же ответ, как при отправке, без письма и одноразового токена.
+        return email?.verificationRequest
+          ? '/api/auth/verify-request?provider=resend&type=email'
+          : '/?auth=telegram-required'
       }
       return true
     },
