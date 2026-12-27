@@ -111,7 +111,6 @@ export default function AuthModal({
       if (res?.error) {
         setMagicState('error')
       } else {
-        track('auth_email_link_sent')
         setMagicState('sent')
       }
     } catch {
@@ -131,7 +130,7 @@ export default function AuthModal({
 
     const provider = readRememberedAuthProvider()
     setRememberedProvider(provider)
-    setShowOther(provider === 'google' || provider === 'email')
+    setShowOther(false)
   }, [isOpen])
 
   if (!isOpen) return null
@@ -186,7 +185,7 @@ export default function AuthModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0,0,0,0.55)',
+        background: 'var(--overlay)',
         zIndex: 9999,
         display: 'flex',
         alignItems: 'center',
@@ -201,6 +200,8 @@ export default function AuthModal({
           background: 'var(--bg-input)',
           width: '100%',
           maxWidth: '400px',
+          maxHeight: '100%',
+          overflowY: 'auto',
           padding: '2.5rem 2rem 2rem',
           border: '2px solid var(--border-strong)',
         }}
@@ -330,24 +331,27 @@ export default function AuthModal({
 
         </div>
 
-        {/* Other methods toggle */}
+        <p style={{ fontFamily: 'var(--nd-sans)', fontSize: '0.8rem', color: 'var(--text-secondary)', textAlign: 'center', margin: '0 0 0.5rem' }}>
+          Регистрация только через Telegram
+        </p>
         <div style={{ textAlign: 'center' }}>
           <button
+            aria-expanded={showOther}
             onClick={() => setShowOther(v => !v)}
             style={{
               background: 'none',
               border: 'none',
               cursor: 'pointer',
               fontFamily: 'var(--nd-sans), system-ui, sans-serif',
-              fontSize: '0.72rem',
-              color: 'var(--text-muted)',
+              fontSize: '0.78rem',
+              color: 'var(--text-secondary)',
               textDecoration: 'underline',
               textDecorationColor: 'var(--border)',
               textUnderlineOffset: '3px',
-              padding: 0,
+              padding: '0.5rem 0',
             }}
           >
-            {showOther ? 'Скрыть' : 'Войти другим способом'}
+            {showOther ? 'Скрыть' : 'Раньше входили по почте или через Google?'}
           </button>
         </div>
 
@@ -375,8 +379,8 @@ export default function AuthModal({
                   letterSpacing: '0.08em',
                   cursor: 'pointer',
                   border: '1px solid var(--border-strong)',
-                  background: 'var(--text)',
-                  color: 'var(--bg)',
+                  background: 'transparent',
+                  color: 'var(--text)',
                   transition: 'background 0.15s',
                 }}
               >
@@ -397,8 +401,8 @@ export default function AuthModal({
             </div>
 
             {magicState === 'sent' ? (
-              <p style={{ fontFamily: 'var(--nd-sans), system-ui, sans-serif', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0, textAlign: 'center' }}>
-                Проверьте почту — мы отправили ссылку для входа на <strong>{email}</strong>
+              <p role="status" style={{ fontFamily: 'var(--nd-sans), system-ui, sans-serif', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55, margin: 0, textAlign: 'center' }}>
+                Если <strong style={{ overflowWrap: 'anywhere' }}>{email}</strong> привязан к аккаунту, на него придёт ссылка для входа.
               </p>
             ) : (
               <form onSubmit={handleMagicLink} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -406,6 +410,8 @@ export default function AuthModal({
                   {rememberedProvider === 'email' && renderRememberedBadge({ top: '-0.65rem', right: '0.5rem' })}
                   <input
                     type="email"
+                    aria-label="Почта для входа"
+                    autoComplete="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="ваш@email.com"
@@ -443,8 +449,8 @@ export default function AuthModal({
                       cursor: magicState === 'loading' ? 'default' : 'pointer',
                       border: '1px solid var(--border-strong)',
                       background: 'transparent',
-                      color: magicState === 'loading' ? 'var(--text-muted)' : '#111',
-                      borderColor: magicState === 'loading' ? '#C8C8C8' : '#111',
+                      color: magicState === 'loading' ? 'var(--text-muted)' : 'var(--text)',
+                      borderColor: magicState === 'loading' ? 'var(--border)' : 'var(--text)',
                       transition: 'color 0.15s, border-color 0.15s',
                     }}
                   >

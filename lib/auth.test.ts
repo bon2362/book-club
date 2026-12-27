@@ -4,8 +4,7 @@
  * Tests for lib/auth.ts:
  * - jwt callback (isAdmin, provider, deleted user)
  * - session callback (user.id, isAdmin, provider)
- * - telegram-preauth provider authorize (one-time token consume, freshness, DB lookup)
- * - signIn identity sync error handling
+ * - existing-account login and email delivery
  */
 
 // ── Mocks (must be before imports) ───────────────────────────────────────────
@@ -18,10 +17,6 @@ jest.mock('@/lib/db', () => ({
   db: { select: jest.fn(), insert: jest.fn(), update: jest.fn(), delete: jest.fn() },
 }))
 
-jest.mock('@/lib/auth.google-one-tap', () => ({
-  authorizeGoogleOneTap: jest.fn(),
-}))
-
 jest.mock('@/lib/telegram-auth', () => ({}))
 
 jest.mock('@/lib/user-activity', () => ({
@@ -29,14 +24,6 @@ jest.mock('@/lib/user-activity', () => ({
 }))
 
 jest.mock('@/lib/user-identities', () => ({
-  IdentityConflictError: class IdentityConflictError extends Error {
-    constructor(message: string) {
-      super(message)
-      this.name = 'IdentityConflictError'
-    }
-  },
-  linkIdentityToUser: jest.fn(),
-  resolveOrCreateUserFromIdentity: jest.fn(),
   loadLoginPersonProperties: jest.fn(),
 }))
 
@@ -53,18 +40,18 @@ jest.mock('next-auth/providers/google', () => ({
 
 jest.mock('next-auth/providers/resend', () => ({
   __esModule: true,
-  default: jest.fn(() => ({ id: 'resend', type: 'email' })),
+  default: jest.fn(config => ({ id: 'resend', type: 'email', ...config })),
 }))
 
-// Credentials: pass-through so authorize() is preserved in the returned object
-jest.mock('next-auth/providers/credentials', () => ({
-  __esModule: true,
-  default: jest.fn((config: Record<string, unknown>) => ({ type: 'credentials', ...config })),
+jest.mock('@/lib/audit/with-audit-context', () => ({
+  withAuditContext: jest.fn((_ctx, callback) => callback(jest.requireMock('@/lib/db').db)),
 }))
+jest.mock('@/lib/posthog-server', () => ({ captureServerEvent: jest.fn() }))
 
+const mockSend = jest.fn()
 jest.mock('resend', () => ({
   Resend: jest.fn(() => ({
-    emails: { send: jest.fn().mockResolvedValue({ id: 'email-id' }) },
+    emails: { send: mockSend },
   })),
 }))
 
@@ -87,9 +74,10 @@ jest.mock('next-auth', () => ({
 // ── Import auth.ts to trigger NextAuth() call ────────────────────────────────
 
 import NextAuth from 'next-auth'
+import { captureServerEvent } from '@/lib/posthog-server'
 import { db } from '@/lib/db'
 import { bestEffortRecordUserActivity } from '@/lib/user-activity'
-import { IdentityConflictError, linkIdentityToUser, loadLoginPersonProperties, resolveOrCreateUserFromIdentity } from '@/lib/user-identities'
+import { loadLoginPersonProperties } from '@/lib/user-identities'
 import { applyLoginPersonProperties, trackAuthSucceeded } from '@/lib/auth-analytics'
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -100,14 +88,14 @@ require('@/lib/auth')
 function getConfig() {
   return (NextAuth as NextAuthMock).__config as {
     callbacks: {
-      signIn: (args: Record<string, unknown>) => Promise<boolean>
+      signIn: (args: Record<string, unknown>) => Promise<boolean | string>
       jwt: (args: Record<string, unknown>) => Promise<unknown>
       session: (args: Record<string, unknown>) => Promise<unknown>
     }
     events: {
       signIn: (args: Record<string, unknown>) => Promise<void>
     }
-    providers: Array<{ id: string; authorize?: (creds: Record<string, string>) => Promise<unknown> }>
+    providers: Array<{ id: string; sendVerificationRequest?: (data: { identifier: string; url: string }) => Promise<void> }>
   }
 }
 
@@ -148,23 +136,9 @@ beforeAll(() => {
 
 beforeEach(() => {
   jest.clearAllMocks()
-  ;(linkIdentityToUser as jest.Mock).mockResolvedValue({
-    id: 'identity-user',
-    email: 'identity@test.com',
-    name: 'Identity',
-  })
-  ;(resolveOrCreateUserFromIdentity as jest.Mock).mockResolvedValue({
-    id: 'identity-user',
-    email: 'identity@test.com',
-    name: 'Identity',
-  })
 })
 
 // ── аналитика входа через адаптер NextAuth ───────────────────────────────────
-// Google и ссылка из письма идут мимо resolveOrCreateUserFromIdentity: пользователя
-// создаёт/находит адаптер. Отчёт о входе живёт в events.signIn, а не в колбэке signIn:
-// колбэк срабатывает ДО создания нового пользователя (у новичка там временный id),
-// поэтому регистрации через Google и почту раньше не долетали до PostHog вовсе.
 describe('events.signIn: аналитика входа через Google и почту', () => {
   const signInEvent = () => getConfig().events.signIn
   const signInCallback = () => getConfig().callbacks.signIn
@@ -194,26 +168,17 @@ describe('events.signIn: аналитика входа через Google и по
 
   it('отправляет auth_succeeded при входе по ссылке из письма', async () => {
     await signInEvent()({
-      user: { id: 'email-user-uuid', email: 'magic@test.com', name: 'Magic User' },
+      user: { id: 'user-uuid', email: 'magic@test.com', name: 'Magic User' },
       account: { provider: 'resend' },
       isNewUser: false,
     })
 
-    expect(trackAuthSucceeded).toHaveBeenCalledWith('email-user-uuid', 'email', false, 'adapter')
-    expect(applyLoginPersonProperties).toHaveBeenCalledWith('email-user-uuid', person)
+    expect(bestEffortRecordUserActivity).toHaveBeenCalledWith('user-uuid', 'sign_in', expect.objectContaining({ sourceId: 'email' }))
+    expect(trackAuthSucceeded).toHaveBeenCalledWith('user-uuid', 'email', false, 'adapter')
+    expect(applyLoginPersonProperties).toHaveBeenCalledWith('user-uuid', person)
   })
 
-  it('берёт признак регистрации от NextAuth', async () => {
-    await signInEvent()({
-      user: { id: 'fresh-uuid', email: 'fresh@test.com', name: 'Fresh' },
-      account: { provider: 'google', providerAccountId: 'google-fresh' },
-      isNewUser: true,
-    })
-
-    expect(trackAuthSucceeded).toHaveBeenCalledWith('fresh-uuid', 'google', true, 'adapter')
-  })
-
-  it('без признака от NextAuth считает регистрацией аккаунт, созданный только что', async () => {
+  it('вход через Google даже для свежего профиля не считается регистрацией', async () => {
     (loadLoginPersonProperties as jest.Mock).mockResolvedValue({ ...person, createdAt: new Date() })
 
     await signInEvent()({
@@ -221,7 +186,7 @@ describe('events.signIn: аналитика входа через Google и по
       account: { provider: 'google', providerAccountId: 'google-fresh' },
     })
 
-    expect(trackAuthSucceeded).toHaveBeenCalledWith('fresh-uuid', 'google', true, 'adapter')
+    expect(trackAuthSucceeded).toHaveBeenCalledWith('fresh-uuid', 'google', false, 'adapter')
   })
 
   it('не отправляет ничего для входов через Credentials — они отчитываются сами', async () => {
@@ -241,6 +206,7 @@ describe('events.signIn: аналитика входа через Google и по
   })
 
   it('колбэк signIn сам ничего не отправляет — у новичка там ещё временный id', async () => {
+    mockDbSelect([])
     await signInCallback()({
       user: { id: 'temporary-uuid', email: 'new@test.com', name: 'New' },
       account: { provider: 'google', providerAccountId: 'google-new' },
@@ -258,192 +224,89 @@ describe('events.signIn: аналитика входа через Google и по
 
 // ── signIn callback ──────────────────────────────────────────────────────────
 
-describe('signIn callback', () => {
-  const signInCallback = () => getConfig().callbacks.signIn
-
-  it('не пишет denormalized auth columns и записывает sign_in activity', async () => {
-    const result = await signInCallback()({
-      user: { id: 'user-uuid', email: 'user@test.com' },
-      account: { provider: 'google' },
-    })
-
-    expect(result).toBe(true)
-    expect(db.update).not.toHaveBeenCalled()
-    expect(bestEffortRecordUserActivity).toHaveBeenCalledWith('user-uuid', 'sign_in', expect.objectContaining({
-      source: 'auth',
-      sourceId: 'google',
-      metadata: { provider: 'google' },
-    }))
-    expect(linkIdentityToUser).not.toHaveBeenCalled()
+describe('доставка ссылки', () => {
+  const send = () => getConfig().providers.find(p => p.id === 'resend')!.sendVerificationRequest!({
+    identifier: 'reader@test.invalid', url: 'https://example.org/login',
   })
 
-  it('синхронизирует Google OAuth account в user_identities для canonical users.id', async () => {
-    const result = await signInCallback()({
-      user: { id: 'user-uuid', email: 'user@test.com', name: 'User', image: 'https://avatar.test/u.png' },
-      account: { provider: 'google', providerAccountId: 'google-sub-123' },
-    })
-
-    expect(result).toBe(true)
-    expect(linkIdentityToUser).toHaveBeenCalledWith('user-uuid', 'google', 'google-sub-123', expect.objectContaining({
-      email: 'user@test.com',
-      emailVerified: true,
-      name: 'User',
-      image: 'https://avatar.test/u.png',
-      metadata: { source: 'auth-sign-in' },
-    }))
+  it('отправляет письмо только привязанному адресу и отмечает принятие сервисом', async () => {
+    mockDbSelect([])
+    await send()
+    expect(mockSend).not.toHaveBeenCalled()
+    expect(captureServerEvent).not.toHaveBeenCalled()
+    mockDbSelect([{ userId: 'reader' }])
+    mockSend.mockResolvedValueOnce({ error: null })
+    await send()
+    expect(mockSend).toHaveBeenCalledWith(expect.objectContaining({ to: 'reader@test.invalid' }))
+    expect(captureServerEvent).toHaveBeenCalledWith('reader', 'auth_email_link_sent', {})
   })
 
-  it('синхронизирует Resend/email sign-in в user_identities', async () => {
-    await signInCallback()({
-      user: { id: 'email-user-uuid', email: 'magic@test.com', name: 'Magic User' },
-      account: { provider: 'resend' },
-    })
-
-    expect(linkIdentityToUser).toHaveBeenCalledWith('email-user-uuid', 'email', 'magic@test.com', expect.objectContaining({
-      email: 'magic@test.com',
-      emailVerified: true,
-      name: 'Magic User',
-      metadata: { source: 'auth-sign-in' },
-    }))
-  })
-
-  it('не создаёт email identity на pre-send фазе magic link', async () => {
-    mockDbUpdate()
-
-    const result = await signInCallback()({
-      user: { email: 'not-yet-verified@test.com' },
-      account: { provider: 'resend' },
-      email: { verificationRequest: true },
-    })
-
-    expect(result).toBe(true)
-    expect(db.update).not.toHaveBeenCalled()
-    expect(linkIdentityToUser).not.toHaveBeenCalled()
-    expect(resolveOrCreateUserFromIdentity).not.toHaveBeenCalled()
-    expect(bestEffortRecordUserActivity).not.toHaveBeenCalled()
-  })
-
-  it('нормализует resend provider в email для user_identities и activity', async () => {
-    await signInCallback()({
-      user: { id: 'user-uuid', email: 'user@test.com' },
-      account: { provider: 'resend' },
-    })
-
-    expect(db.update).not.toHaveBeenCalled()
-    expect(linkIdentityToUser).toHaveBeenCalledWith('user-uuid', 'email', 'user@test.com', expect.objectContaining({
-      email: 'user@test.com',
-    }))
-    expect(bestEffortRecordUserActivity).toHaveBeenCalledWith('user-uuid', 'sign_in', expect.objectContaining({
-      sourceId: 'email',
-    }))
-  })
-
-  it('для magic link без id создаёт/резолвит email identity по email', async () => {
-    await signInCallback()({
-      user: { email: 'magic@test.com' },
-      account: { provider: 'resend' },
-    })
-
-    expect(db.update).not.toHaveBeenCalled()
-    expect(resolveOrCreateUserFromIdentity).toHaveBeenCalledWith('email', 'magic@test.com', expect.objectContaining({
-      email: 'magic@test.com',
-      emailVerified: true,
-    }))
-  })
-
-  it('обрабатывает sign-in без account как email identity', async () => {
-    await signInCallback()({
-      user: { id: 'user-uuid', email: 'magic@test.com' },
-      account: null,
-    })
-
-    expect(db.update).not.toHaveBeenCalled()
-    expect(linkIdentityToUser).toHaveBeenCalledWith('user-uuid', 'email', 'magic@test.com', expect.objectContaining({
-      email: 'magic@test.com',
-      emailVerified: true,
-    }))
-  })
-
-  it('не пишет legacy auth cache на sign-in без identity sync', async () => {
-    await signInCallback()({
-      user: { id: 'user-uuid', email: 'user@test.com' },
-      account: { provider: 'email' },
-    })
-
-    expect(db.update).not.toHaveBeenCalled()
-  })
-
-  it('не прерывает вход на transient identity sync error для Google OAuth', async () => {
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
-    mockDbUpdate()
-    const error = new Error('temporary db timeout')
-    ;(linkIdentityToUser as jest.Mock).mockRejectedValueOnce(error)
-
-    const result = await signInCallback()({
-      user: { id: 'user-uuid', email: 'user@test.com', name: 'User' },
-      account: { provider: 'google', providerAccountId: 'google-sub-123' },
-    })
-
-    expect(result).toBe(true)
-    expect(errorSpy).toHaveBeenCalledWith(
-      'Failed to sync user identity during sign-in',
-      error
-    )
-    errorSpy.mockRestore()
-  })
-
-  it('не прерывает вход на transient identity sync error для email sign-in с userId', async () => {
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
-    mockDbUpdate()
-    const error = new Error('temporary db timeout')
-    ;(linkIdentityToUser as jest.Mock).mockRejectedValueOnce(error)
-
-    const result = await signInCallback()({
-      user: { id: 'email-user-uuid', email: 'magic@test.com', name: 'Magic User' },
-      account: { provider: 'resend' },
-    })
-
-    expect(result).toBe(true)
-    expect(errorSpy).toHaveBeenCalledWith(
-      'Failed to sync user identity during sign-in',
-      error
-    )
-    errorSpy.mockRestore()
-  })
-
-  it('не прерывает вход на transient identity sync error для magic link без userId', async () => {
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
-    mockDbUpdate()
-    const error = new Error('temporary db timeout')
-    ;(resolveOrCreateUserFromIdentity as jest.Mock).mockRejectedValueOnce(error)
-
-    const result = await signInCallback()({
-      user: { email: 'magic@test.com' },
-      account: { provider: 'resend' },
-    })
-
-    expect(result).toBe(true)
-    expect(errorSpy).toHaveBeenCalledWith(
-      'Failed to sync user identity during sign-in',
-      error
-    )
-    errorSpy.mockRestore()
-  })
-
-  it('не проглатывает conflict identity sync error', async () => {
-    mockDbUpdate()
-    ;(linkIdentityToUser as jest.Mock).mockRejectedValueOnce(
-      new IdentityConflictError('Identity google:sub is already linked to another user')
-    )
-
-    await expect(signInCallback()({
-      user: { id: 'user-uuid', email: 'user@test.com', name: 'User' },
-      account: { provider: 'google', providerAccountId: 'google-sub-123' },
-    })).rejects.toThrow(IdentityConflictError)
+  it('не считает отказ сервиса успешной отправкой', async () => {
+    mockDbSelect([{ userId: 'reader' }])
+    mockSend.mockResolvedValueOnce({ error: { message: 'failed' } })
+    await expect(send()).rejects.toThrow('Could not send')
+    expect(captureServerEvent).not.toHaveBeenCalled()
   })
 })
 
-// ── jwt callback ──────────────────────────────────────────────────────────────
+describe('signIn callback', () => {
+  const signInCallback = () => getConfig().callbacks.signIn
+
+  beforeEach(() => {
+    mockDbSelect([{ userId: 'user-uuid' }])
+  })
+
+  it('отключает запасную регистрацию Google One Tap', () => {
+    expect(getConfig().providers.map(p => p.id)).not.toContain('google-one-tap')
+  })
+
+  it('для неизвестной почты завершает запрос до отправки с тем же экраном подтверждения', async () => {
+    mockDbSelect([])
+    expect(await signInCallback()({
+      user: { id: 'temporary', email: 'new@test.com' },
+      account: { provider: 'resend', providerAccountId: 'new@test.com' },
+      email: { verificationRequest: true },
+    })).toBe('/api/auth/verify-request?provider=resend&type=email')
+    expect(bestEffortRecordUserActivity).not.toHaveBeenCalled()
+  })
+
+  it.each(['google', 'resend'])('запрещает вход %s без своей привязки до любых записей', async provider => {
+    for (const rows of [[], [{ userId: 'another-user' }]]) {
+      mockDbSelect(rows)
+      expect(await signInCallback()({
+        user: { id: 'temporary', email: 'new@test.com' },
+        account: { provider, providerAccountId: 'new@test.com' },
+      })).toBe('/?auth=telegram-required')
+      expect(db.insert).not.toHaveBeenCalled()
+      expect(bestEffortRecordUserActivity).not.toHaveBeenCalled()
+    }
+  })
+
+  it.each(['google', 'resend'])('разрешает %s с привязкой без изменения профиля', async provider => {
+    expect(await signInCallback()({
+      user: { id: 'user-uuid', email: 'user@test.com' },
+      account: { provider, providerAccountId: 'google-sub' },
+    })).toBe(true)
+    expect(db.insert).not.toHaveBeenCalled()
+    expect(db.update).not.toHaveBeenCalled()
+    expect(bestEffortRecordUserActivity).not.toHaveBeenCalled()
+  })
+
+  it('не создаёт профиль для ссылки без пользователя', async () => {
+    expect(await signInCallback()({
+      user: { email: 'magic@test.com' },
+      account: { provider: 'resend' },
+    })).toBe('/?auth=telegram-required')
+    expect(db.insert).not.toHaveBeenCalled()
+  })
+
+  it('не разрешает Google без идентификатора', async () => {
+    expect(await signInCallback()({
+      user: { id: 'user-uuid', email: 'user@test.com' },
+      account: { provider: 'google' },
+    })).toBe('/?auth=telegram-required')
+  })
+})
 
 describe('jwt callback', () => {
   const jwtCallback = () => getConfig().callbacks.jwt

@@ -12,7 +12,7 @@ jest.mock('@/lib/db', () => ({
 }))
 
 import { db } from '@/lib/db'
-import { userIdentities, users, verificationTokens } from '@/lib/db/schema'
+import { userIdentities, verificationTokens } from '@/lib/db/schema'
 import { IdentityAwareDrizzleAdapter } from './auth-adapter'
 
 function selectChain(rows: unknown[]) {
@@ -51,84 +51,27 @@ describe('IdentityAwareDrizzleAdapter', () => {
     jest.clearAllMocks()
   })
 
-  it('createUser writes contactEmail but does not write a user.email column', async () => {
-    const inserted = {
-      id: 'user-id',
-      name: 'User',
-      contactEmail: 'user@test.com',
-      emailVerified: null,
-      image: null,
-    }
-    const chain = insertChain(inserted)
-    ;(db.insert as jest.Mock).mockReturnValue(chain)
-
-    const adapter = IdentityAwareDrizzleAdapter()
-    const user = await adapter.createUser!({
-      id: 'user-id',
-      name: 'User',
-      email: 'User@Test.com',
-      emailVerified: null,
-      image: null,
-    })
-
-    expect(db.insert).toHaveBeenCalledWith(users)
-    expect(chain.values).toHaveBeenCalledWith(expect.not.objectContaining({ email: expect.anything() }))
-    expect(chain.values).toHaveBeenCalledWith(expect.objectContaining({ contactEmail: 'user@test.com' }))
-    expect(user.email).toBe('user@test.com')
+  it('не создаёт аккаунты даже при прямом вызове адаптера', async () => {
+    await expect(IdentityAwareDrizzleAdapter().createUser!({
+      id: 'new-user', email: 'new@test.com', emailVerified: new Date(),
+    })).rejects.toThrow('Telegram')
+    expect(db.insert).not.toHaveBeenCalled()
   })
 
-  it('createUser propagates duplicate lower(contact_email) constraint errors', async () => {
-    const chain = insertChain(undefined)
-    chain.returning.mockRejectedValueOnce(new Error('duplicate key value violates unique constraint "user_contact_email_lower_idx"'))
-    ;(db.insert as jest.Mock).mockReturnValue(chain)
-
-    const adapter = IdentityAwareDrizzleAdapter()
-    await expect(adapter.createUser!({
-      id: 'user-id',
-      name: 'User',
-      email: 'Alice@Gmail.com',
-      emailVerified: null,
-      image: null,
-    })).rejects.toThrow('user_contact_email_lower_idx')
-
-    expect(chain.values).toHaveBeenCalledWith(expect.objectContaining({ contactEmail: 'alice@gmail.com' }))
+  it('не использует контактный адрес для входа', async () => {
+    const lookup = selectChain([])
+    ;(db.select as jest.Mock).mockReturnValue(lookup)
+    expect(await IdentityAwareDrizzleAdapter().getUserByEmail!('contact@test.com')).toBeNull()
+    expect(lookup.from).toHaveBeenCalledTimes(1)
+    expect(lookup.from).toHaveBeenCalledWith(userIdentities)
   })
 
-  it('getUserByEmail resolves by contact_email before identities', async () => {
+  it('возвращает адрес входа независимо от контактного адреса', async () => {
     ;(db.select as jest.Mock)
-      .mockReturnValueOnce(selectChain([{ id: 'user-id' }]))
-      .mockReturnValueOnce(selectChain([{
-        id: 'user-id',
-        name: 'User',
-        contactEmail: 'user@test.com',
-        emailVerified: null,
-        image: null,
-      }]))
-
-    const adapter = IdentityAwareDrizzleAdapter()
-    const user = await adapter.getUserByEmail!('USER@test.com')
-
-    expect(user?.id).toBe('user-id')
-    expect(user?.email).toBe('user@test.com')
-  })
-
-  it('getUserByEmail falls back to email identity', async () => {
-    ;(db.select as jest.Mock)
-      .mockReturnValueOnce(selectChain([]))
       .mockReturnValueOnce(selectChain([{ userId: 'identity-user' }]))
-      .mockReturnValueOnce(selectChain([{
-        id: 'identity-user',
-        name: 'Identity User',
-        contactEmail: null,
-        emailVerified: null,
-        image: null,
-      }]))
-
-    const adapter = IdentityAwareDrizzleAdapter()
-    const user = await adapter.getUserByEmail!('identity@test.com')
-
-    expect(user?.id).toBe('identity-user')
-    expect(user?.email).toBeNull()
+      .mockReturnValueOnce(selectChain([{ id: 'identity-user', contactEmail: 'contact@test.com' }]))
+    const user = await IdentityAwareDrizzleAdapter().getUserByEmail!('Identity@test.com')
+    expect(user).toMatchObject({ id: 'identity-user', email: 'identity@test.com', contactEmail: 'contact@test.com' })
   })
 
   it('getUserByAccount resolves by user identity and returns null on miss', async () => {
@@ -169,27 +112,11 @@ describe('IdentityAwareDrizzleAdapter', () => {
     expect(chain.set).toHaveBeenCalledWith(expect.not.objectContaining({ email: expect.anything() }))
   })
 
-  it('linkAccount writes OAuth identity instead of legacy account row', async () => {
-    const chain = insertChain(undefined)
-    ;(db.insert as jest.Mock).mockReturnValue(chain)
-
-    const adapter = IdentityAwareDrizzleAdapter()
-    await adapter.linkAccount!({
-      userId: 'user-id',
-      provider: 'google',
-      providerAccountId: 'google-sub',
-      type: 'oidc',
-    })
-
-    expect(db.insert).toHaveBeenCalledWith(userIdentities)
-    expect(chain.values).toHaveBeenCalledWith(expect.objectContaining({
-      userId: 'user-id',
-      provider: 'google',
-      providerAccountId: 'google-sub',
-    }))
-    expect(chain.onConflictDoUpdate).toHaveBeenCalledWith(expect.objectContaining({
-      target: [userIdentities.provider, userIdentities.providerAccountId],
-    }))
+  it('не создаёт привязки через OAuth-вход', async () => {
+    await expect(IdentityAwareDrizzleAdapter().linkAccount!({
+      userId: 'user-id', provider: 'google', providerAccountId: 'google-sub', type: 'oidc',
+    })).rejects.toThrow('profile')
+    expect(db.insert).not.toHaveBeenCalled()
   })
 
   it('getAccount reads from user identities', async () => {
