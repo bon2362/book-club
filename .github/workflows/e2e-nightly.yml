@@ -24,6 +24,13 @@ jobs:
     runs-on: ubuntu-latest
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+      # Значения для Telegram-тестов — выдуманные, НЕ секреты прода.
+      # Имя бота встраивается в сборку: без него в профиле нет кнопки
+      # «Привязать» у Telegram. Токеном тест подписывает initData, а сервер
+      # проверяет подпись — им нужно лишь одинаковое значение. Настоящий
+      # токен сюда не ставить: тогда тесты смогут писать людям от имени бота.
+      NEXT_PUBLIC_TELEGRAM_BOT_NAME: 'e2e_fake_bot'
+      TELEGRAM_BOT_TOKEN: 'e2e-fake-bot-token'
     permissions:
       contents: write
       pull-requests: write
