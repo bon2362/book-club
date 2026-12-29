@@ -8,8 +8,26 @@ function draw(v){const el=v.el,{w,p,ui,type}=v;const old=$('[data-sc]',el),pos=o
 function mount(root,w,v){const box=document.createElement('div');box.className='v';box.innerHTML=`<div class="cap">${v.cap}</div><div class="fr ${v.type}"></div>`;root.append(box);
   const x={w,type:v.type,p:v.p,ui:{...v.ui},el:$('.fr',box)};if(v.ui.w)x.el.style.width=v.ui.w+'px';x.el._v=x;VS.push(x);draw(x);
   if(x.type==='tg'&&x.ui.only){const s=$('.tgw',x.el);s.scrollTop=1e5}return x}
-function show(k){cur=k;VS=[];const S=SC[k],m=$('#main');location.hash=k;
-  $('#nav').innerHTML='<h1>Круги без матчинга</h1>'+SC.map((s,i)=>`<button class="${i===k?'on':''}" data-nav="${i}">${s.n}</button>`).join('')+'<p>Макеты для обсуждения. Люди и их списки вымышлены.</p>';
+function menu(k) {
+  const intro = k < 0
+  $('#app').classList.toggle('presenting',intro)
+  $('#nav').innerHTML='<h1>Круги без матчинга</h1>'+
+    (intro?'<button class="pitch-menu" aria-expanded="false" aria-controls="sections">Все макеты ☰</button>':'')+
+    '<div class="pitch-links" id="sections"><button class="'+(intro?'on':'')+'" data-nav="intro">Зачем менять сбор?</button>'+
+    SC.map((s,i)=>`<button class="${i===k?'on':''}" data-nav="${i}">${s.n}</button>`).join('')+
+    '<p>Истории во вступлении — из жизни клуба. Люди и их списки в макетах вымышлены.</p></div>'
+  const toggle=$('.pitch-menu')
+  if(toggle)toggle.onclick=()=>toggle.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded')==='false'?'true':'false')
+}
+function route(){
+  const hash=location.hash.slice(1)
+  window.scrollTo(0,0)
+  if(/^\d+$/.test(hash)&&SC[+hash])return show(+hash)
+  cur=-1;VS=[];menu(cur)
+  const i=Number(hash.split('-')[1])-1
+  showIntro(introSlides[i]?i:0)
+}
+function show(k){cur=k;VS=[];const S=SC[k],m=$('#main');menu(k);
   m.innerHTML=`<h2>${S.t||S.n}</h2>${S.note?`<p class="note">${S.note}</p>`:''}${S.doc?`<div class="doc">${S.doc}</div>`:''}`;window.scrollTo(0,0);
   if(S.s){for(const st of S.s()){const d=document.createElement('div');d.className='step';d.innerHTML=`<h3>${st.h}</h3>${st.txt?`<p>${st.txt}</p>`:''}<div class="vs"></div>`;m.append(d);st.v.forEach(v=>mount($('.vs',d),st.w,v))}
     m.insertAdjacentHTML('beforeend','<button class="reset" data-reset>Вернуть экраны в исходное состояние</button>')}
@@ -19,7 +37,7 @@ function free(){VS=[];const m=$('#main');m.querySelectorAll('.ctl,.vs').forEach(
   const r=$('.vs',m);mount(r,fw,V('desk',fp,'Компьютер',{all:1}));mount(r,fw,V('phone',fp,'Телефон',{drawer:1}));mount(r,fw,V('tg',fp,'Telegram'));now()}
 const now=()=>{const e=$('#now');if(e)e.textContent=day(fw.t)+', '+hm(fw.t)};
 const refresh=(w,me)=>VS.filter(v=>v.w===w).forEach(v=>{if(v!==me)v.ui.fz=null;draw(v)});
-document.addEventListener('click',ev=>{const n=ev.target.closest('[data-nav]');if(n)return show(+n.dataset.nav);if(ev.target.closest('[data-reset]'))return show(cur);
+document.addEventListener('click',ev=>{const n=ev.target.closest('[data-nav]');if(n){if(location.hash.slice(1)===n.dataset.nav)return route();location.hash=n.dataset.nav;return}if(ev.target.closest('[data-reset]'))return show(cur);
   const f=ev.target.closest('[data-f]');if(f){const k=f.dataset.f;
     if(k==='reset'){fw=mk();return free()}
     if(k==='other'){const c=fw.P[fp].order.filter(i=>{const b=fw.B[i];return b.want.length>=3&&!opn(b)&&b.want.some(q=>q!==fp&&!ready(fw,b).includes(q))}).sort((a,b)=>(ready(fw,fw.B[b]).includes(fp)-ready(fw,fw.B[a]).includes(fp))||ready(fw,fw.B[b]).length-ready(fw,fw.B[a]).length);
@@ -40,4 +58,5 @@ document.addEventListener('click',ev=>{const n=ev.target.closest('[data-nav]');i
 document.addEventListener('change',ev=>{if(ev.target.id==='who'){fp=+ev.target.value;return free()}
   const s=ev.target.closest('[data-a=aAdd]');if(s&&s.value!==''){const v=s.closest('.fr')._v;act(v.w,'adminAdd',+s.dataset.i,+s.value,{n:+s.dataset.n});refresh(v.w)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')VS.filter(v=>v.type==='desk'&&v.ui.drawer).forEach(v=>{v.ui.drawer=0;draw(v)})});
-show(Math.min(SC.length-1,+location.hash.slice(1)||0));
+window.addEventListener('hashchange',route);
+route();
