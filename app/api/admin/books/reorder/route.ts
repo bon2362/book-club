@@ -2,22 +2,10 @@ export const dynamic = 'force-dynamic'
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/lib/auth'
-import { books } from '@/lib/db/schema'
-import { eq } from 'drizzle-orm'
+import { sql } from 'drizzle-orm'
 import { withAuditContext } from '@/lib/audit/with-audit-context'
 
-/**
- * PUT /api/admin/books/reorder
- *
- * Body: { ids: string[] } — full ordered list of published book ids.
- * Rewrites `sort_order` for each id to its 1-based position.
- * Books not in the list are left untouched.
- *
- * Note: drizzle-orm/neon-http does not support interactive transactions,
- * so updates are issued sequentially without a transaction wrapper.
- * A partial failure leaves an inconsistent sort order that the user can
- * fix by reordering again — acceptable for a cosmetic ordering operation.
- */
+// IDs are in display order. Ignore books hidden or pinned since the page loaded.
 export async function PUT(req: NextRequest) {
   const session = await auth()
   if (!session?.user?.isAdmin) {
@@ -40,16 +28,20 @@ export async function PUT(req: NextRequest) {
   }
 
   try {
-    const now = new Date()
+    if (new Set(ids).size !== ids.length) {
+      return NextResponse.json({ error: 'Duplicate ids' }, { status: 400 })
+    }
     await withAuditContext(
       { actorUserId: session.user.id, actorLabel: session.user.name ?? session.user.contactEmail ?? null, source: 'admin' },
       async (tx) => {
-        for (let i = 0; i < ids.length; i++) {
-          await tx
-            .update(books)
-            .set({ sortOrder: i + 1, updatedAt: now })
-            .where(eq(books.id, ids[i] as string))
-        }
+        await tx.execute(sql`
+          UPDATE books AS b
+          SET sort_order = positions.rank::integer, updated_at = now()
+          FROM jsonb_array_elements_text(${JSON.stringify(ids)}::jsonb)
+            WITH ORDINALITY AS positions(id, rank)
+          WHERE b.id = positions.id AND b.visibility = 'published' AND NOT b.is_new
+            AND b.sort_order <> positions.rank
+        `)
       },
     )
     return NextResponse.json({ success: true })

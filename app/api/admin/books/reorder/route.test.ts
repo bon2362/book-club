@@ -9,31 +9,8 @@ jest.mock('@/lib/audit/with-audit-context', () => ({
   withAuditContext: (_ctx: unknown, fn: (tx: unknown) => unknown) => fn(jest.requireMock('@/lib/db').db),
 }))
 
-interface UpdateCall { id: string; sortOrder: number }
-const updateCalls: UpdateCall[] = []
-
-jest.mock('@/lib/db', () => {
-  return {
-    db: {
-      update: jest.fn(() => ({
-        set: jest.fn((patch: { sortOrder?: number }) => ({
-          where: jest.fn((cond: { __id?: string }) => {
-            const id = cond?.__id ?? 'unknown'
-            const sortOrder = typeof patch.sortOrder === 'number' ? patch.sortOrder : -1
-            updateCalls.push({ id, sortOrder })
-            return Promise.resolve(undefined)
-          }),
-        })),
-      })),
-    },
-  }
-})
-
-// drizzle's `eq(books.id, value)` returns an opaque object — we attach the value so the
-// mock above can read which id was targeted.
-jest.mock('drizzle-orm', () => ({
-  eq: (_col: unknown, value: string) => ({ __id: value }),
-}))
+const execute = jest.fn()
+jest.mock('@/lib/db', () => ({ db: { execute } }))
 
 import { PUT } from './route'
 
@@ -48,7 +25,7 @@ function makeReq(body: unknown) {
 }
 
 beforeEach(() => {
-  updateCalls.length = 0
+  execute.mockReset()
   mockAuth.mockReset()
 })
 
@@ -57,7 +34,7 @@ describe('PUT /api/admin/books/reorder', () => {
     mockAuth.mockResolvedValue({ user: { isAdmin: false } })
     const res = await PUT(makeReq({ ids: ['a'] }))
     expect(res.status).toBe(403)
-    expect(updateCalls.length).toBe(0)
+    expect(execute).not.toHaveBeenCalled()
   })
 
   it('returns 403 without any session', async () => {
@@ -95,14 +72,17 @@ describe('PUT /api/admin/books/reorder', () => {
     expect(res.status).toBe(400)
   })
 
-  it('writes 1-based sort_order to each id sequentially', async () => {
+  it('rejects duplicate positions', async () => {
     mockAuth.mockResolvedValue({ user: { isAdmin: true } })
-    const res = await PUT(makeReq({ ids: ['c', 'a', 'b'] }))
-    expect(res.status).toBe(200)
-    expect(updateCalls).toEqual([
-      { id: 'c', sortOrder: 1 },
-      { id: 'a', sortOrder: 2 },
-      { id: 'b', sortOrder: 3 },
-    ])
+    expect((await PUT(makeReq({ ids: ['a', 'a'] }))).status).toBe(400)
+    expect(execute).not.toHaveBeenCalled()
+  })
+
+  it('sends the ordered ids in one statement', async () => {
+    mockAuth.mockResolvedValue({ user: { isAdmin: true } })
+    const ids = ['c', 'a', 'b']
+    expect((await PUT(makeReq({ ids }))).status).toBe(200)
+    expect(execute).toHaveBeenCalledTimes(1)
+    expect(execute.mock.calls[0][0].queryChunks).toContain(JSON.stringify(ids))
   })
 })
