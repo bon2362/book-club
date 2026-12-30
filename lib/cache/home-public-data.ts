@@ -34,7 +34,7 @@ function homeCached<T>(key: string, load: () => Promise<T>): () => Promise<T> {
   return () => (process.env.NEXTAUTH_TEST_MODE === 'true' ? load() : cached())
 }
 
-export const getCachedHomeBooks = homeCached('books', () => fetchBooksWithCovers())
+export const getCachedHomeBooks = homeCached('books-new-first', () => fetchBooksWithCovers())
 
 export const getCachedTagDescriptions = homeCached('tag-descriptions', async (): Promise<Record<string, string>> => {
   const rows = await db

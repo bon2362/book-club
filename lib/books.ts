@@ -1,6 +1,7 @@
+import { byCatalogOrder } from './catalog-order'
 import { db } from '@/lib/db'
 import { bookSummaries, books, signupBooks } from '@/lib/db/schema'
-import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import crypto from 'node:crypto'
 
 export const ALLOWED_VISIBILITIES = ['hidden', 'published'] as const
@@ -81,7 +82,6 @@ async function loadBooks(options: ListOptions = {}): Promise<BookWithCover[]> {
     .select()
     .from(books)
     .where(whereClause as never)
-    .orderBy(asc(books.sortOrder), desc(books.publishedAt))
 
   // Signup counts grouped by book_id. After Stage 3 finalize, every signup row
   // has a non-null book_id (PK).
@@ -127,7 +127,7 @@ async function loadBooks(options: ListOptions = {}): Promise<BookWithCover[]> {
       )
     : rows
 
-  return safeRows.map(row => rowToBook(row, countById.get(row.id) ?? 0, summaryCountById.get(row.id) ?? 0))
+  return safeRows.sort(byCatalogOrder).map(row => rowToBook(row, countById.get(row.id) ?? 0, summaryCountById.get(row.id) ?? 0))
 }
 
 export async function fetchBooksWithCovers(): Promise<BookWithCover[]> {

@@ -5,6 +5,7 @@ import { flushSync } from 'react-dom'
 import { useSession, signOut } from 'next-auth/react'
 import type { BookWithCover } from '@/lib/books-with-covers'
 import type { UserSignup, PersonalBookStatus } from '@/lib/signup-books'
+import { pinMatchingNew } from '@/lib/catalog-order'
 import { searchBooks } from '@/lib/search'
 import { bookMatchesAuthor, getUniqueAuthors } from '@/lib/authors'
 import Header from './Header'
@@ -266,6 +267,7 @@ export default function BooksPage({ books, currentUser, tagDescriptions, introHe
 
   const matchingBooks = useMemo(() => {
     let result = searchBooks(books, query)
+    if (query.trim()) result = pinMatchingNew(books, result)
     if (filterTag) result = result.filter(b => b.tags.includes(filterTag))
     if (filterAuthor) result = result.filter(b => bookMatchesAuthor(b, filterAuthor))
     if (showMyBooks) result = result.filter(b => selectedBooks.includes(b.id))

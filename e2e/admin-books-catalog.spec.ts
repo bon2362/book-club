@@ -196,3 +196,54 @@ test.describe('AdminPanel — вкладка «Каталог»', () => {
     await page.request.delete('/api/test/session', { data: { email: userEmail } })
   })
 })
+
+test('Перемешивание и порядок по дате сохраняются после перезагрузки', async ({ page, createTestBook, loginAsAdmin }) => {
+  test.setTimeout(120_000)
+  await loginAsAdmin()
+  const pinned = await createTestBook()
+  const older = await createTestBook()
+  const latest = await createTestBook()
+  const ids = [pinned.id, older.id, latest.id]
+  for (const [id, patch] of [
+    [pinned.id, { isNew: true, sortOrder: 8 }],
+    [older.id, { readingStatus: 'reading', sortOrder: 2 }],
+    [latest.id, { sortOrder: 1 }],
+  ] as const) {
+    const res = await page.request.patch('/api/admin/books/' + id, { data: patch })
+    expect(res.ok()).toBeTruthy()
+  }
+
+  // Limit the admin list to this test's books. All writes and reloads hit the real server.
+  await page.route('**/api/admin/books', async route => {
+    const response = await route.fetch()
+    const body = await response.json()
+    await route.fulfill({ response, json: { ...body, data: body.data.filter((b: { id: string }) => ids.includes(b.id)) } })
+  })
+  async function openOrder() {
+    await waitForHydration(page)
+    await page.getByTestId('admin-tab-catalog').click()
+    await page.getByTestId('admin-books-reorder-toggle').click()
+  }
+  async function checkOrder(first: string, second: string) {
+    const rows = page.getByTestId('admin-catalog-section-published').locator('tbody tr[data-testid^="admin-book-row-"]')
+    await expect(rows).toHaveCount(3)
+    const expected = [pinned.id, first, second]
+    for (let i = 0; i < expected.length; i++) {
+      const id = expected[i]
+      await expect(rows.nth(i)).toHaveAttribute('data-testid', 'admin-book-row-' + id)
+    }
+  }
+  await page.goto('/admin')
+  await openOrder()
+  await checkOrder(latest.id, older.id)
+  await page.getByRole('button', { name: 'Перемешать книги' }).click()
+  await expect(page.getByText('Порядок сохранён', { exact: true })).toBeVisible()
+  await page.reload()
+  await openOrder()
+  await checkOrder(older.id, latest.id)
+  await page.getByRole('button', { name: 'По дате добавления' }).click()
+  await expect(page.getByText('Порядок сохранён', { exact: true })).toBeVisible()
+  await page.reload()
+  await openOrder()
+  await checkOrder(latest.id, older.id)
+})

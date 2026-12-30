@@ -15,6 +15,7 @@ import {
   useSortable,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
+import { byCatalogOrder, byPublication, shuffleIds } from '@/lib/catalog-order'
 import { CSS } from '@dnd-kit/utilities'
 
 export interface CatalogParticipant {
@@ -54,6 +55,14 @@ type StatusFilter = 'all' | 'reading' | 'read' | 'none'
 type SourceFilter = 'all' | 'admin' | 'submission'
 type SortKey = 'sortOrder' | 'title' | 'signups' | 'participants'
 type SortState = { key: SortKey; dir: 'asc' | 'desc' }
+
+const orderButton = {
+  padding: '0.45rem 0.85rem',
+  border: '1px solid var(--text)',
+  background: 'transparent',
+  color: 'var(--text)',
+  cursor: 'pointer',
+}
 
 const SANS = 'var(--nd-sans), system-ui, -apple-system, sans-serif'
 const SERIF = 'var(--nd-serif), Georgia, serif'
@@ -992,7 +1001,7 @@ function SectionTable({
     if (!allowDnD || !onReorder) return
     const { active, over } = e
     if (!over || active.id === over.id) return
-    const ids = books.map(b => b.id)
+    const ids = books.filter(b => !b.isNew).map(b => b.id)
     const fromIdx = ids.indexOf(String(active.id))
     const toIdx = ids.indexOf(String(over.id))
     if (fromIdx < 0 || toIdx < 0) return
@@ -1070,7 +1079,7 @@ function SectionTable({
                       book={b}
                       position={idx + 1}
                       expanded={selectedId === b.id}
-                      allowDnD={allowDnD}
+                      allowDnD={allowDnD && !b.isNew}
                       participants={participantsByBookId[b.id] ?? []}
                       onToggleExpand={() => onToggleExpand(b.id)}
                       editorElement={selectedId === b.id ? renderEditor(b) : null}
@@ -1232,6 +1241,8 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all')
+  const [reordering, setReordering] = useState(false)
+  const [orderMessage, setOrderMessage] = useState('')
   const [reorderMode, setReorderMode] = useState(false)
   const [sortPublished, setSortPublished] = useState<SortState>({ key: 'signups', dir: 'desc' })
   const [sortHidden, setSortHidden] = useState<SortState>({ key: 'title', dir: 'asc' })
@@ -1372,6 +1383,10 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
   }
 
   async function handleReorder(orderedIds: string[]) {
+    if (reordering) return
+    setReordering(true)
+    setErrorMsg('')
+    setOrderMessage('')
     // Optimistic: update sortOrder locally first.
     const orderMap = new Map(orderedIds.map((id, i) => [id, i + 1]))
     const snapshot = books
@@ -1393,11 +1408,15 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
         setBooks(snapshot)
         catalogCache.data = snapshot
         setErrorMsg('Ошибка изменения порядка')
+      } else {
+        setOrderMessage('Порядок сохранён')
       }
     } catch {
       setBooks(snapshot)
       catalogCache.data = snapshot
       setErrorMsg('Ошибка сети при изменении порядка')
+    } finally {
+      setReordering(false)
     }
   }
 
@@ -1440,7 +1459,7 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
   }
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const allFiltered = useMemo(() => books.filter(matches), [books, q, statusFilter, sourceFilter])
+  const allFiltered = useMemo(() => reorderMode ? books : books.filter(matches), [books, q, statusFilter, sourceFilter, reorderMode])
 
   // Закрытый набор тегов для select'ов: уникальные теги всех книг, отсортированы по алфавиту.
   const allTags = useMemo(() => {
@@ -1475,10 +1494,12 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
     () =>
       allFiltered
         .filter(b => b.visibility === 'published')
-        .sort(reorderMode ? sortFn({ key: 'sortOrder', dir: 'asc' }) : sortFn(sortPublished)),
+        .sort(reorderMode ? byCatalogOrder : sortFn(sortPublished)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [allFiltered, reorderMode, sortPublished, participantsByBookId],
   )
+  const movable = published.filter(book => !book.isNew)
+  const orderBusy = reordering || refreshing || !!saving || createSaving
   const hidden = useMemo(
     () => allFiltered.filter(b => b.visibility === 'hidden').sort(sortFn(sortHidden)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1513,7 +1534,8 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
       {/* Top controls */}
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.7rem' }}>
         <input
-          value={search}
+          disabled={reorderMode}
+          value={reorderMode ? '' : search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Поиск по названию, автору, тегам"
           aria-label="Поиск книг"
@@ -1541,7 +1563,11 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
         <button
           type="button"
           data-testid="admin-books-reorder-toggle"
-          onClick={() => setReorderMode(m => !m)}
+          disabled={reordering}
+          onClick={() => {
+            setOrderMessage('')
+            setReorderMode(m => !m)
+          }}
           style={{
             fontFamily: SANS,
             fontSize: '0.7rem',
@@ -1591,18 +1617,23 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
       )}
 
       {reorderMode && (
-        <div
-          style={{
-            fontFamily: SANS,
-            fontSize: '0.72rem',
-            color: '#7A4A1F',
-            background: '#F0EAE2',
-            border: '1px solid #D8C8B6',
-            padding: '0.5rem 0.75rem',
-            marginBottom: '0.9rem',
-          }}
-        >
-          Режим перестановки: сортировка зафиксирована на «№». Тащите строки за <span style={{ color: 'var(--text)' }}>⋮⋮</span>, чтобы изменить порядок. Только опубликованные книги.
+        <div style={{ fontFamily: SANS, fontSize: '0.8rem', marginBottom: '0.9rem' }}>
+          <p style={{ marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
+            Новинки всегда сверху, свежие первыми. Остальные опубликованные книги можно перемешать,
+            упорядочить от свежих к старым или перетащить за ⋮⋮. Изменения сразу видны всем.
+          </p>
+          <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <button type="button" style={{ ...orderButton, background: 'var(--text)', color: 'var(--bg)' }}
+              disabled={orderBusy || movable.length < 2}
+              onClick={() => handleReorder(shuffleIds(movable.map(b => b.id)))}>
+              Перемешать книги
+            </button>
+            <button type="button" style={orderButton} disabled={orderBusy || movable.length < 2}
+              onClick={() => handleReorder([...movable].sort(byPublication).map(b => b.id))}>
+              По дате добавления
+            </button>
+            <span role="status">{reordering ? 'Сохраняем…' : orderMessage}</span>
+          </div>
         </div>
       )}
 
@@ -1623,7 +1654,7 @@ export default function AdminBooksCatalog({ participantsByBookId = {} }: AdminBo
             subtitle="видны участникам в каталоге"
             sectionId="published"
             books={published}
-            allowDnD={reorderMode}
+            allowDnD={reorderMode && !orderBusy}
             reorderMode={reorderMode}
             sort={sortPublished}
             onSort={makeSorter(setSortPublished)}
