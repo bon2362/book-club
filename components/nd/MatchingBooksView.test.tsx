@@ -343,3 +343,29 @@ describe('MatchingBooksView commands', () => {
     expect(props.onRefresh).toHaveBeenCalled()
   })
 })
+
+describe('MatchingBooksView: ссылка «Добавить книги»', () => {
+  const addBooks = () => screen.queryByRole('link', { name: 'Добавить книги' })
+
+  it('ведёт из списка книг в каталог', () => {
+    render(<MatchingBooksView {...props} />)
+    expect(addBooks()).toHaveAttribute('href', '/')
+  })
+
+  it('есть и в пустом списке, где без неё непонятно, что делать дальше', () => {
+    render(<MatchingBooksView {...props} bookMode={{ ...mode, books: [] }} />)
+    expect(screen.getByText('В вашем списке пока нет книг для матчинга.')).toBeInTheDocument()
+    expect(addBooks()).toHaveAttribute('href', '/')
+  })
+
+  it.each([
+    ['сессия закрыта', { sessionStatus: 'closed' }],
+    ['сессия закрыта, а список пуст', { sessionStatus: 'closed', bookMode: { ...mode, books: [] } }],
+    ['участник уже читает и не участвует в подборе', { bookMode: { ...mode, viewerCompleted: true } }],
+    ['матчинг временно недоступен', { bookMode: { ...mode, mutationsAvailable: false } }],
+    ['страницу смотрит администратор', { isAdmin: true }],
+  ])('не показывается, когда %s', (_label, overrides) => {
+    render(<MatchingBooksView {...props} {...overrides} />)
+    expect(addBooks()).not.toBeInTheDocument()
+  })
+})

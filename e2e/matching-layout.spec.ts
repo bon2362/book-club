@@ -41,6 +41,51 @@ test.describe('Matching canonical book board layout', () => {
     }
   })
 
+  test('ссылка «Добавить книги» стоит рядом с заголовком на десктопе и во всю ширину на мобильном', async ({ matchingBooksFixture, openMatchingPage }) => {
+    const page = await openMatchingPage(matchingBooksFixture.participantA)
+    const link = page.getByRole('link', { name: 'Добавить книги' })
+    const heading = page.getByRole('heading', { name: 'Совпадения по вашим книгам' })
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/matching')
+    await expect(link).toBeVisible()
+    // Других участников нет, поэтому книги лежат на свёрнутой полке: она во всю ширину списка.
+    const shelf = page.getByTestId('matching-tail-group')
+    let [linkBox, headingBox, listBox] = [(await link.boundingBox())!, (await heading.boundingBox())!, (await shelf.boundingBox())!]
+    expect(linkBox.x).toBeGreaterThan(headingBox.x + headingBox.width)
+    expect(Math.abs(linkBox.x + linkBox.width - (listBox.x + listBox.width))).toBeLessThanOrEqual(1)
+    expect(linkBox.y + linkBox.height).toBeLessThanOrEqual(listBox.y)
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    ;[linkBox, headingBox, listBox] = [(await link.boundingBox())!, (await heading.boundingBox())!, (await shelf.boundingBox())!]
+    expect(linkBox.height).toBeGreaterThanOrEqual(44)
+    expect(linkBox.y).toBeGreaterThan(headingBox.y + headingBox.height)
+    expect(Math.abs(linkBox.width - listBox.width)).toBeLessThanOrEqual(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1)
+
+    await link.click()
+    await expect(page).toHaveURL(/\/$/)
+  })
+
+  test('пустой список ведёт в каталог на десктопе и мобильном', async ({ matchingBooksFixture, openMatchingPage }) => {
+    const { books, participantA } = matchingBooksFixture
+    for (const book of books) {
+      const removed = await participantA.request.delete(`/api/matching/books/${book.id}`)
+      expect(removed.ok(), await removed.text()).toBe(true)
+    }
+    const page = await openMatchingPage(participantA)
+    for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport)
+      await page.goto('/matching')
+      const empty = page.getByTestId('matching-books-empty')
+      const link = empty.getByRole('link', { name: 'Добавить книги' })
+      await expect(link).toBeVisible()
+      const [emptyBox, linkBox] = [(await empty.boundingBox())!, (await link.boundingBox())!]
+      expect(linkBox.height).toBeGreaterThanOrEqual(44)
+      expect(Math.abs(linkBox.x + linkBox.width / 2 - (emptyBox.x + emptyBox.width / 2))).toBeLessThanOrEqual(1)
+    }
+  })
+
   test('admin demand metrics tooltip stays inside the viewport', { tag: '@matching-golden' }, async ({
     matchingBooksFixture,
     openMatchingPage,

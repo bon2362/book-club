@@ -59,6 +59,8 @@ export default function MatchingBooksView({
   const mutationsAvailable = bookMode.mutationsAvailable !== false
   const viewerCompleted = bookMode.viewerCompleted === true
   const readOnly = sessionStatus === 'closed' || !mutationsAvailable || viewerCompleted
+  // Добавлять книги есть смысл, только пока участник может на них записаться.
+  const canAddBooks = !isAdmin && !readOnly
   // The read model owns canonical sorting (including catalog-order tie breaking).
   const books = bookMode.books
   const tailBooks = !isAdmin && !viewerCompleted
@@ -198,7 +200,12 @@ export default function MatchingBooksView({
   }
 
   if (books.length === 0 && !viewerCompleted) {
-    return <div className="nd-mb-empty" data-testid="matching-books-empty">В вашем списке пока нет книг для матчинга.</div>
+    return (
+      <div className="nd-mb-empty" data-testid="matching-books-empty">
+        <p>В вашем списке пока нет книг для матчинга.</p>
+        {canAddBooks && <a href="/" className="nd-mb-btn is-hard nd-mb-add">Добавить книги</a>}
+      </div>
+    )
   }
 
   function renderBook(book: MatchingBookModeState['books'][number], isTail = false) {
@@ -235,7 +242,12 @@ export default function MatchingBooksView({
   return (
     <div className="nd-mb-view" data-testid="matching-books-view" aria-busy={pending !== null}>
       <header className="nd-mb-intro">
-        {isAdmin ? <h2>Книги сессии</h2> : <MatchingInstructions instructions={instructions} />}
+        {isAdmin ? <h2>Книги сессии</h2> : (
+          <div className="nd-mb-intro-row">
+            <div className="nd-mb-intro-text"><MatchingInstructions instructions={instructions} /></div>
+            {canAddBooks && <a href="/" className="nd-mb-btn is-outline nd-mb-add">Добавить книги</a>}
+          </div>
+        )}
         {isAdmin ? (
           <p>Здесь можно увидеть и скорректировать актуальные договорённости участников.</p>
         ) : null}
