@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { resolveOrCreateUserFromIdentity, linkVerifiedIdentityToUser, IdentityConflictError } from '@/lib/user-identities'
 import { bindTelegramLoginNonce, consumeTelegramPreauthToken } from '@/lib/telegram-auth'
 import { sendTelegramMessage } from '@/lib/telegram-bot'
+import { handleNoticeCallback } from '@/lib/telegram-notice-optout'
 import { withAuditContext } from '@/lib/audit/with-audit-context'
 import {
   handleCalendarCallback,
@@ -26,14 +27,16 @@ export async function POST(req: NextRequest) {
   const text = msg?.text ?? ''
   const from = msg?.from
 
-  // ── Календарь круга в теме форума. Ошибка здесь не должна заставлять Telegram
+  // ── Кнопки под сообщениями бота и календарь круга в теме форума. Ошибка здесь не должна заставлять Telegram
   // повторять апдейт: отвечаем 200 и пишем в лог только имя ошибки. ──
   if (update?.callback_query || (msg && isCalendarCommand(text))) {
     try {
-      if (update.callback_query) await handleCalendarCallback(update.callback_query)
-      else if (msg) await handleCalendarCommand(msg)
+      if (update.callback_query) {
+        const handled = await handleNoticeCallback(update.callback_query)
+        if (!handled) await handleCalendarCallback(update.callback_query)
+      } else if (msg) await handleCalendarCommand(msg)
     } catch (e) {
-      console.error('[telegram-webhook] calendar error', { errorName: (e as Error)?.name })
+      console.error('[telegram-webhook] button or calendar error', { errorName: (e as Error)?.name })
     }
     return NextResponse.json({ ok: true })
   }

@@ -33,7 +33,7 @@ type BotApiResult<T> = { ok: true; result: T } | { ok: false; status: number; de
  * отличать «сообщение удалено» от «не изменилось». В лог идут только имя
  * метода и статус — не токен и не тело запроса.
  */
-async function callBotApi<T>(method: string, body: Record<string, unknown>): Promise<BotApiResult<T>> {
+async function callBotApi<T>(method: string, body: Record<string, unknown>, timeoutMs?: number): Promise<BotApiResult<T>> {
   const token = process.env.TELEGRAM_BOT_TOKEN
   if (!token) {
     console.error('[telegram-bot] no TELEGRAM_BOT_TOKEN')
@@ -44,6 +44,7 @@ async function callBotApi<T>(method: string, body: Record<string, unknown>): Pro
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
     })
     const json = await res.json().catch(() => null) as { ok?: boolean; result?: T; description?: string } | null
     if (res.ok && json?.ok) return { ok: true, result: json.result as T }
@@ -53,6 +54,25 @@ async function callBotApi<T>(method: string, body: Record<string, unknown>): Pro
     console.error('[telegram-bot] api call error', { method, errorName: (e as Error)?.name })
     return { ok: false, status: 0, description: 'network_error' }
   }
+}
+
+const PRIVATE_MESSAGE_TIMEOUT_MS = 5000
+
+/**
+ * Личное сообщение участнику; `false`, если Telegram отказал или не ответил вовремя.
+ * Срок ограничен: отправка идёт внутри запроса, которого ждёт человек на сайте.
+ */
+export async function sendTelegramPrivateMessage(input: {
+  chatId: string
+  text: string
+  replyMarkup?: TelegramReplyMarkup
+}): Promise<boolean> {
+  const result = await callBotApi<unknown>('sendMessage', {
+    chat_id: input.chatId,
+    text: input.text,
+    ...(input.replyMarkup ? { reply_markup: input.replyMarkup } : {}),
+  }, PRIVATE_MESSAGE_TIMEOUT_MS)
+  return result.ok
 }
 
 /** Отправляет сообщение в тему форума; возвращает message_id или null. */
@@ -93,6 +113,19 @@ export async function editTelegramTopicMessage(input: {
   if (description.includes('message is not modified')) return 'not_modified'
   if (description.includes('message to edit not found') || description.includes('message_id_invalid')) return 'not_found'
   return 'failed'
+}
+
+/** Меняет кнопки под сообщением бота, не трогая текст. */
+export async function editTelegramReplyMarkup(input: {
+  chatId: string
+  messageId: number
+  replyMarkup: TelegramReplyMarkup
+}): Promise<void> {
+  await callBotApi('editMessageReplyMarkup', {
+    chat_id: input.chatId,
+    message_id: input.messageId,
+    reply_markup: input.replyMarkup,
+  })
 }
 
 /** Личное всплывающее уведомление нажавшему кнопку. */

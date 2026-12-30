@@ -26,7 +26,7 @@ export type TelegramMessage = {
 export type TelegramCallbackQuery = { id?: string; from?: TelegramUser; data?: string; message?: TelegramMessage }
 
 const CALENDAR_COMMAND = /^\/calendar(?:@([A-Za-z0-9_]+))?(?:\s+(\S+))?\s*$/i
-const NOT_LINKED_TEXT = 'Сначала привяжите Telegram к аккаунту на slowreading.club: «Профиль» → «Способы входа» → Telegram.'
+export const NOT_LINKED_TEXT = 'Сначала привяжите Telegram к аккаунту на slowreading.club: «Профиль» → «Способы входа» → Telegram.'
 
 export function isCalendarCommand(text: string): boolean {
   return /^\/calendar(?:@[A-Za-z0-9_]+)?(?:\s|$)/i.test(text)

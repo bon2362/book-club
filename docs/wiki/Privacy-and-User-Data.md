@@ -19,6 +19,7 @@
 | Способ входа | `user_identities` | Auth и связка внешних аккаунтов. |
 | Выбранные книги | `signup_books` | Организация чтения. |
 | Приоритеты | `book_priorities` | Понимание предпочтений. |
+| Отказ от сообщений бота | `telegram_notice_optouts` | Не писать тем, кто нажал «Больше не присылать». |
 | Активность | `user_activity_events` | Админское понимание последней активности. |
 | Фидбек | `feedback` | Обратная связь владельцу. |
 | Реакции на саммари | `book_summary_helpful_reactions` | Счётчик «Полезно»; `user_id` для аккаунта или SHA-256 гостевого UUID. |
@@ -51,6 +52,7 @@ flowchart TD
     Delete --> Priorities["Удаляются book_priorities"]
     Delete --> Submissions["Удаляются book_submissions"]
     Delete --> Tokens["Удаляются telegram_preauth_tokens"]
+    Delete --> Optout["Удаляется telegram_notice_optouts"]
     Delete --> Helpful["Удаляются реакции Полезно аккаунта"]
     Delete --> Feedback["feedback остается, user_id=null"]
     Delete --> PostHog["Best-effort PostHog person delete"]

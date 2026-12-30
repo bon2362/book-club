@@ -18,6 +18,9 @@ import { reportMatchingEvents } from '@/lib/matching-analytics'
 import { upsertSignupByBookIds } from '@/lib/signup-books'
 import { buildMatchingEventRows } from './matching-events'
 import { nextRank } from './rank-assignment'
+import { isMatchingSessionOpen } from './session-status'
+import { findSignupOpenings, loadBookHolders, notifySignupOpened, type SignupOpening } from './signup-notice-db'
+import { canOpenSignup } from './signup-opening'
 import { applyBookMatchingAction } from './book-transition-db'
 import {
   executeMatchingTransition,
@@ -511,17 +514,42 @@ export async function runMatchingTransition(input: {
   // сетевой запрос внутри открытой транзакции держал бы её на всё время ответа,
   // а при откате в аналитику попало бы то, чего в базе не случилось.
   const writtenEvents: MatchingEventDraft[] = []
+  let signupOpenings: SignupOpening[] = []
   const result = await withAuditContext(
     {
       actorUserId: input.actor.userId,
       actorLabel: input.actor.label,
       source: input.actor.source,
     },
-    async (tx) => executeMatchingTransition(
-      input,
-      new DrizzleMatchingTransitionStore(tx, input.actor, writtenEvents),
-    ),
+    async (tx) => {
+      const store = new DrizzleMatchingTransitionStore(tx, input.actor, writtenEvents)
+      const holdersBefore = canOpenSignup(input.action.type)
+        ? await loadHoldersOfOpenSession(tx, store, input.sessionId)
+        : null
+      const transition = await executeMatchingTransition(input, store)
+      if (holdersBefore && transition.changed) {
+        signupOpenings = findSignupOpenings(
+          holdersBefore,
+          await loadBookHolders(tx, input.sessionId),
+          input.actor.userId,
+        )
+      }
+      return transition
+    },
   )
-  await reportMatchingEvents(input.sessionId, input.actor, writtenEvents)
+  // Сообщения бота, как и аналитика, уходят только после коммита и не бросают ошибок.
+  await Promise.all([
+    reportMatchingEvents(input.sessionId, input.actor, writtenEvents),
+    signupOpenings.length > 0
+      ? notifySignupOpened({ sessionId: input.sessionId, stateVersion: result.stateVersion, openings: signupOpenings })
+      : undefined,
+  ])
   return result
+}
+
+/** Снимок делается под блокировкой сессии, чтобы чужое изменение не попало между «до» и «после». */
+async function loadHoldersOfOpenSession(tx: DbClient, store: DrizzleMatchingTransitionStore, sessionId: string) {
+  const session = await store.lockSession(sessionId)
+  if (!session || !isMatchingSessionOpen(session.status)) return null
+  return loadBookHolders(tx, sessionId)
 }

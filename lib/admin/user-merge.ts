@@ -5,10 +5,12 @@ import {
   feedback,
   matchingBookAssignments,
   matchingBookIntents,
+  matchingEvents,
   matchingSessionParticipants,
   matchingSessions,
   notificationQueue,
   signupBooks,
+  telegramNoticeOptouts,
   telegramPreauthTokens,
   userActivityEvents,
   userIdentities,
@@ -17,6 +19,7 @@ import {
 } from '@/lib/db/schema'
 import type { db as defaultDb } from '@/lib/db'
 import type { PersonalBookStatus } from '@/lib/signup-books'
+import { SIGNUP_NOTICE_EVENT } from '@/lib/matching/signup-opening'
 
 type Tx = typeof defaultDb
 
@@ -383,6 +386,16 @@ export async function mergeUsers(tx: Tx, input: MergeUsersInput) {
   await tx.update(userActivityEvents).set({ userId: targetUserId }).where(eq(userActivityEvents.userId, sourceUserId))
 
   await tx.update(telegramPreauthTokens).set({ userId: targetUserId }).where(eq(telegramPreauthTokens.userId, sourceUserId))
+  // Отказ от сообщений бота остаётся в силе, если его дал хотя бы один из аккаунтов.
+  const optouts = await tx.select({ userId: telegramNoticeOptouts.userId })
+    .from(telegramNoticeOptouts)
+    .where(inArray(telegramNoticeOptouts.userId, [sourceUserId, targetUserId]))
+  if (optouts.length > 0) {
+    await tx.insert(telegramNoticeOptouts).values({ userId: targetUserId }).onConflictDoNothing()
+  }
+  // Иначе бот мог бы второй раз сообщить человеку о той же книге.
+  await tx.update(matchingEvents).set({ subjectUserId: targetUserId })
+    .where(and(eq(matchingEvents.subjectUserId, sourceUserId), eq(matchingEvents.eventType, SIGNUP_NOTICE_EVENT)))
   await tx.update(matchingSessions).set({ createdBy: targetUserId }).where(eq(matchingSessions.createdBy, sourceUserId))
   const [sourceParticipants, targetParticipants] = await Promise.all([
     tx.select().from(matchingSessionParticipants).where(eq(matchingSessionParticipants.userId, sourceUserId)),
